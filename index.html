@@ -273,4 +273,16 @@ document.getElementById('monthDate').value=localDate(t0).slice(0,7);
 updateDate();
 setInterval(updateDate,30000);
 showClass();renderClassGrid();
+</script><script>
+(function(){
+var S={"01-26":"Republic Day","08-15":"Independence Day","10-02":"Gandhi Jayanti","09-05":"Teachers Day","11-14":"Childrens Day","12-25":"Christmas","01-01":"New Year","08-29":"National Sports Day"};
+function k(d){return ("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function apply(){var el=document.getElementById('tickerText');if(!el)return;var sp=S[k(new Date())];var c=el.textContent||"";if(sp&&c.indexOf(sp)<0){el.textContent=c+"  * "+sp+" Wishes * "}}
+var _u=window.updateDate;window.updateDate=function(){if(_u)_u();apply()};apply();setInterval(apply,30000);
+var b=document.createElement('div');b.style.cssText='position:fixed;bottom:12px;right:12px;z-index:9999;display:flex;gap:8px';
+b.innerHTML='<button id="kvSave" style="padding:10px 14px;border:none;border-radius:10px;background:#16a34a;color:#fff;font-weight:800">Save</button><button id="kvPrint" style="padding:10px 14px;border:none;border-radius:10px;background:#2563eb;color:#fff;font-weight:800">Print</button>';
+document.body.appendChild(b);
+document.getElementById('kvPrint').onclick=function(){window.print()};
+document.getElementById('kvSave').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!DOCTYPE html>\n'+document.documentElement.outerHTML],{type:'text/html'}));a.download='karteek-vidyalayam-backup.html';a.click()};
+})();
 </script></body></html>
