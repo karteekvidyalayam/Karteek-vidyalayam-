@@ -338,4 +338,14 @@ Array.prototype.forEach.call(document.body.children,function(c){if(c!==box&&c.ta
 var b=document.getElementById('kvSave');if(b)b.parentNode.style.display='flex';
 }
 },true);
+  </script><script>
+document.addEventListener('click',function(e){
+if(!e.target||e.target.textContent.indexOf('LOGIN')<0)return;
+setTimeout(function(){
+var secs=document.querySelectorAll('.sec');
+secs.forEach(function(s){s.style.display='';s.classList.remove('show')});
+if(secs.length)secs[0].classList.add('show');
+window.scrollTo(0,0);
+},300);
+},true);
   </script></body></html>
