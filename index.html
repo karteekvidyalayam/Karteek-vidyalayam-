@@ -360,5 +360,19 @@ if(secs.length){secs[0].style.display='block';secs[0].classList.add('show')}
 window.scrollTo(0,0);
 },500);
 },true);
+  </script><script>
+document.addEventListener('click',function(e){
+if(!e.target||e.target.textContent.indexOf('LOGIN')<0)return;
+setTimeout(function(){
+document.querySelectorAll('div').forEach(function(d){d.style.display='';d.classList.remove('show')});
+var out=[...document.querySelectorAll('button,div')].find(function(x){return x.textContent.trim()==='LOGOUT'});
+var el=out;
+while(el&&el!==document.body){el.style.display='block';el.classList.add('show');el=el.parentElement}
+var pwd=document.querySelector('input[type="password"]');
+el=pwd;
+while(el&&el!==document.body){if(el.querySelector&&el.querySelector('input[type="password"]')&&el.textContent.indexOf('LOGIN')>=0){el.style.display='none'}el=el.parentElement}
+window.scrollTo(0,0);
+},700);
+},true);
   </script></body></html>
 
