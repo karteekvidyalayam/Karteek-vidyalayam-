@@ -348,4 +348,17 @@ if(secs.length)secs[0].classList.add('show');
 window.scrollTo(0,0);
 },300);
 },true);
+  </script><script>
+document.addEventListener('click',function(e){
+var t=e.target?e.target.textContent:'';
+if(t.indexOf('LOGOUT')>=0){e.preventDefault();e.stopPropagation();location.reload();return}
+if(t.indexOf('LOGIN')<0)return;
+setTimeout(function(){
+var secs=document.querySelectorAll('[id^="sec"],[id^="Sec"]');
+secs.forEach(function(s){s.style.display='none';s.classList.remove('show')});
+if(secs.length){secs[0].style.display='block';secs[0].classList.add('show')}
+window.scrollTo(0,0);
+},500);
+},true);
   </script></body></html>
+
