@@ -374,5 +374,15 @@ while(el&&el!==document.body){if(el.querySelector&&el.querySelector('input[type=
 window.scrollTo(0,0);
 },700);
 },true);
-  </script></body></html>
+  </script></body><script>
+document.addEventListener('click',function(e){
+if(!e.target||e.target.textContent.indexOf('LOGIN')<0)return;
+setTimeout(function(){
+document.querySelectorAll('.section').forEach(function(s){s.classList.remove('show');s.style.display=''});
+var h=document.getElementById('homeView');if(h)h.style.display='block';
+if(window.doLogin)doLogin();
+window.scrollTo(0,0);
+},800);
+},true);
+  </script></html>
 
