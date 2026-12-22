@@ -316,4 +316,13 @@ var b=document.getElementById('kvSave');if(b)b.parentNode.style.display='flex';
 if(window.showClass)showClass();if(window.renderClassGrid)renderClassGrid();
 }
 },true);
+  </script><script>
+document.addEventListener('click',function(e){
+if(!e.target||e.target.textContent.indexOf('LOGIN')<0)return;
+setTimeout(function(){
+var divs=Array.prototype.filter.call(document.body.children,function(c){return c.tagName==='DIV'&&c.style.display==='block'});
+divs.slice(1).forEach(function(c){c.style.display='none'});
+window.scrollTo(0,0);
+},100);
+},true);
   </script></body></html>
