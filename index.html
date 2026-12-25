@@ -451,4 +451,19 @@ setInterval(function(){
   });
 },500);
 </script>
-</html>
+</html><script>
+setInterval(function(){
+  var names=['ATTENDANCE','FEES','MARK SHEET','HOMEWORK','DAY SHEET','WEEKLY','MONTHLY','EVENTS','HOLIDAY','ADD STUDENT','BULK ADD','STUDENTS'];
+  document.querySelectorAll('button,a,div').forEach(function(e){
+    var t=(e.innerText||'').trim().toUpperCase();
+    if(names.indexOf(t)===-1 || !e.parentElement)return;
+    var count=0;
+    Array.from(e.parentElement.children).forEach(function(c){
+      if(names.indexOf((c.innerText||'').trim().toUpperCase())!==-1)count++;
+    });
+    if(count>=6)return;
+    ['background','color','border-radius','box-shadow','min-height'].forEach(function(p){e.style.removeProperty(p);});
+    ['display','grid-template-columns','gap','background','border-radius','padding'].forEach(function(p){e.parentElement.style.removeProperty(p);});
+  });
+},300);
+</script>
