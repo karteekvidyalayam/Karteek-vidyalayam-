@@ -466,4 +466,35 @@ setInterval(function(){
     ['display','grid-template-columns','gap','background','border-radius','padding'].forEach(function(p){e.parentElement.style.removeProperty(p);});
   });
 },300);
-</script>
+</script><script>
+setInterval(function(){
+  var names=['ATTENDANCE','FEES','MARK SHEET','HOMEWORK','DAY SHEET','WEEKLY','MONTHLY','EVENTS','HOLIDAY','ADD STUDENT','BULK ADD','STUDENTS'];
+  document.querySelectorAll('button,a,div,span').forEach(function(e){
+    var t=(e.innerText||'').trim().toUpperCase();
+    if(names.indexOf(t)===-1)return;
+    var tile=e;
+    for(var i=0;i<5 && tile.parentElement;i++){
+      var p=tile.parentElement,count=0;
+      Array.from(p.children).forEach(function(c){
+        var lines=(c.innerText||'').toUpperCase().split('\n').map(function(x){return x.trim();});
+        if(lines.some(function(x){return names.indexOf(x)!==-1;}))count++;
+      });
+      if(count>=6){
+        tile.style.setProperty('background','linear-gradient(145deg,#3a3a3a,#1f1f1f)','important');
+        tile.style.setProperty('color','#fff','important');
+        tile.style.setProperty('border-radius','24px','important');
+        tile.style.setProperty('box-shadow','0 8px 18px rgba(0,0,0,.45)','important');
+        tile.style.setProperty('min-height','118px','important');
+        p.style.setProperty('display','grid','important');
+        p.style.setProperty('grid-template-columns','repeat(3,1fr)','important');
+        p.style.setProperty('gap','14px','important');
+        p.style.setProperty('background','linear-gradient(145deg,#555,#333)','important');
+        p.style.setProperty('border-radius','24px','important');
+        p.style.setProperty('padding','16px 12px','important');
+        break;
+      }
+      tile=p;
+    }
+  });
+},400);
+                     </script>
