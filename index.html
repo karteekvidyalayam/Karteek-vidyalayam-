@@ -429,5 +429,26 @@ window.addEventListener('load',function(){
   });
 });
 </script>
-</body>
+</body><script>
+setInterval(function(){
+  var names=['ATTENDANCE','FEES','MARK SHEET','HOMEWORK','DAY SHEET','WEEKLY','MONTHLY','EVENTS','HOLIDAY','ADD STUDENT','BULK ADD','STUDENTS'];
+  document.querySelectorAll('button,a,div').forEach(function(e){
+    var t=(e.innerText||'').trim().toUpperCase();
+    if(names.indexOf(t)===-1)return;
+    e.style.setProperty('background','linear-gradient(145deg,#3a3a3a,#1f1f1f)','important');
+    e.style.setProperty('color','#fff','important');
+    e.style.setProperty('border-radius','24px','important');
+    e.style.setProperty('box-shadow','0 8px 18px rgba(0,0,0,.45)','important');
+    e.style.setProperty('min-height','118px','important');
+    if(e.parentElement){
+      e.parentElement.style.setProperty('display','grid','important');
+      e.parentElement.style.setProperty('grid-template-columns','repeat(3,1fr)','important');
+      e.parentElement.style.setProperty('gap','14px','important');
+      e.parentElement.style.setProperty('background','linear-gradient(145deg,#555,#333)','important');
+      e.parentElement.style.setProperty('border-radius','24px','important');
+      e.parentElement.style.setProperty('padding','16px 12px','important');
+    }
+  });
+},500);
+</script>
 </html>
