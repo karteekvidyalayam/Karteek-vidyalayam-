@@ -134,12 +134,13 @@ Telugu: Padhyam</textarea>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-firebase.initializeApp({apiKey:"AIzaSyA3CVs73o7tCc4G9P-LflJ3Y6tRYL7JL1s",authDomain:"karteek-vidyalayam.firebaseapp.com",projectId:"karteek-vidyalayam",storageBucket:"karteek-vidyalayam.firebasestorage.app",messagingSenderId:"634289082467",appId:"1:634289082467:web:e6b699b4ad4a5ff2b16856"});
+firebase.initializeApp({apiKey:"AIzaSyA3CVs73o7tCc4G9P-LflJ3Y6tRYL7JL1s",authDomain:"karteek-vidyalayam.firebaseapp.com",projectId:"karteek-vidyalayam",storageBucket:"karteek-vidyalayam.firebasestorage.app",messagingSenderId:"634289082467",appId:"1:634289082467:web:e6b699b4ad4a5ff2b16856"});firebase.auth().setPersistence(firebase.auth.Auth.Persistence.SESSION);
+if(!sessionStorage.getItem('kvLogin')){firebase.auth().signOut()}
 var db=firebase.firestore(),uid=null,saveTimer=null,isAdmin=false,ADMIN_EMAIL='venu.khammamclouds@gmail.com';
 var cloud={students:{},att:{},fees:{},marks:{},hw:''};
 function cloudSave(){if(!uid)return;clearTimeout(saveTimer);saveTimer=setTimeout(function(){cloud.fees=FEES;cloud.marks=MARKS;db.collection('school').doc('karteek').set(cloud).catch(function(e){console.log(e)})},600)}
 function applyData(d){cloud.students=d.students||{};cloud.att=d.att||{};cloud.fees=d.fees||{};cloud.marks=d.marks||{};cloud.hw=d.hw||'';FEES=cloud.fees;MARKS=cloud.marks;if(cloud.hw)document.getElementById('hwText').value=cloud.hw}
-function doLogin(){document.getElementById('loginMsg').innerText='Wait...';firebase.auth().signInWithEmailAndPassword(document.getElementById('loginEmail').value.trim(),document.getElementById('loginPass').value).catch(function(){document.getElementById('loginMsg').innerText='Email / Password Wrong'})}
+function doLogin(){document.getElementById('loginMsg').innerText='Wait...'sessionStorage.setItem('kvLogin','1');;firebase.auth().signInWithEmailAndPassword(document.getElementById('loginEmail').value.trim(),document.getElementById('loginPass').value).catch(function(){sessionStorage.removeItem('kvLogin');document.getElementById('loginMsg').innerText='Email / Password Wrong'})}
 firebase.auth().onAuthStateChanged(function(user){if(!user){uid=null;isAdmin=false;document.getElementById('adminBtns').style.display='none';document.getElementById('loginBox').style.display='flex';return}uid=user.uid;isAdmin=(user.email||'').toLowerCase()==ADMIN_EMAIL;document.getElementById('adminBtns').style.display=isAdmin?'block':'none';
 db.collection('school').doc('karteek').get().then(function(doc){
 if(doc.exists){applyData(doc.data());document.getElementById('loginBox').style.display='none';showClass();renderClassGrid()}
