@@ -479,7 +479,7 @@ setInterval(function(){
         var lines=(c.innerText||'').toUpperCase().split('\n').map(function(x){return x.trim();});
         if(lines.some(function(x){return names.indexOf(x)!==-1;}))count++;
       });
-      if(count>=6){
+      if(count>=999){
         tile.style.setProperty('background','linear-gradient(145deg,#3a3a3a,#1f1f1f)','important');
         tile.style.setProperty('color','#fff','important');
         tile.style.setProperty('border-radius','24px','important');
