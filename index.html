@@ -386,3 +386,48 @@ window.scrollTo(0,0);
 },true);
   </script></html>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script>
+<style>
+.skoolTile{
+  background:linear-gradient(145deg,#3a3a3a,#1f1f1f)!important;
+  color:#fff!important;
+  border:none!important;
+  border-radius:24px!important;
+  box-shadow:0 8px 18px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.15)!important;
+  min-height:118px!important;
+  font-size:15px!important;
+  font-weight:bold!important;
+  line-height:1.5!important;
+  padding:16px 6px!important;
+}
+.skoolTile:active{transform:scale(.96)}
+.skoolWrap{
+  background:linear-gradient(145deg,#555,#333)!important;
+  border-radius:24px!important;
+  padding:16px 12px!important;
+  display:grid!important;
+  grid-template-columns:repeat(3,1fr)!important;
+  gap:14px!important;
+}
+</style>
+<script>
+window.addEventListener('load',function(){
+  var names=['Attendance','Fees','Mark Sheet','Homework','Day Sheet','Students','Teachers','Results','Notice','Exam','Timetable','Report'];
+  var tiles=[];
+  document.querySelectorAll('button,a,div').forEach(function(e){
+    var t=(e.innerText||'').trim();
+    if(t.length>35)return;
+    for(var i=0;i<names.length;i++){
+      if(t.indexOf(names[i])!==-1 && t.indexOf('ALL CLASSES')===-1){
+        if(!e.querySelector('button'))tiles.push(e);
+        break;
+      }
+    }
+  });
+  tiles.forEach(function(e){
+    e.classList.add('skoolTile');
+    if(e.parentElement)e.parentElement.classList.add('skoolWrap');
+  });
+});
+</script>
+</body>
+</html>
