@@ -4,7 +4,7 @@
 html,body{margin:0;background:#111;color:#fff;padding:6px 6px 80px;font-family:'Poppins',Arial,sans-serif;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .schoolName{display:none!important}
 .top{background:#1f1f1f;padding:8px;border-radius:20px;text-align:center}
-.top img,.loginCard img{width:100%!important;height:auto!important;object-fit:contain!important;display:block;border-radius:14px}
+.top img{width:100%!important;height:auto!important;object-fit:contain!important;display:block;border-radius:14px}
 #loginBox{position:fixed;inset:0;background:#111;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;overflow-y:auto}
 .loginCard{background:#1f1f1f;color:#fff;width:100%;max-width:380px;padding:22px;border-radius:20px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.6)}
 .dateLabel{font-weight:800;color:#fbbf24;background:#333;display:inline-block;padding:7px 18px;border-radius:20px;border:2px solid #f59e0b;margin-top:10px}
@@ -20,9 +20,10 @@ select,input,textarea{width:100%;padding:11px;border-radius:12px;border:2px soli
 .countLabel{color:#fff;font-weight:bold;background:#333;padding:10px;border-radius:12px;text-align:center}
 .classBox{background:#2b2b2b;border:2px solid #444;padding:12px;border-radius:16px;margin-bottom:10px}
 .allClassBtn{width:100%;background:linear-gradient(145deg,#3a3a3a,#1f1f1f);color:#fff;border:2px solid #f59e0b;padding:14px;border-radius:16px;font-weight:bold;font-size:17px;margin:10px 0;box-shadow:0 6px 14px rgba(0,0,0,.5)}
-.classGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.classCard{background:linear-gradient(145deg,#3a3a3a,#1f1f1f);border-radius:18px;padding:14px 8px;text-align:center;cursor:pointer;min-height:92px;color:#fff;box-shadow:0 6px 14px rgba(0,0,0,.5)}
-.classCard .icon{font-size:30px}.classCard .name{font-weight:bold}.classCard .count{font-size:11px;color:#bbb}
+.classGrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+.classCard{background:linear-gradient(145deg,#3a3a3a,#1f1f1f);border-radius:14px;padding:8px 6px;text-align:center;cursor:pointer;min-height:58px;color:#fff;box-shadow:0 6px 14px rgba(0,0,0,.5)}
+.classCard .name{font-weight:bold;font-size:13px}.classCard .count{font-size:10px;color:#bbb}
+.classNum{width:30px;height:30px;margin:0 auto 4px;border-radius:50%;border:2px solid #fbbf24;color:#fbbf24;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;background:#1f1f1f}
 .menuGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;background:linear-gradient(145deg,#444,#2a2a2a);border-radius:20px;padding:10px}
 .menuCard{background:linear-gradient(145deg,#3a3a3a,#1f1f1f)!important;border-radius:16px;padding:10px 2px;text-align:center;color:#fff;font-weight:bold;cursor:pointer;min-height:66px;box-sizing:border-box;box-shadow:0 6px 12px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.15);font-size:11px;line-height:1.35}
 .menuCard:active{transform:scale(.96)}
@@ -44,13 +45,19 @@ select,input,textarea{width:100%;padding:11px;border-radius:12px;border:2px soli
 .setAllBox input{width:auto;margin-right:10px;transform:scale(1.3)}
 .attTable{width:100%;border-collapse:collapse;margin-top:10px;font-size:12px}
 .attTable th{background:#333;color:#fff;padding:9px 4px;text-align:left}
-.attTable td{border-bottom:1px solid #444;padding:9px 4px;font-weight:bold;vertical-align:middle}
-.stBtn{border:2px solid #555;background:#2b2b2b;color:#aaa;border-radius:8px;padding:6px 0;width:30px;font-weight:900;font-size:10px;margin:1px}
+.attTable td{border-bottom:1px solid #444;padding:9px 3px;font-weight:bold;vertical-align:middle}
+.attTable td:last-child{white-space:nowrap}
+.weekTable{width:100%;border-collapse:collapse;margin-top:10px;font-size:11px}
+.weekTable th{background:#333;color:#fbbf24;padding:8px 2px;text-align:center}
+.weekTable td{border-bottom:1px solid #444;padding:8px 2px;font-weight:bold;text-align:center}
+.weekTable td:nth-child(2){text-align:left}
+.wP{color:#4ade80}.wA{color:#f87171}.wL{color:#fbbf24}.wH{color:#38bdf8}.wHD{color:#c4b5fd}.wNone{color:#777}
+.stBtn{border:2px solid #555;background:#2b2b2b;color:#aaa;border-radius:8px;padding:6px 0;width:26px;font-weight:900;font-size:9px;margin:1px}
 .stP{background:#16a34a!important;color:#fff!important}.stA{background:#dc2626!important;color:#fff!important}.stL{background:#f59e0b!important;color:#fff!important}.stH{background:#0284c7!important;color:#fff!important}.stHD{background:#7c3aed!important;color:#fff!important}
 .daySheet{margin-top:16px;border:2px solid #444;border-radius:16px;overflow:hidden;background:#222}
 .dayHead{background:#333;color:#fff;text-align:center;font-weight:900;padding:12px}
 .dayRow{display:flex;gap:8px;padding:11px;border-bottom:1px solid #444;font-size:13px;font-weight:bold;line-height:1.6}
-.dayRow b{min-width:105px}.dayPresent{background:#14532d}.dayAbsent{background:#7f1d1d}.dayLate{background:#713f12}.dayHoliday{background:#1e3a5f}.dayHalf{background:#4c1d95}
+.dayRow b{min-width:105px}.dayPresent{background:#14532d}.dayAbsent{background:#7f1d1d}.dayLate{background:#713f12}.dayHoliday{background:#1e3a5f}.dayHalf{background:#4c1d95}.dayNotTaken{background:#333;color:#fbbf24;justify-content:center;text-align:center}
 .stuCard{background:#2b2b2b;border:2px solid #444;border-radius:16px;padding:12px;margin:10px 0;display:flex;gap:12px}.markCard{flex-direction:column}
 .avatar{width:48px;height:48px;min-width:48px;border-radius:50%;background:#2563eb;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900}.avatarFee{background:#ea580c}.avatarMark{background:#db2777;width:38px;height:38px;min-width:38px;font-size:16px}
 .markHead{display:flex;align-items:center;gap:10px}
@@ -61,17 +68,21 @@ select,input,textarea{width:100%;padding:11px;border-radius:12px;border:2px soli
 .feeBox,.markBox{border-radius:10px;padding:6px 1px;text-align:center;background:#1f1f1f}.feeBox label{font-size:9px;font-weight:bold;display:block}.markBox label{font-size:8px;font-weight:bold;display:block}
 .feeBox input{width:90%;padding:8px 2px;border:0;border-radius:10px;text-align:center;font-weight:bold;background:#333}
 .markBox input{width:95%;padding:7px 0;border:0;border-radius:8px;text-align:center;font-weight:bold;font-size:13px;box-sizing:border-box;background:#333}
-.subRes{font-size:8px;font-weight:900;margin-top:3px}
+.subRes{font-size:8px;font-weight:900;margin-top:3px;min-height:10px}
 .markResult{margin-top:10px;background:#1f1f1f;border:2px solid #555;border-radius:12px;padding:9px;font-size:13px;font-weight:bold;line-height:1.7}
-.passTxt{color:#4ade80}.failTxt{color:#f87171}
+.passTxt{color:#4ade80}.failTxt{color:#f87171}.greyTxt{color:#aaa}
 .callBtn{display:inline-block;background:#25D366;color:#fff;padding:8px 14px;border-radius:20px;font-weight:bold;font-size:12px;text-decoration:none;margin-top:8px}
 .callBtn2{display:inline-block;background:#2563eb;color:#fff;padding:8px 14px;border-radius:20px;font-weight:bold;font-size:12px;text-decoration:none;margin-top:8px}
 .emptyBox{text-align:center;padding:28px;background:#2b2b2b;border:2px dashed #f59e0b;border-radius:16px;font-weight:bold}
-#hwFile{background:#1f1f1f;border:2px dashed #0284c7;padding:14px}
+#hwFile{display:none}
+.hwPhotoBtn{display:block;text-align:center;background:#1f1f1f;border:2px dashed #f59e0b;color:#fbbf24;padding:14px;border-radius:14px;font-weight:900;margin-top:8px;cursor:pointer}
+#hwFileName,#eventFileName{text-align:center;color:#aaa;font-size:11px;font-weight:bold;margin-top:5px}
 #hwPreview{width:100%;max-height:420px;object-fit:contain;border-radius:14px;margin-top:8px;display:none;background:#333}
+#eventPreview{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:8px}
+#eventPreview img{width:100%;height:90px;object-fit:cover;border-radius:10px}
 @media(min-width:768px){body{max-width:1100px;margin:0 auto}.menuGrid{grid-template-columns:repeat(4,1fr)}.classGrid{grid-template-columns:repeat(4,1fr)}.statsGrid{max-width:700px;margin:10px auto}}
 </style></head><body>
-<div id="loginBox"><div class="loginCard"><img src="header.jpg" onerror="this.style.display='none'"><p><b>LOGIN</b></p><input id="loginEmail" type="email" placeholder="Email" autocomplete="off"><input id="loginPass" type="password" placeholder="Password" autocomplete="new-password"><label style="display:block;text-align:left;font-weight:bold;margin:6px 0"><input type="checkbox" style="width:auto;transform:scale(1.3)" onclick="document.getElementById('loginPass').type=this.checked?'text':'password'"> Show Password</label><button class="waBlue" onclick="doLogin()">🔐 LOGIN</button><p id="loginMsg" style="color:#f87171;font-weight:bold"></p></div></div>
+<div id="loginBox"><div class="loginCard"><div style="color:#fbbf24;font-size:24px;font-weight:900;line-height:1.2">KARTEEK<br>VIDYALAYAM</div><p><b>LOGIN</b></p><input id="loginEmail" type="email" placeholder="Email" autocomplete="off"><input id="loginPass" type="password" placeholder="Password" autocomplete="new-password"><label style="display:block;text-align:left;font-weight:bold;margin:6px 0"><input type="checkbox" style="width:auto;transform:scale(1.3)" onclick="document.getElementById('loginPass').type=this.checked?'text':'password'"> Show Password</label><button class="waBlue" onclick="doLogin()">🔐 LOGIN</button><p id="loginMsg" style="color:#f87171;font-weight:bold"></p></div></div>
 <div id="homeView">
 <div class="top" style="padding:8px"><div style="display:flex;align-items:center;justify-content:center;gap:10px"><img src="logo.png" style="width:62px!important;height:62px!important;object-fit:contain!important;border-radius:50%;border:2px solid #fbbf24;box-sizing:border-box;mix-blend-mode:screen" onerror="this.style.display='none'"><div style="text-align:left"><div style="color:#fbbf24;font-size:21px;font-weight:900;letter-spacing:1px;line-height:1.15">KARTEEK<br>VIDYALAYAM</div><div style="color:#bbb;font-size:9px;font-weight:bold;letter-spacing:2px;margin-top:2px">SCHOOL MANAGEMENT</div></div></div><span class="dateLabel" id="todayLabel" style="margin-top:6px;padding:2px 12px;font-size:11px"></span></div>
 <div class="tickerWrap"><div class="tickerLabel">📢 NEWS</div><div class="tickerBox"><div class="tickerText" id="tickerText"></div></div></div>
@@ -83,8 +94,8 @@ select,input,textarea{width:100%;padding:11px;border-radius:12px;border:2px soli
 <div class="menuCard" onclick="goToSec('mark')"><span class="icon"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 13h6M9 17h6"/></svg></span>MARK SHEET</div>
 <div class="menuCard" onclick="goToSec('hw')"><span class="icon"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h14"/></svg></span>HOMEWORK</div>
 <div class="menuCard" onclick="goToSec('daysheet')"><span class="icon"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span>DAY SHEET</div>
-<div class="menuCard" onclick="goToSec('week')"><span class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 16l2 2 4-4"/></svg></span>WEEKLY TEST</div>
-<div class="menuCard" onclick="goToSec('month')"><span class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h3M14 14h3M7 18h3"/></svg></span>MONTHLY TEST</div>
+<div class="menuCard" onclick="goToSec('week')"><span class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 16l2 2 4-4"/></svg></span>WEEKLY SHEET</div>
+<div class="menuCard" onclick="goToSec('month')"><span class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h3M14 14h3M7 18h3"/></svg></span>MONTHLY SHEET</div>
 <div class="menuCard" onclick="goToSec('event')"><span class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></span>EVENTS</div>
 <div class="menuCard" onclick="goToSec('holiday')"><span class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M10 14l4 4M14 14l-4 4"/></svg></span>HOLIDAY</div>
 <div class="menuCard" onclick="goToSec('add')"><span class="icon"><svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 21c0-4 3-6 7-6M18 14v7M14.5 17.5h7"/></svg></span>ADD STUDENT</div>
@@ -121,18 +132,38 @@ select,input,textarea{width:100%;padding:11px;border-radius:12px;border:2px soli
 <div class="daySheet"><div class="dayHead">🗒️ ATTENDANCE DAY SHEET<br><span id="daySheetInfo2"></span></div><div id="daySheet2"></div></div>
 <button class="waBlue" onclick="goToSec('att')">📋 OPEN ATTENDANCE</button></div></div>
 <div id="sec-fee" class="section"><button class="backBtn" onclick="goBack()">⬅️ BACK</button><h2>💰 FEES</h2><div class="card"><div class="classBox"><select class="classSel" onchange="changeClass(this.value)"></select><p class="countLabel"></p></div><div class="statsGrid"><div class="statBox statFeeTotal"><span class="num" id="feeStatTotal">₹0</span><span class="lab">TOTAL</span></div><div class="statBox statFeePaid"><span class="num" id="feeStatPaid">₹0</span><span class="lab">COLLECTED</span></div><div class="statBox statFeePending"><span class="num" id="feeStatPending">₹0</span><span class="lab">PENDING</span></div></div><div id="feeList"></div><button class="viewBtn" onclick="showFee=!showFee;showClass()">VIEW ALL</button><button class="waOrange" onclick="startSend('nextFeeBtn')">📤 SEND FEE ALERT</button><button class="waBlue" id="nextFeeBtn" style="display:none" onclick="nextParent()">NEXT</button></div></div>
-<div id="sec-mark" class="section"><button class="backBtn" onclick="goBack()">⬅️ BACK</button><h2>📝 MARK SHEET</h2><div class="card"><div class="classBox"><select class="classSel" onchange="changeClass(this.value)"></select><p class="countLabel"></p></div><div class="statsGrid"><div class="statBox statMarkAvg"><span class="num" id="markStatAvg">0%</span><span class="lab">AVG</span></div><div class="statBox statMarkTop"><span class="num" id="markStatTop">0</span><span class="lab">TOPPER</span></div><div class="statBox statMarkPass"><span class="num" id="markStatPass">0</span><span class="lab">PASS</span></div></div>
+<div id="sec-mark" class="section"><button class="backBtn" onclick="goBack()">⬅️ BACK</button><h2>📝 MARK SHEET</h2><div class="card"><div class="classBox"><select class="classSel" onchange="changeClass(this.value)"></select><div class="attLabel">📝 Exam <span>*</span></div><select id="examSel" onchange="curExam=this.value;showClass()"><option>FA-1</option><option>FA-2</option><option>FA-3</option><option>FA-4</option><option>SA-1</option><option>SA-2</option></select><p class="countLabel"></p></div><div class="statsGrid"><div class="statBox statMarkAvg"><span class="num" id="markStatAvg">0%</span><span class="lab">AVG</span></div><div class="statBox statMarkTop"><span class="num" id="markStatTop">0</span><span class="lab">TOPPER</span></div><div class="statBox statMarkPass"><span class="num" id="markStatPass">0</span><span class="lab">PASS</span></div></div>
 <div class="gradeChart"><div class="gradeTitle">🏆 GRADE CHART</div><div class="gradeRow"><div class="gradeBox gAp">A+<small>90-100</small></div><div class="gradeBox gA">A<small>80-89</small></div><div class="gradeBox gBp">B+<small>70-79</small></div><div class="gradeBox gB">B<small>60-69</small></div><div class="gradeBox gC">C<small>50-59</small></div><div class="gradeBox gD">D<small>35-49</small></div><div class="gradeBox gF">F<small>0-34</small></div></div></div>
 <div id="markList"></div><button class="viewBtn" onclick="showMark=!showMark;showClass()">VIEW ALL</button><button class="waPurple" onclick="startSend('nextMarkBtn')">📤 SEND MARKS</button><button class="waBlue" id="nextMarkBtn" style="display:none" onclick="nextParent()">NEXT</button></div></div>
-<div id="sec-hw" class="section"><button class="backBtn" onclick="goBack()">⬅️ BACK</button><h2>📚 HOMEWORK</h2><div class="card"><div class="classBox"><select class="classSel" onchange="changeClass(this.value)"></select><p class="countLabel"></p></div><textarea id="hwText" oninput="cloud.hw=this.value;cloudSave()">Maths: Page 45
-English: Lesson 1</textarea>
-<div class="attLabel">📷 Choose Diary Photo</div>
-<input type="file" id="hwFile" accept="image/*" onchange="previewHw(this)"><img id="hwPreview">
-<button class="wa" onclick="shareHomework()">📤 SHARE DIARY / HOMEWORK</button>
-<button class="waBlue" onclick="window.open('https://wa.me/?text='+encodeURIComponent(hwMessage()))">📤 ONLY TEXT WHATSAPP</button></div></div>
-<div id="sec-week" class="section"><button class="backBtn" onclick="goBack()">⬅️ BACK</button><h2>📅 WEEKLY TEST</h2><div class="card"><div class="classBox"><select class="classSel" onchange="changeClass(this.value)"></select><p class="countLabel"></p></div><input type="date" id="weekDate"><button class="wa">📤 SEND WEEKLY TEST</button></div></div>
-<div id="sec-month" class="section"><button class="backBtn" onclick="goBack()">⬅️ BACK</button><h2>🗓️ MONTHLY TEST</h2><div class="card"><div class="classBox"><select class="classSel" onchange="changeClass(this.value)"></select><p class="countLabel"></p></div><input type="month" id="monthDate"><button class="waPurple">📤 SEND MONTHLY TEST</button></div></div>
-<div id="sec-event" class="section"><button class="backBtn" onclick="goBack()">⬅️ BACK</button><h2>🎉 EVENTS</h2><div class="card"><div class="classBox"><select class="classSel" onchange="changeClass(this.value)"></select><p class="countLabel"></p></div><textarea>EVENT PHOTOS</textarea><input type="file" multiple><button class="waPurple">📤 SHARE EVENT</button></div></div>
+<div id="sec-hw" class="section"><button class="backBtn" onclick="goBack()">⬅️ BACK</button><h2>📚 HOMEWORK</h2><div class="card"><div class="classBox"><select class="classSel" onchange="changeClass(this.value)"></select><p class="countLabel"></p><p class="countLabel" id="hwDateLabel"></p></div><div id="hwSubjects"></div>
+<div class="attLabel">Inka Emaina Text (Optional)</div><textarea id="extraText" placeholder="Example: Repu test undi, prepare avvandi"></textarea>
+<label class="hwPhotoBtn" for="hwFile">📷 DIARY PHOTO SELECT CHEYYI</label>
+<input type="file" id="hwFile" accept="image/*" onchange="previewHw(this)"><div id="hwFileName"></div><img id="hwPreview">
+<button class="wa" onclick="shareHomework()">📤 SEND TEXT + DIARY OKESARI</button>
+<button class="waBlue" onclick="sendOnlyText()">📤 ONLY TEXT PAMPINCHU</button></div></div>
+<div id="sec-week" class="section"><button class="backBtn" onclick="goBack()">⬅️ BACK</button><h2>📅 WEEKLY SHEET</h2><div class="card">
+<div class="attLabel">Class <span>*</span></div><select class="classSel" onchange="changeClass(this.value)"></select>
+<div class="attLabel">Section <span>*</span></div><select id="weekSection" onchange="showClass()"><option>NON-IIT</option><option>IIT</option><option>A</option><option>B</option><option>C</option></select>
+<div class="attLabel">Week Date <span>*</span></div><input type="date" id="weekDate" onchange="showClass()">
+<button class="searchBtn" onclick="showClass()">🔍 Search</button><div class="clear"></div><p class="countLabel"></p>
+<div class="daySheet"><div class="dayHead">📅 WEEKLY ATTENDANCE SHEET<br><span id="weekInfo"></span></div><div id="weekSheet"></div></div>
+<button class="wa" onclick="startSend('nextWeekBtn')">📤 SEND TO PARENTS</button><button class="waBlue" id="nextWeekBtn" style="display:none" onclick="nextParent()">NEXT</button></div></div>
+<div id="sec-month" class="section"><button class="backBtn" onclick="goBack()">⬅️ BACK</button><h2>🗓️ MONTHLY SHEET</h2><div class="card">
+<div class="attLabel">Class <span>*</span></div><select class="classSel" onchange="changeClass(this.value)"></select>
+<div class="attLabel">Section <span>*</span></div><select id="monthSection" onchange="showClass()"><option>NON-IIT</option><option>IIT</option><option>A</option><option>B</option><option>C</option></select>
+<div class="attLabel">Month <span>*</span></div><input type="month" id="monthDate" onchange="showClass()">
+<button class="searchBtn" onclick="showClass()">🔍 Search</button><div class="clear"></div><p class="countLabel"></p>
+<div class="daySheet"><div class="dayHead">🗓️ MONTHLY ATTENDANCE SHEET<br><span id="monthInfo"></span></div><div id="monthSheet"></div></div>
+<button class="waPurple" onclick="startSend('nextMonthBtn')">📤 SEND TO PARENTS</button><button class="waBlue" id="nextMonthBtn" style="display:none" onclick="nextParent()">NEXT</button></div></div>
+<div id="sec-event" class="section"><button class="backBtn" onclick="goBack()">⬅️ BACK</button><h2>🎉 EVENTS</h2><div class="card"><div class="classBox"><select class="classSel" onchange="changeClass(this.value)"></select><p class="countLabel"></p></div>
+<div class="attLabel">Event Name <span>*</span></div><input id="eventName" placeholder="Example: Annual Day / Sports Day">
+<div class="attLabel">Event Date</div><input type="date" id="eventDate">
+<div class="attLabel">Event Text</div><textarea id="eventText" placeholder="Event gurinchi rayi"></textarea>
+<label class="hwPhotoBtn" for="eventFile">📷 EVENT PHOTOS SELECT CHEYYI</label>
+<input type="file" id="eventFile" accept="image/*" multiple style="display:none" onchange="previewEvent(this)">
+<div id="eventFileName"></div><div id="eventPreview"></div>
+<button class="waPurple" onclick="shareEvent()">📤 SEND TEXT + PHOTOS OKESARI</button>
+<button class="waBlue" onclick="window.open('https://wa.me/?text='+encodeURIComponent(eventMessage()))">📤 ONLY TEXT PAMPINCHU</button></div></div>
 <div id="sec-holiday" class="section"><button class="backBtn" onclick="goBack()">⬅️ BACK</button><h2>🏖️ HOLIDAY</h2><div class="card"><input type="date"><input placeholder="Holiday Name"><button class="waOrange">➕ ADD HOLIDAY</button></div></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -142,9 +173,9 @@ var FB_CONFIG={apiKey:"AIzaSyA3CVs73o7tCc4G9P-LflJ3Y6tRYL7JL1s",authDomain:"kart
 firebase.initializeApp(FB_CONFIG);firebase.auth().setPersistence(firebase.auth.Auth.Persistence.NONE);
 if(!sessionStorage.getItem('kvLogin')){firebase.auth().signOut()}
 var db=firebase.firestore(),uid=null,saveTimer=null,isAdmin=false,ADMIN_EMAIL='venu.khammamclouds@gmail.com';
-var cloud={students:{},att:{},fees:{},marks:{},hw:'',allowed:[]};
+var cloud={students:{},att:{},fees:{},marks:{},hw:{},allowed:[]};
 function cloudSave(){if(!uid)return;clearTimeout(saveTimer);saveTimer=setTimeout(function(){cloud.fees=FEES;cloud.marks=MARKS;db.collection('school').doc('karteek').set(cloud).catch(function(e){console.log(e)})},600)}
-function applyData(d){cloud.students=d.students||{};cloud.att=d.att||{};cloud.fees=d.fees||{};cloud.marks=d.marks||{};cloud.hw=d.hw||'';cloud.allowed=d.allowed||[];FEES=cloud.fees;MARKS=cloud.marks;if(cloud.hw)document.getElementById('hwText').value=cloud.hw}
+function applyData(d){cloud.students=d.students||{};cloud.att=d.att||{};cloud.fees=d.fees||{};cloud.marks=d.marks||{};cloud.hw=(d.hw&&typeof d.hw=='object')?d.hw:{};cloud.allowed=d.allowed||[];FEES=cloud.fees;MARKS=cloud.marks}
 function doLogin(){document.getElementById('loginMsg').innerText='Wait...';sessionStorage.setItem('kvLogin','1');firebase.auth().signInWithEmailAndPassword(document.getElementById('loginEmail').value.trim(),document.getElementById('loginPass').value).catch(function(){sessionStorage.removeItem('kvLogin');document.getElementById('loginMsg').innerText='Email / Password Wrong'})}
 firebase.auth().onAuthStateChanged(function(user){if(!user){uid=null;isAdmin=false;document.getElementById('adminBtns').style.display='none';document.getElementById('loginBox').style.display='flex';document.getElementById('loginPass').value='';return}uid=user.uid;isAdmin=(user.email||'').toLowerCase()==ADMIN_EMAIL;document.getElementById('adminBtns').style.display=isAdmin?'block':'none';
 db.collection('school').doc('karteek').get().then(function(doc){
@@ -153,25 +184,41 @@ else if(isAdmin){db.collection('users').doc(uid).get().then(function(old){if(old
 else{document.getElementById('loginBox').style.display='none';showClass();renderClassGrid()}
 }).catch(function(e){document.getElementById('loginMsg').innerText=e.message})});
 var CLASS_LIST=[['1-A','Class I-A','📚'],['1-B','Class I-B','📚'],['1-C','Class I-C','📚'],['2-A','Class II-A','🔢'],['2-B','Class II-B','🌍'],['2-C','Class II-C','🌈'],['3-A','Class III-A','📖'],['3-B','Class III-B','✏️'],['4-A','Class IV-A','🧮'],['4-B','Class IV-B','🎨'],['5-A','Class V-A','🔬'],['5-B','Class V-B','🏆'],['5-C','Class V-C','🏆'],['6','Class VI','🚀'],['7','Class VII','💡'],['8','Class VIII','🎯'],['9','Class IX','⭐'],['10','Class X','👑']];
-var curClass='1-A',curClassName='Class I-A',showAtt=false,showFee=false,showMark=false,FEES={},MARKS={};
+var curClass='1-A',curClassName='Class I-A',curExam='FA-1',showAtt=false,showFee=false,showMark=false,FEES={},MARKS={};
 function subjects(){return parseInt(curClass)<=5?['TEL','HIN','ENG','MAT','EVS']:['TEL','HIN','ENG','MAT','PHY','BIO','SOC']}
+function subName(c){return{TEL:'Telugu',HIN:'Hindi',ENG:'English',MAT:'Maths',EVS:'EVS',PHY:'Physics',BIO:'Biology',SOC:'Social'}[c]}
 function gradeOf(p){if(p>=90)return'A+';if(p>=80)return'A';if(p>=70)return'B+';if(p>=60)return'B';if(p>=50)return'C';if(p>=35)return'D';return'F'}
-function gradeColor(g){return{'A+':'#15803d','A':'#16a34a','B+':'#0284c7','B':'#2563eb','C':'#7c3aed','D':'#ea580c','F':'#dc2626'}[g]}
-function resultOf(mk){var tot=mk.reduce(function(a,b){return a+(+b||0)},0),per=mk.length?tot/mk.length:0,pass=mk.every(function(x){return(+x||0)>=35});return{tot:tot,per:per,pass:pass,grade:pass?gradeOf(per):'F'}}
+function gradeColor(g){return{'A+':'#15803d','A':'#16a34a','B+':'#0284c7','B':'#2563eb','C':'#7c3aed','D':'#ea580c','F':'#dc2626','-':'#555'}[g]}
+function resultOf(mk){var entered=mk.filter(function(x){return x!==''&&x!=null}).length,tot=mk.reduce(function(a,b){return a+(+b||0)},0),full=entered==mk.length&&entered>0,per=mk.length?tot/mk.length:0,pass=full&&mk.every(function(x){return(+x||0)>=35});return{tot:tot,per:per,pass:pass,entered:entered,full:full,grade:full?(pass?gradeOf(per):'F'):'-',label:entered==0?'NOT ENTERED':(!full?'ENTERING...':(pass?'✅ PASS':'❌ FAIL'))}}
+function fmtDate(s){if(!s)return'';var p=s.split('-');return p.length==3?p[2]+'-'+p[1]+'-'+p[0]:s}
 function load(){return cloud.students||{}}function save(d){cloud.students=d;cloudSave()}
 function students(c){return load()[c]||[]}function curList(){return students(curClass)}
 function attKey(){return curClass+'_'+document.getElementById('attSection').value+'_'+document.getElementById('attDate').value}
 function loadAtt(){return cloud.att[attKey()]||{}}function getAtt(i){return loadAtt()[i]||'P'}
-function setAtt(i,st){var a=loadAtt();a[i]=st;cloud.att[attKey()]=a;cloudSave();showClass()}
+function attTaken(){return Object.keys(loadAtt()).length>0}
+function setAtt(i,st){var a=loadAtt();if(!Object.keys(a).length)curList().forEach(function(s,j){a[j]='P'});a[i]=st;cloud.att[attKey()]=a;cloudSave();showClass()}
 function setAllAtt(st){var a={};curList().forEach(function(s,i){a[i]=st});cloud.att[attKey()]=a;cloudSave();showClass()}
-function saveAtt(){cloudSave();alert('Attendance Saved!\n'+curClassName+' - '+document.getElementById('attDate').value)}
+function saveAtt(){if(!attTaken())setAllAtt('P');cloudSave();alert('Attendance Saved!\n'+curClassName+' - '+fmtDate(document.getElementById('attDate').value))}
 function syncDay(){document.getElementById('daySection').value=document.getElementById('attSection').value;document.getElementById('dayDate').value=document.getElementById('attDate').value}
 function syncAtt(){document.getElementById('attSection').value=document.getElementById('daySection').value;document.getElementById('attDate').value=document.getElementById('dayDate').value}
+function weekDays(){var v=document.getElementById('weekDate').value||localDate(new Date()),d=new Date(v+'T00:00:00');d.setDate(d.getDate()-((d.getDay()+6)%7));var out=[];for(var i=0;i<6;i++){var x=new Date(d);x.setDate(d.getDate()+i);out.push(x)}return out}
+function weekAtt(i){var sec=document.getElementById('weekSection').value;return weekDays().map(function(d){var a=cloud.att[curClass+'_'+sec+'_'+localDate(d)];return a&&a[i]?a[i]:'-'})}
+function weekSheetHTML(l){if(!l.length)return '<div class="dayRow dayNotTaken">No Students</div>';var days=weekDays(),names=['MON','TUE','WED','THU','FRI','SAT'];
+var h='<table class="weekTable"><tr><th>Roll</th><th>Name</th>'+days.map(function(d,i){return '<th>'+names[i]+'<br>'+('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+'</th>'}).join('')+'<th>Present</th></tr>';
+l.forEach(function(s,i){var w=weekAtt(i),p=w.filter(function(x){return x=='P'||x=='L'}).length,taken=w.filter(function(x){return x!='-'&&x!='H'}).length;h+='<tr><td>'+(i+1)+'</td><td>'+s.name+'</td>'+w.map(function(x){return '<td class="w'+(x=='-'?'None':x)+'">'+x+'</td>'}).join('')+'<td>'+p+'/'+taken+'</td></tr>'});
+return h+'</table>'}
+function monthAtt(i){var sec=document.getElementById('monthSection').value,m=document.getElementById('monthDate').value||localDate(new Date()).slice(0,7),g={P:0,A:0,L:0,H:0,HD:0};
+Object.keys(cloud.att||{}).forEach(function(k){if(k.indexOf(curClass+'_'+sec+'_'+m)==0){var v=cloud.att[k][i];if(v&&g[v]!=undefined)g[v]++}});
+g.taken=g.P+g.A+g.L+g.HD;g.per=g.taken?Math.round((g.P+g.L)/g.taken*100):0;return g}
+function monthSheetHTML(l){if(!l.length)return '<div class="dayRow dayNotTaken">No Students</div>';
+var h='<table class="weekTable"><tr><th>Roll</th><th>Name</th><th>P</th><th>A</th><th>L</th><th>HD</th><th>%</th></tr>';
+l.forEach(function(s,i){var g=monthAtt(i);h+='<tr><td>'+(i+1)+'</td><td>'+s.name+'</td><td class="wP">'+g.P+'</td><td class="wA">'+g.A+'</td><td class="wL">'+g.L+'</td><td class="wHD">'+g.HD+'</td><td>'+g.per+'%</td></tr>'});
+return h+'</table>'}
 function buildSelects(){var h=CLASS_LIST.map(function(c){return '<option value="'+c[0]+'">'+c[2]+' '+c[1]+'</option>'}).join('');document.querySelectorAll('.classSel').forEach(function(s){s.innerHTML=h});document.getElementById('addClass').innerHTML=h;document.getElementById('bulkClass').innerHTML=h}
 function showSec(id){document.getElementById('homeView').style.display='none';document.querySelectorAll('.section').forEach(function(s){s.classList.remove('show')});document.getElementById('sec-'+id).classList.add('show');scrollTo(0,0)}
 function goToSec(id){showSec(id);showClass()}function goBack(){document.querySelectorAll('.section').forEach(function(s){s.classList.remove('show')});document.getElementById('homeView').style.display='block';scrollTo(0,0)}
 function openAllClasses(){renderClassGrid();showSec('classes')}
-function renderClassGrid(){document.getElementById('classGrid').innerHTML=CLASS_LIST.map(function(c){return '<div class="classCard" onclick="selectClass(\''+c[0]+'\')"><div class="icon">'+c[2]+'</div><div class="name">'+c[1]+'</div><div class="count">'+students(c[0]).length+' Students</div></div>'}).join('')}
+function renderClassGrid(){document.getElementById('classGrid').innerHTML=CLASS_LIST.map(function(c){return '<div class="classCard" onclick="selectClass(\''+c[0]+'\')"><div class="classNum">'+parseInt(c[0])+'</div><div class="name">'+c[1]+'</div><div class="count">'+students(c[0]).length+' Students</div></div>'}).join('')}
 function selectClass(id){changeClass(id);showStudents()}
 function changeClass(v){curClass=String(v);CLASS_LIST.forEach(function(c){if(c[0]==curClass)curClassName=c[1]});document.querySelectorAll('.classSel').forEach(function(s){s.value=curClass});document.getElementById('addClass').value=curClass;document.getElementById('bulkClass').value=curClass;showAtt=showFee=showMark=false;showClass()}
 function addStudent(){var n=document.getElementById('addName'),p=document.getElementById('addPhone'),c=document.getElementById('addClass').value;if(!n.value.trim())return alert('Enter Student Name');var d=load();d[c]=d[c]||[];d[c].push({name:n.value.trim().toUpperCase(),phone:p.value.trim()});save(d);n.value='';p.value='';alert('Saved!');selectClass(c)}
@@ -180,43 +227,84 @@ function delStudent(i){if(!confirm('Delete?'))return;var d=load();d[curClass].sp
 function showStudents(){document.getElementById('studentsTitle').innerText=curClassName+' - STUDENTS';var l=curList(),h=l.length?'':'<div class="emptyBox">No Students</div>';
 l.forEach(function(s,i){var ph=s.phone?s.phone.replace(/\D/g,'').slice(-10):'';h+='<div class="stuCard"><div class="avatar">'+s.name[0]+'</div><div class="stuInfo"><div class="stuRoll">ROLL '+(i+1)+'</div><div class="stuName">'+s.name+'</div><div>📱 '+s.phone+'</div>'+(ph?'<a class="callBtn2" href="tel:+91'+ph+'">📞 Call</a> <a class="callBtn" href="https://wa.me/91'+ph+'">WhatsApp</a> ':'')+'<a href="#" onclick="delStudent('+i+');return false" style="color:#f87171;font-weight:bold">Delete</a></div></div>'});
 document.getElementById('studentsList').innerHTML=h;var ph=l.filter(function(s){return s.phone}).length;document.getElementById('stuStatTotal').innerText=l.length;document.getElementById('stuStatPhone').innerText=ph;document.getElementById('stuStatNoPhone').innerText=l.length-ph;showSec('students')}
-function getFee(i){var k=curClass+'_'+i;return FEES[k]||(FEES[k]={total:1200,paid:0})}
-function getMark(i){var k=curClass+'_'+i,n=subjects().length;if(!MARKS[k])MARKS[k]=Array(n).fill(0);while(MARKS[k].length<n)MARKS[k].push(0);return MARKS[k].slice(0,n)}
-function attBtn(i,st){return '<button class="stBtn '+(getAtt(i)==st?'st'+st:'')+'" onclick="setAtt('+i+',\''+st+'\')">'+st+'</button>'}
-function daySheetHTML(l){var g={P:[],A:[],L:[],H:[],HD:[]};l.forEach(function(s,i){g[getAtt(i)].push((i+1)+'. '+s.name)});
+function getFee(i){var k=curClass+'_'+i;return FEES[k]||(FEES[k]={total:1200,paid:0,date:''})}
+function markKey(i){return curClass+'_'+curExam+'_'+i}
+function getMark(i){var k=markKey(i),n=subjects().length;if(!MARKS[k]&&curExam=='FA-1'&&MARKS[curClass+'_'+i])MARKS[k]=MARKS[curClass+'_'+i].map(function(x){return x==0?'':x});if(!MARKS[k])MARKS[k]=Array(n).fill('');while(MARKS[k].length<n)MARKS[k].push('');return MARKS[k].slice(0,n)}
+function attBtn(i,st){return '<button class="stBtn '+(attTaken()&&getAtt(i)==st?'st'+st:'')+'" onclick="setAtt('+i+',\''+st+'\')">'+st+'</button>'}
+function daySheetHTML(l){if(!attTaken())return '<div class="dayRow dayNotTaken">⚠️ ATTENDANCE NOT TAKEN YET</div>';var g={P:[],A:[],L:[],H:[],HD:[]};l.forEach(function(s,i){g[getAtt(i)].push((i+1)+'. '+s.name)});
 return '<div class="dayRow dayPresent"><b>✅ PRESENT ('+g.P.length+')</b><span>'+(g.P.join(', ')||'-')+'</span></div><div class="dayRow dayAbsent"><b>❌ ABSENT ('+g.A.length+')</b><span>'+(g.A.join(', ')||'-')+'</span></div><div class="dayRow dayLate"><b>⏰ LATE ('+g.L.length+')</b><span>'+(g.L.join(', ')||'-')+'</span></div><div class="dayRow dayHoliday"><b>🏖️ HOLIDAY ('+g.H.length+')</b><span>'+(g.H.join(', ')||'-')+'</span></div><div class="dayRow dayHalf"><b>🌗 HALF DAY ('+g.HD.length+')</b><span>'+(g.HD.join(', ')||'-')+'</span></div>'}
-function showClass(){var l=curList(),subs=subjects();document.querySelectorAll('.countLabel').forEach(function(e){e.innerText=curClassName+' - '+l.length+' Students'});
+function getHw(){if(!cloud.hw||typeof cloud.hw!='object')cloud.hw={};return cloud.hw[curClass]||(cloud.hw[curClass]={})}
+function saveHw(code,el){getHw()[code]=el.value;cloudSave()}
+function renderHw(){var hw=getHw();document.getElementById('hwDateLabel').innerText='📅 '+document.getElementById('todayLabel').innerText;
+document.getElementById('hwSubjects').innerHTML=subjects().map(function(c){return '<div class="attLabel">'+subName(c)+'</div><input placeholder="'+subName(c)+' Homework" value="'+(hw[c]||'').replace(/"/g,'&quot;')+'" oninput="saveHw(\''+c+'\',this)">'}).join('')}
+function showClass(){var l=curList(),subs=subjects();document.querySelectorAll('.countLabel').forEach(function(e){if(e.id!='hwDateLabel')e.innerText=curClassName+' - '+l.length+' Students'});
 var h='',f='',m='';if(!l.length)h=f=m='<div class="emptyBox">No Students - ADD STUDENT</div>';
-else{h='<table class="attTable"><tr><th>#</th><th>Roll</th><th>Name</th><th>Attendance</th></tr>';
-l.forEach(function(s,i){if(i<(showAtt?999:10))h+='<tr><td>'+(i+1)+'</td><td>'+(i+1)+'</td><td>'+s.name+'</td><td>'+attBtn(i,'P')+attBtn(i,'L')+attBtn(i,'A')+attBtn(i,'H')+attBtn(i,'HD')+'</td></tr>'});h+='</table>'}
+else{h='<table class="attTable"><tr><th>Roll</th><th>Name</th><th>Attendance</th></tr>';
+l.forEach(function(s,i){if(i<(showAtt?999:10))h+='<tr><td>'+(i+1)+'</td><td>'+s.name+'</td><td>'+attBtn(i,'P')+attBtn(i,'L')+attBtn(i,'A')+attBtn(i,'H')+attBtn(i,'HD')+'</td></tr>'});h+='</table>'}
 l.forEach(function(s,i){
-if(i<(showFee?999:4)){var fee=getFee(i);f+='<div class="stuCard"><div class="avatar avatarFee">'+s.name[0]+'</div><div class="stuInfo"><div class="stuName">'+s.name+'</div><div class="feeRow"><div class="feeBox"><label>TOTAL</label><input value="'+fee.total+'" oninput="calcFee('+i+',this)"></div><div class="feeBox"><label>PAID</label><input value="'+fee.paid+'" oninput="calcFee('+i+',this)"></div><div class="feeBox"><label>PENDING</label><b class="pend">'+(fee.total-fee.paid)+'</b></div></div></div></div>'}
-if(i<(showMark?999:4)){var mk=getMark(i),r=resultOf(mk);m+='<div class="stuCard markCard"><div class="markHead"><div class="avatar avatarMark">'+s.name[0]+'</div><div class="stuName">'+s.name+'</div><div class="gradeBadge mBadge" style="background:'+gradeColor(r.grade)+'"><span class="mBadgeGrade">'+r.grade+'</span><small>GRADE</small></div></div><div class="markRow" style="grid-template-columns:repeat('+subs.length+',1fr)">'+subs.map(function(x,j){return '<div class="markBox"><label>'+x+'</label><input type="number" value="'+mk[j]+'" oninput="calcMark('+i+',this)"><div class="subRes" style="color:'+gradeColor(gradeOf(mk[j]))+'">'+gradeOf(mk[j])+' '+(mk[j]>=35?'PASS':'FAIL')+'</div></div>'}).join('')+'</div><div class="markResult">TOTAL: <span class="mtot">'+r.tot+'</span> / '+(subs.length*100)+' | <span class="mper">'+r.per.toFixed(1)+'%</span> | GRADE: <span class="mgrade">'+r.grade+'</span> | <span class="mres '+(r.pass?'passTxt':'failTxt')+'">'+(r.pass?'✅ PASS':'❌ FAIL')+'</span></div></div>'}});
+if(i<(showFee?999:4)){var fee=getFee(i);f+='<div class="stuCard"><div class="avatar avatarFee">'+s.name[0]+'</div><div class="stuInfo"><div class="stuName">'+s.name+'</div><div class="feeRow"><div class="feeBox"><label>TOTAL</label><input value="'+fee.total+'" oninput="calcFee('+i+',this)"></div><div class="feeBox"><label>PAID</label><input value="'+fee.paid+'" oninput="calcFee('+i+',this)"></div><div class="feeBox"><label>PENDING</label><b class="pend">'+(fee.total-fee.paid)+'</b></div></div><div style="margin-top:8px;background:#1f1f1f;border-radius:10px;padding:6px 10px"><label style="font-size:9px;font-weight:bold;color:#fbbf24">📅 PAID DATE</label><input type="date" value="'+(fee.date||'')+'" onchange="calcFeeDate('+i+',this)" style="padding:7px;border:0;background:#333;margin:3px 0 0"></div></div></div>'}
+if(i<(showMark?999:4)){var mk=getMark(i),r=resultOf(mk);m+='<div class="stuCard markCard"><div class="markHead"><div class="avatar avatarMark">'+s.name[0]+'</div><div class="stuName">'+s.name+'</div><div class="gradeBadge mBadge" style="background:'+gradeColor(r.grade)+'"><span class="mBadgeGrade">'+r.grade+'</span><small>GRADE</small></div></div><div class="markRow" style="grid-template-columns:repeat('+subs.length+',1fr)">'+subs.map(function(x,j){var v=mk[j];return '<div class="markBox"><label>'+x+'</label><input type="number" placeholder="-" value="'+v+'" oninput="calcMark('+i+',this)"><div class="subRes" style="color:'+(v===''?'#aaa':gradeColor(gradeOf(v)))+'">'+(v===''?'':gradeOf(v)+' '+(v>=35?'PASS':'FAIL'))+'</div></div>'}).join('')+'</div><div class="markResult">TOTAL: <span class="mtot">'+r.tot+'</span> / '+(subs.length*100)+' | <span class="mper">'+(r.full?r.per.toFixed(1)+'%':'-')+'</span> | GRADE: <span class="mgrade">'+r.grade+'</span> | <span class="mres '+(r.full?(r.pass?'passTxt':'failTxt'):'greyTxt')+'">'+r.label+'</span></div></div>'}});
 document.getElementById('list').innerHTML=h;document.getElementById('feeList').innerHTML=f;document.getElementById('markList').innerHTML=m;
-var info=curClassName+' | '+document.getElementById('attSection').value+' | '+document.getElementById('attDate').value;
+var info=curClassName+' | '+document.getElementById('attSection').value+' | '+fmtDate(document.getElementById('attDate').value);
 document.getElementById('daySheetInfo').innerText=info;document.getElementById('daySheetInfo2').innerText=info;
-document.getElementById('daySheet').innerHTML=daySheetHTML(l);document.getElementById('daySheet2').innerHTML=daySheetHTML(l);updateStats();updateDash()}
-function updateStats(){var l=curList(),p=0,a=0,ft=0,fp=0,sum=0,top=0,pass=0;l.forEach(function(s,i){if(getAtt(i)=='P')p++;if(getAtt(i)=='A')a++;ft+=getFee(i).total;fp+=getFee(i).paid;var r=resultOf(getMark(i));sum+=r.per;top=Math.max(top,r.tot);if(r.pass)pass++});
-document.getElementById('statTotal').innerText=l.length;document.getElementById('statPresent').innerText=p;document.getElementById('statAbsent').innerText=a;document.getElementById('feeStatTotal').innerText='₹'+ft;document.getElementById('feeStatPaid').innerText='₹'+fp;document.getElementById('feeStatPending').innerText='₹'+(ft-fp);document.getElementById('markStatAvg').innerText=(l.length?Math.round(sum/l.length):0)+'%';document.getElementById('markStatTop').innerText=top;document.getElementById('markStatPass').innerText=pass+'/'+l.length}
+document.getElementById('daySheet').innerHTML=daySheetHTML(l);document.getElementById('daySheet2').innerHTML=daySheetHTML(l);
+var wd=weekDays();document.getElementById('weekInfo').innerText=curClassName+' | '+document.getElementById('weekSection').value+' | '+fmtDate(localDate(wd[0]))+' to '+fmtDate(localDate(wd[5]));
+document.getElementById('weekSheet').innerHTML=weekSheetHTML(l);
+document.getElementById('monthInfo').innerText=curClassName+' | '+document.getElementById('monthSection').value+' | '+document.getElementById('monthDate').value;
+document.getElementById('monthSheet').innerHTML=monthSheetHTML(l);renderHw();updateStats();updateDash()}
+function updateStats(){var l=curList(),p=0,a=0,ft=0,fp=0,sum=0,top=0,pass=0,done=0;l.forEach(function(s,i){if(attTaken()&&getAtt(i)=='P')p++;if(attTaken()&&getAtt(i)=='A')a++;ft+=getFee(i).total;fp+=getFee(i).paid;var r=resultOf(getMark(i));if(r.full){done++;sum+=r.per;top=Math.max(top,r.tot);if(r.pass)pass++}});
+document.getElementById('statTotal').innerText=l.length;document.getElementById('statPresent').innerText=p;document.getElementById('statAbsent').innerText=a;document.getElementById('feeStatTotal').innerText='₹'+ft;document.getElementById('feeStatPaid').innerText='₹'+fp;document.getElementById('feeStatPending').innerText='₹'+(ft-fp);document.getElementById('markStatAvg').innerText=(done?Math.round(sum/done):0)+'%';document.getElementById('markStatTop').innerText=top;document.getElementById('markStatPass').innerText=pass+'/'+done}
 function updateDash(){var t=0,p=0,a=0,f=0,today=localDate(new Date());Object.values(cloud.students||{}).forEach(function(l){t+=l.length});Object.keys(cloud.att||{}).forEach(function(k){if(k.endsWith('_'+today))Object.values(cloud.att[k]).forEach(function(v){if(v=='P')p++;if(v=='A')a++})});Object.values(FEES||{}).forEach(function(x){f+=+x.paid||0});document.getElementById('dashTotal').innerText=t;document.getElementById('dashPresent').innerText=p;document.getElementById('dashAbsent').innerText=a;document.getElementById('dashPresentLab').innerText='PRESENT';document.getElementById('dashAbsentLab').innerText='ABSENT';
 if(new Date().getDay()==0&&p==0&&a==0){document.getElementById('dashPresent').innerText='🏖️';document.getElementById('dashPresentLab').innerText='HOLIDAY';document.getElementById('dashAbsent').innerText='-'}
 document.getElementById('dashFees').innerText='₹'+f}
-function calcFee(i,el){var c=el.closest('.stuCard'),inp=c.getElementsByTagName('input'),fee=getFee(i);fee.total=+inp[0].value||0;fee.paid=+inp[1].value||0;c.querySelector('.pend').innerText=fee.total-fee.paid;updateStats();updateDash();cloudSave()}
-function calcMark(i,el){var c=el.closest('.stuCard'),inp=c.getElementsByTagName('input'),mk=getMark(i);for(var j=0;j<inp.length;j++){mk[j]=+inp[j].value||0;var sr=c.querySelectorAll('.subRes')[j],g=gradeOf(mk[j]);sr.innerText=g+' '+(mk[j]>=35?'PASS':'FAIL');sr.style.color=gradeColor(g)}MARKS[curClass+'_'+i]=mk;var r=resultOf(mk);c.querySelector('.mtot').innerText=r.tot;c.querySelector('.mper').innerText=r.per.toFixed(1)+'%';c.querySelector('.mgrade').innerText=r.grade;c.querySelector('.mBadgeGrade').innerText=r.grade;c.querySelector('.mBadge').style.background=gradeColor(r.grade);var mr=c.querySelector('.mres');mr.innerText=r.pass?'✅ PASS':'❌ FAIL';mr.className='mres '+(r.pass?'passTxt':'failTxt');updateStats();cloudSave()}
-function hwMessage(){return 'KARTEEK VIDYALAYAM\n'+curClassName+' HOMEWORK\n'+document.getElementById('todayLabel').innerText+'\n'+document.getElementById('hwText').value}
-function previewHw(inp){var f=inp.files[0],img=document.getElementById('hwPreview');if(!f){img.style.display='none';return}img.src=URL.createObjectURL(f);img.style.display='block'}
-async function shareHomework(){var f=document.getElementById('hwFile').files[0],msg=hwMessage();
-if(f&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({title:'KARTEEK VIDYALAYAM HOMEWORK',text:msg,files:[f]});return}catch(e){if(e.name=='AbortError')return}}
-if(f){var a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();alert('Photo downloaded. Attach it in WhatsApp and send.')}
-window.open('https://wa.me/?text='+encodeURIComponent(msg))}
+function calcFee(i,el){var c=el.closest('.stuCard'),inp=c.getElementsByTagName('input'),fee=getFee(i);fee.total=+inp[0].value||0;fee.paid=+inp[1].value||0;if(fee.paid>0&&!fee.date){fee.date=localDate(new Date());inp[2].value=fee.date}if(fee.paid==0){fee.date='';inp[2].value=''}c.querySelector('.pend').innerText=fee.total-fee.paid;updateStats();updateDash();cloudSave()}
+function calcFeeDate(i,el){getFee(i).date=el.value;cloudSave()}
+function calcMark(i,el){var c=el.closest('.stuCard'),inp=c.getElementsByTagName('input'),mk=getMark(i);for(var j=0;j<inp.length;j++){mk[j]=inp[j].value===''?'' :+inp[j].value;var sr=c.querySelectorAll('.subRes')[j];if(mk[j]===''){sr.innerText=''}else{var g=gradeOf(mk[j]);sr.innerText=g+' '+(mk[j]>=35?'PASS':'FAIL');sr.style.color=gradeColor(g)}}MARKS[markKey(i)]=mk;var r=resultOf(mk);c.querySelector('.mtot').innerText=r.tot;c.querySelector('.mper').innerText=r.full?r.per.toFixed(1)+'%':'-';c.querySelector('.mgrade').innerText=r.grade;c.querySelector('.mBadgeGrade').innerText=r.grade;c.querySelector('.mBadge').style.background=gradeColor(r.grade);var mr=c.querySelector('.mres');mr.innerText=r.label;mr.className='mres '+(r.full?(r.pass?'passTxt':'failTxt'):'greyTxt');updateStats();cloudSave()}
+function hwLines(){var hw=getHw();return subjects().filter(function(c){return hw[c]&&hw[c].trim()}).map(function(c){return subName(c)+': '+hw[c].trim()})}
+function hwMessage(){var lines=hwLines(),extra=document.getElementById('extraText').value.trim();if(extra)extra.split('\n').forEach(function(e){lines.push(e)});return 'KARTEEK VIDYALAYAM\n'+curClassName+' HOMEWORK\n'+document.getElementById('todayLabel').innerText+(lines.length?'\n'+lines.join('\n'):'')}
+function sendOnlyText(){window.open('https://wa.me/?text='+encodeURIComponent(hwMessage()))}
+function previewHw(inp){var f=inp.files[0],img=document.getElementById('hwPreview');document.getElementById('hwFileName').innerText=f?('✅ '+f.name):'';if(!f){img.style.display='none';return}img.src=URL.createObjectURL(f);img.style.display='block'}
+function makeHwFile(f){return new Promise(function(resolve){var img=new Image();img.onload=function(){var W=1080,photoH=Math.round(img.height*(W/img.width)),lines=[],allLines=hwLines(),extra=document.getElementById('extraText').value.trim();
+if(extra)extra.split('\n').forEach(function(e){allLines.push(e)});
+allLines.forEach(function(line){while(line.length>40){lines.push(line.slice(0,40));line='   '+line.slice(40)}lines.push(line)});
+var headH=170,textH=lines.length*60+40,c=document.createElement('canvas');c.width=W;c.height=headH+textH+photoH;var x=c.getContext('2d');
+x.fillStyle='#111111';x.fillRect(0,0,W,headH+textH);x.textAlign='center';x.fillStyle='#fbbf24';x.font='900 54px Arial';x.fillText('KARTEEK VIDYALAYAM',W/2,68);
+x.fillStyle='#ffffff';x.font='bold 40px Arial';x.fillText(curClassName+' HOMEWORK',W/2,126);x.font='bold 34px Arial';x.fillStyle='#fbbf24';x.fillText(document.getElementById('todayLabel').innerText,W/2,166);
+x.textAlign='left';x.fillStyle='#ffffff';x.font='bold 44px Arial';lines.forEach(function(line,i){x.fillText(line,50,headH+58+i*60)});
+x.drawImage(img,0,headH+textH,W,photoH);
+c.toBlob(function(b){resolve(new File([b],'homework-diary.jpg',{type:'image/jpeg'}))},'image/jpeg',0.92)};img.src=URL.createObjectURL(f)})}
+async function shareHomework(){var f=document.getElementById('hwFile').files[0];
+if(!f){sendOnlyText();return}
+var combined=await makeHwFile(f);
+if(navigator.canShare&&navigator.canShare({files:[combined]})){try{await navigator.share({title:'KARTEEK VIDYALAYAM HOMEWORK',files:[combined]});return}catch(e){if(e.name=='AbortError')return}}
+var a=document.createElement('a');a.href=URL.createObjectURL(combined);a.download='homework-diary.jpg';a.click();alert('Text + Diary kalipina okka photo download ayindi. WhatsApp lo attach chesi pampu.')}
+function eventMessage(){var n=document.getElementById('eventName').value.trim(),d=document.getElementById('eventDate').value,t=document.getElementById('eventText').value.trim();
+return 'KARTEEK VIDYALAYAM\n🎉 '+(n||'EVENT')+'\n'+curClassName+(d?'\n📅 '+fmtDate(d):'')+(t?'\n'+t:'')}
+function previewEvent(inp){var box=document.getElementById('eventPreview');box.innerHTML='';
+document.getElementById('eventFileName').innerText=inp.files.length?('✅ '+inp.files.length+' Photos Selected'):'';
+Array.from(inp.files).forEach(function(f){var img=document.createElement('img');img.src=URL.createObjectURL(f);box.appendChild(img)})}
+function makeEventFile(f){return new Promise(function(resolve){var img=new Image();img.onload=function(){var W=1080,photoH=Math.round(img.height*(W/img.width)),lines=[];
+eventMessage().split('\n').forEach(function(line){while(line.length>40){lines.push(line.slice(0,40));line='   '+line.slice(40)}lines.push(line)});
+var textH=lines.length*60+40,c=document.createElement('canvas');c.width=W;c.height=textH+photoH;var x=c.getContext('2d');
+x.fillStyle='#111111';x.fillRect(0,0,W,textH);x.textAlign='left';
+lines.forEach(function(line,i){x.fillStyle=i==0?'#fbbf24':'#ffffff';x.font=(i==0?'900 50px Arial':'bold 42px Arial');x.fillText(line,45,65+i*60)});
+x.drawImage(img,0,textH,W,photoH);
+c.toBlob(function(b){resolve(new File([b],'event.jpg',{type:'image/jpeg'}))},'image/jpeg',0.92)};img.src=URL.createObjectURL(f)})}
+async function shareEvent(){var files=Array.from(document.getElementById('eventFile').files);
+if(!files.length){window.open('https://wa.me/?text='+encodeURIComponent(eventMessage()));return}
+files[0]=await makeEventFile(files[0]);
+if(navigator.canShare&&navigator.canShare({files:files})){try{await navigator.share({title:'KARTEEK VIDYALAYAM EVENT',files:files})}catch(e){}}
+else alert('Ee phone lo photos + text okesari share avvatledu. Chrome lo open chesi try cheyyi.')}
 var sendQueue=[],sendPos=0,sendBtnId='';
-function startSend(id){sendBtnId=id;sendPos=0;sendQueue=curList().map(function(s,i){return{s:s,i:i}}).filter(function(x){if(!x.s.phone||x.s.phone.replace(/\D/g,'').length<10)return false;if(id=='nextBtn')return getAtt(x.i)=='A';if(id=='nextFeeBtn')return getFee(x.i).total-getFee(x.i).paid>0;return true});
-if(!sendQueue.length)return alert(id=='nextBtn'?'No Absent Students / No Phone Number':'No one to send');
+function startSend(id){sendBtnId=id;sendPos=0;sendQueue=curList().map(function(s,i){return{s:s,i:i}}).filter(function(x){if(!x.s.phone||x.s.phone.replace(/\D/g,'').length<10)return false;if(id=='nextBtn')return attTaken()&&getAtt(x.i)=='A';if(id=='nextFeeBtn')return getFee(x.i).total-getFee(x.i).paid>0;if(id=='nextMarkBtn')return resultOf(getMark(x.i)).full;return true});
+if(!sendQueue.length)return alert(id=='nextBtn'?'No Absent Students / No Phone Number':id=='nextMarkBtn'?'Marks not entered fully for anyone':'No one to send');
 document.getElementById(id).style.display='block';sendCur()}
 function sendCur(){var x=sendQueue[sendPos];if(!x)return;var phone=x.s.phone.replace(/\D/g,'').slice(-10),msg='';
-if(sendBtnId=='nextBtn')msg='Dear Parent, Message from KARTEEK VIDYALAYAM.\nYour child '+x.s.name+', '+curClassName+' was ABSENT to school today ('+document.getElementById('attDate').value+').\nPlease inform the reason. Thank you.';
-else if(sendBtnId=='nextFeeBtn'){var fee=getFee(x.i);msg='Dear Parent, KARTEEK VIDYALAYAM\n'+x.s.name+', '+curClassName+'\nFee Total: Rs.'+fee.total+'\nPaid: Rs.'+fee.paid+'\nPending: Rs.'+(fee.total-fee.paid)+'\nPlease pay the fee. Thank you.'}
-else{var mk=getMark(x.i),r=resultOf(mk),subs=subjects();msg='KARTEEK VIDYALAYAM - MARK SHEET\n'+x.s.name+', '+curClassName+'\n'+subs.map(function(s,j){return s+': '+mk[j]}).join('\n')+'\nTOTAL: '+r.tot+'/'+(subs.length*100)+' | '+r.per.toFixed(1)+'% | GRADE: '+r.grade+' | '+(r.pass?'PASS':'FAIL')}
+if(sendBtnId=='nextBtn')msg='Dear Parent, Message from KARTEEK VIDYALAYAM.\nYour child '+x.s.name+', '+curClassName+' was ABSENT to school today ('+fmtDate(document.getElementById('attDate').value)+').\nPlease inform the reason. Thank you.';
+else if(sendBtnId=='nextFeeBtn'){var fee=getFee(x.i);msg='Dear Parent, KARTEEK VIDYALAYAM\n'+x.s.name+', '+curClassName+'\nFee Total: Rs.'+fee.total+'\nPaid: Rs.'+fee.paid+(fee.date?'\nPaid Date: '+fmtDate(fee.date):'')+'\nPending: Rs.'+(fee.total-fee.paid)+'\nPlease pay the fee. Thank you.'}
+else if(sendBtnId=='nextWeekBtn'){var w=weekAtt(x.i),wd=weekDays(),names=['Mon','Tue','Wed','Thu','Fri','Sat'],p=w.filter(function(v){return v=='P'||v=='L'}).length,taken=w.filter(function(v){return v!='-'&&v!='H'}).length;msg='KARTEEK VIDYALAYAM - WEEKLY SHEET\n'+x.s.name+', '+curClassName+'\nWeek: '+fmtDate(localDate(wd[0]))+' to '+fmtDate(localDate(wd[5]))+'\n'+names.map(function(n,j){return n+': '+w[j]}).join(' | ')+'\nPresent: '+p+'/'+taken+' days. Thank you.'}
+else if(sendBtnId=='nextMonthBtn'){var g=monthAtt(x.i);msg='KARTEEK VIDYALAYAM - MONTHLY SHEET\n'+x.s.name+', '+curClassName+'\nMonth: '+document.getElementById('monthDate').value+'\nPresent: '+g.P+' | Absent: '+g.A+' | Late: '+g.L+' | Half Day: '+g.HD+'\nAttendance: '+g.per+'%. Thank you.'}
+else{var mk=getMark(x.i),r=resultOf(mk),subs=subjects();msg='KARTEEK VIDYALAYAM - MARK SHEET\nExam: '+curExam+'\n'+x.s.name+', '+curClassName+'\n'+subs.map(function(s,j){return s+': '+(mk[j]===''?'':mk[j])}).join('\n')+'\nTOTAL: '+r.tot+'/'+(subs.length*100)+' | '+r.per.toFixed(1)+'% | GRADE: '+r.grade+' | '+(r.pass?'PASS':'FAIL')}
 document.getElementById(sendBtnId).innerText='NEXT ('+(sendPos+1)+'/'+sendQueue.length+') - '+x.s.name;
 window.open('https://wa.me/91'+phone+'?text='+encodeURIComponent(msg))}
 function nextParent(){sendPos++;if(sendPos<sendQueue.length)sendCur();else{document.getElementById(sendBtnId).style.display='none';alert('✅ Sent to All!')}}
@@ -237,10 +325,10 @@ document.getElementById('todayLabel').innerText=ds;
 var sp={"01-26":"Republic Day","08-15":"Independence Day","10-02":"Gandhi Jayanti","09-05":"Teachers Day","11-14":"Childrens Day","12-25":"Christmas","01-01":"New Year","08-29":"National Sports Day"}[('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2)];
 document.getElementById('tickerText').innerText='KARTEEK VIDYALAYAM ★ Admissions Open ★ Quality Education ★ Discipline ★ Best Results ★'+(sp?' '+sp+' Wishes ★':'');
 var today=localDate(t);
-if(lastDate&&lastDate!=today){document.getElementById('attDate').value=today;document.getElementById('dayDate').value=today;document.getElementById('weekDate').value=today;document.getElementById('monthDate').value=today.slice(0,7);showClass()}
+if(lastDate&&lastDate!=today){document.getElementById('attDate').value=today;document.getElementById('dayDate').value=today;document.getElementById('weekDate').value=today;document.getElementById('eventDate').value=today;document.getElementById('monthDate').value=today.slice(0,7);showClass()}
 lastDate=today}
 var t0=new Date();
-document.getElementById('attDate').value=document.getElementById('dayDate').value=document.getElementById('weekDate').value=localDate(t0);
+document.getElementById('attDate').value=document.getElementById('dayDate').value=document.getElementById('weekDate').value=document.getElementById('eventDate').value=localDate(t0);
 document.getElementById('monthDate').value=localDate(t0).slice(0,7);
 updateDate();setInterval(updateDate,30000);showClass();renderClassGrid();
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}
