@@ -27,6 +27,7 @@ select,input,textarea{width:100%;padding:11px;border-radius:12px;border:2px soli
 .menuCard{background:linear-gradient(145deg,#3a3a3a,#1f1f1f)!important;border-radius:16px;padding:10px 2px;text-align:center;color:#fff;font-weight:bold;cursor:pointer;min-height:76px;box-sizing:border-box;box-shadow:0 6px 12px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.15);font-size:11px;line-height:1.35}
 .menuCard:active{transform:scale(.96)}
 .menuCard .icon{font-size:22px;display:block;margin-bottom:4px}
+.menuCard .icon svg{width:26px;height:26px;stroke:#fbbf24;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tickerWrap{display:flex;background:#7f1d1d;border-radius:14px;overflow:hidden;margin:8px 0}.tickerLabel{background:#000;color:#fbbf24;font-weight:900;padding:12px 10px;font-size:12px}
 .tickerBox{flex:1;overflow:hidden;background:#2b2b2b}.tickerText{display:inline-block;white-space:nowrap;font-weight:bold;color:#fbbf24;padding-left:100%;animation:t 22s linear infinite}
 @keyframes t{to{transform:translateX(-100%)}}
@@ -71,24 +72,25 @@ select,input,textarea{width:100%;padding:11px;border-radius:12px;border:2px soli
 </style></head><body>
 <div id="loginBox"><div class="loginCard"><img src="header.jpg" onerror="this.style.display='none'"><img src="school.jpg" style="margin-top:10px" onerror="this.style.display='none'"><p><b>LOGIN</b></p><input id="loginEmail" type="email" placeholder="Email" autocomplete="off"><input id="loginPass" type="password" placeholder="Password" autocomplete="new-password"><label style="display:block;text-align:left;font-weight:bold;margin:6px 0"><input type="checkbox" style="width:auto;transform:scale(1.3)" onclick="document.getElementById('loginPass').type=this.checked?'text':'password'"> Show Password</label><button class="waBlue" onclick="doLogin()">🔐 LOGIN</button><p id="loginMsg" style="color:#f87171;font-weight:bold"></p></div></div>
 <div id="homeView">
-<div class="top" style="display:flex;align-items:center;gap:10px;text-align:left"><div style="width:52px;height:52px;min-width:52px;border-radius:50%;background:#f59e0b;color:#000;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px">KV</div><div><div style="font-weight:900;font-size:17px">KARTEEK VIDYALAYAM</div><span class="dateLabel" id="todayLabel" style="margin-top:4px;padding:3px 12px;font-size:12px"></span></div></div>
+<div class="top" style="padding:6px"><img src="header.jpg" style="height:72px!important;width:100%!important;object-fit:contain!important" onerror="this.style.display='none'"><span class="dateLabel" id="todayLabel" style="margin-top:4px;padding:3px 12px;font-size:12px"></span></div>
 <div class="tickerWrap"><div class="tickerLabel">📢 NEWS</div><div class="tickerBox"><div class="tickerText" id="tickerText"></div></div></div>
 <button class="allClassBtn" onclick="openAllClasses()">🎓 ALL CLASSES</button>
 <div class="statsGrid" style="grid-template-columns:1fr 1fr 1fr 1fr"><div class="statBox statTotal"><span class="num" id="dashTotal">0</span><span class="lab">STUDENTS</span></div><div class="statBox statPresent"><span class="num" id="dashPresent">0</span><span class="lab">PRESENT</span></div><div class="statBox statAbsent"><span class="num" id="dashAbsent">0</span><span class="lab">ABSENT</span></div><div class="statBox statFeePaid"><span class="num" id="dashFees">₹0</span><span class="lab">FEES</span></div></div>
 <div class="card"><h3 style="text-align:center">DIRECT MENU</h3><div class="menuGrid">
-<div class="menuCard" onclick="goToSec('att')"><span class="icon">📋</span>ATTENDANCE</div>
-<div class="menuCard" onclick="goToSec('fee')"><span class="icon">💰</span>FEES</div>
-<div class="menuCard" onclick="goToSec('mark')"><span class="icon">📝</span>MARK SHEET</div>
-<div class="menuCard" onclick="goToSec('hw')"><span class="icon">📚</span>HOMEWORK</div>
-<div class="menuCard" onclick="goToSec('daysheet')"><span class="icon">🗒️</span>DAY SHEET</div>
-<div class="menuCard" onclick="goToSec('week')"><span class="icon">📅</span>WEEKLY TEST</div>
-<div class="menuCard" onclick="goToSec('month')"><span class="icon">🗓️</span>MONTHLY TEST</div>
-<div class="menuCard" onclick="goToSec('event')"><span class="icon">🎉</span>EVENTS</div>
-<div class="menuCard" onclick="goToSec('holiday')"><span class="icon">🏖️</span>HOLIDAY</div>
-<div class="menuCard" onclick="goToSec('add')"><span class="icon">➕</span>ADD STUDENT</div>
-<div class="menuCard" onclick="goToSec('bulk')"><span class="icon">📥</span>BULK ADD</div>
-<div class="menuCard" onclick="openAllClasses()"><span class="icon">🎓</span>STUDENTS</div>
-</div><button class="viewBtn" onclick="sessionStorage.removeItem('kvLogin');firebase.auth().signOut()">LOGOUT</button><div id="adminBtns" style="display:none"><button class="waPurple" onclick="var x=document.getElementById('brBtns');x.style.display=x.style.display=='none'?'block':'none'">💾 BACKUP & RESTORE</button><div id="brBtns" style="display:none"><button class="waBlue" onclick="backupData()">⬇️ BACKUP</button><button class="waOrange" onclick="document.getElementById('restoreFile').click()">⬆️ RESTORE</button></div><input type="file" id="restoreFile" accept=".json" style="display:none" onchange="restoreData(this)"></div></div></div>
+<div class="menuCard" onclick="goToSec('att')"><span class="icon"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4a3 3 0 0 1 6 0M9 11l2 2 4-4"/></svg></span>ATTENDANCE</div>
+<div class="menuCard" onclick="goToSec('fee')"><span class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/></svg></span>FEES</div>
+<div class="menuCard" onclick="goToSec('mark')"><span class="icon"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 13h6M9 17h6"/></svg></span>MARK SHEET</div>
+<div class="menuCard" onclick="goToSec('hw')"><span class="icon"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h14"/></svg></span>HOMEWORK</div>
+<div class="menuCard" onclick="goToSec('daysheet')"><span class="icon"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span>DAY SHEET</div>
+<div class="menuCard" onclick="goToSec('week')"><span class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 16l2 2 4-4"/></svg></span>WEEKLY TEST</div>
+<div class="menuCard" onclick="goToSec('month')"><span class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h3M14 14h3M7 18h3"/></svg></span>MONTHLY TEST</div>
+<div class="menuCard" onclick="goToSec('event')"><span class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></span>EVENTS</div>
+<div class="menuCard" onclick="goToSec('holiday')"><span class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M10 14l4 4M14 14l-4 4"/></svg></span>HOLIDAY</div>
+<div class="menuCard" onclick="goToSec('add')"><span class="icon"><svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 21c0-4 3-6 7-6M18 14v7M14.5 17.5h7"/></svg></span>ADD STUDENT</div>
+<div class="menuCard" onclick="goToSec('bulk')"><span class="icon"><svg viewBox="0 0 24 24"><path d="M12 3v11M7 10l5 5 5-5M4 19h16v2H4z"/></svg></span>BULK ADD</div>
+<div class="menuCard" onclick="openAllClasses()"><span class="icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5M16 5a3.5 3.5 0 0 1 0 6.5M18 14.7c2 .7 3.5 2.4 3.5 5.3"/></svg></span>STUDENTS</div>
+</div><div id="adminBtns" style="display:none"><button class="waPurple" onclick="var x=document.getElementById('brBtns');x.style.display=x.style.display=='none'?'block':'none'">💾 BACKUP & RESTORE</button><div id="brBtns" style="display:none"><button class="waBlue" onclick="backupData()">⬇️ BACKUP</button><button class="waOrange" onclick="document.getElementById('restoreFile').click()">⬆️ RESTORE</button></div><input type="file" id="restoreFile" accept=".json" style="display:none" onchange="restoreData(this)"><button class="waBlue" onclick="goToSec('users');renderUsers()">👥 USER ADD / REMOVE</button></div><button class="viewBtn" onclick="sessionStorage.removeItem('kvLogin');firebase.auth().signOut()">LOGOUT</button></div></div>
+<div id="sec-users" class="section"><button class="backBtn" onclick="goBack()">⬅️ BACK</button><h2>👥 USER ADD / REMOVE</h2><div class="card"><input id="newUserEmail" type="email" placeholder="New User Email" autocomplete="off"><input id="newUserPass" type="text" placeholder="New User Password (6+ letters)" autocomplete="off"><button class="saveBtn" onclick="addUser()">➕ ADD USER</button><p style="color:#fbbf24;font-weight:bold;font-size:12px">Remove chesthe aa user ki app login avvadhu.</p><div id="usersList"></div></div></div>
 <div id="sec-classes" class="section"><button class="backBtn" onclick="goBack()">⬅️ BACK</button><h2>🎓 MY CLASSES</h2><div class="card"><div class="classGrid" id="classGrid"></div></div></div>
 <div id="sec-students" class="section"><button class="backBtn" onclick="openAllClasses()">⬅️ CLASSES</button><h2 id="studentsTitle"></h2><div class="card"><div class="statsGrid"><div class="statBox statTotal"><span class="num" id="stuStatTotal">0</span><span class="lab">TOTAL</span></div><div class="statBox statPresent"><span class="num" id="stuStatPhone">0</span><span class="lab">PHONE</span></div><div class="statBox statAbsent"><span class="num" id="stuStatNoPhone">0</span><span class="lab">NO PHONE</span></div></div><div id="studentsList"></div><button class="wa" onclick="goToSec('add')">➕ ADD STUDENT</button><button class="waPurple" onclick="goToSec('bulk')">📥 BULK ADD</button></div></div>
 <div id="sec-add" class="section"><button class="backBtn" onclick="goBack()">⬅️ BACK</button><h2>➕ ADD STUDENT</h2><div class="card"><select id="addClass"></select><input id="addName" placeholder="Student Name"><input id="addPhone" type="tel" placeholder="Parent Phone Number"><button class="saveBtn" onclick="addStudent()">💾 SAVE STUDENT</button></div></div>
@@ -135,16 +137,17 @@ Telugu: Padhyam</textarea>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-firebase.initializeApp({apiKey:"AIzaSyA3CVs73o7tCc4G9P-LflJ3Y6tRYL7JL1s",authDomain:"karteek-vidyalayam.firebaseapp.com",projectId:"karteek-vidyalayam",storageBucket:"karteek-vidyalayam.firebasestorage.app",messagingSenderId:"634289082467",appId:"1:634289082467:web:e6b699b4ad4a5ff2b16856"});firebase.auth().setPersistence(firebase.auth.Auth.Persistence.NONE);
+var FB_CONFIG={apiKey:"AIzaSyA3CVs73o7tCc4G9P-LflJ3Y6tRYL7JL1s",authDomain:"karteek-vidyalayam.firebaseapp.com",projectId:"karteek-vidyalayam",storageBucket:"karteek-vidyalayam.firebasestorage.app",messagingSenderId:"634289082467",appId:"1:634289082467:web:e6b699b4ad4a5ff2b16856"};
+firebase.initializeApp(FB_CONFIG);firebase.auth().setPersistence(firebase.auth.Auth.Persistence.NONE);
 if(!sessionStorage.getItem('kvLogin')){firebase.auth().signOut()}
 var db=firebase.firestore(),uid=null,saveTimer=null,isAdmin=false,ADMIN_EMAIL='venu.khammamclouds@gmail.com';
-var cloud={students:{},att:{},fees:{},marks:{},hw:''};
+var cloud={students:{},att:{},fees:{},marks:{},hw:'',allowed:[]};
 function cloudSave(){if(!uid)return;clearTimeout(saveTimer);saveTimer=setTimeout(function(){cloud.fees=FEES;cloud.marks=MARKS;db.collection('school').doc('karteek').set(cloud).catch(function(e){console.log(e)})},600)}
-function applyData(d){cloud.students=d.students||{};cloud.att=d.att||{};cloud.fees=d.fees||{};cloud.marks=d.marks||{};cloud.hw=d.hw||'';FEES=cloud.fees;MARKS=cloud.marks;if(cloud.hw)document.getElementById('hwText').value=cloud.hw}
+function applyData(d){cloud.students=d.students||{};cloud.att=d.att||{};cloud.fees=d.fees||{};cloud.marks=d.marks||{};cloud.hw=d.hw||'';cloud.allowed=d.allowed||[];FEES=cloud.fees;MARKS=cloud.marks;if(cloud.hw)document.getElementById('hwText').value=cloud.hw}
 function doLogin(){document.getElementById('loginMsg').innerText='Wait...';sessionStorage.setItem('kvLogin','1');firebase.auth().signInWithEmailAndPassword(document.getElementById('loginEmail').value.trim(),document.getElementById('loginPass').value).catch(function(){sessionStorage.removeItem('kvLogin');document.getElementById('loginMsg').innerText='Email / Password Wrong'})}
 firebase.auth().onAuthStateChanged(function(user){if(!user){uid=null;isAdmin=false;document.getElementById('adminBtns').style.display='none';document.getElementById('loginBox').style.display='flex';document.getElementById('loginPass').value='';return}uid=user.uid;isAdmin=(user.email||'').toLowerCase()==ADMIN_EMAIL;document.getElementById('adminBtns').style.display=isAdmin?'block':'none';
 db.collection('school').doc('karteek').get().then(function(doc){
-if(doc.exists){applyData(doc.data());document.getElementById('loginBox').style.display='none';showClass();renderClassGrid()}
+if(doc.exists){applyData(doc.data());if(!isAdmin&&cloud.allowed.length&&cloud.allowed.indexOf((user.email||'').toLowerCase())<0){alert('Meeku Permission Ledu. Admin Ni Adagandi.');sessionStorage.removeItem('kvLogin');firebase.auth().signOut();return}document.getElementById('loginBox').style.display='none';showClass();renderClassGrid()}
 else if(isAdmin){db.collection('users').doc(uid).get().then(function(old){if(old.exists)applyData(old.data());cloudSave();document.getElementById('loginBox').style.display='none';showClass();renderClassGrid()})}
 else{document.getElementById('loginBox').style.display='none';showClass();renderClassGrid()}
 }).catch(function(e){document.getElementById('loginMsg').innerText=e.message})});
@@ -216,6 +219,12 @@ window.open('https://wa.me/91'+phone+'?text='+encodeURIComponent(msg))}
 function nextParent(){sendPos++;if(sendPos<sendQueue.length)sendCur();else{document.getElementById(sendBtnId).style.display='none';alert('✅ Andariki Sent!')}}
 function backupData(){if(!isAdmin)return alert('Admin Only');cloud.fees=FEES;cloud.marks=MARKS;var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(cloud)],{type:'application/json'}));a.download='karteek-backup.json';a.click();alert('Backup Download Ayindi!')}
 function restoreData(inp){if(!isAdmin)return alert('Admin Only');var f=inp.files[0];if(!f)return;if(!confirm('Restore Chesthe Ippudu Unna Data Maruthundi. OK Na?'))return;var r=new FileReader();r.onload=function(){try{applyData(JSON.parse(r.result));cloudSave();showClass();renderClassGrid();alert('✅ Restore Ayindi!')}catch(e){alert('Wrong Backup File')}};r.readAsText(f)}
+function renderUsers(){var l=cloud.allowed||[];document.getElementById('usersList').innerHTML=l.length?l.map(function(e,i){return '<div class="stuCard"><div class="stuInfo"><div class="stuName">'+e+'</div></div><button class="waOrange" style="width:auto;padding:8px 14px" onclick="removeUser('+i+')">REMOVE</button></div>'}).join(''):'<div class="emptyBox">Inka Users Add Cheyyaledu</div>'}
+function saveAllowed(email){cloud.allowed=cloud.allowed||[];if(cloud.allowed.indexOf(email)<0)cloud.allowed.push(email);cloudSave();renderUsers()}
+function addUser(){if(!isAdmin)return alert('Admin Only');var email=document.getElementById('newUserEmail').value.trim().toLowerCase(),pass=document.getElementById('newUserPass').value;if(!email||pass.length<6)return alert('Email + 6 letters Password Ivvu');
+var second;try{second=firebase.app('second')}catch(e){second=firebase.initializeApp(FB_CONFIG,'second')}
+second.auth().createUserWithEmailAndPassword(email,pass).then(function(){second.auth().signOut();saveAllowed(email);document.getElementById('newUserEmail').value='';document.getElementById('newUserPass').value='';alert('✅ User Added!\n'+email)}).catch(function(e){if(e.code=='auth/email-already-in-use'){saveAllowed(email);alert('Ee Email Already Undi, List Lo Add Chesina.')}else alert(e.message)})}
+function removeUser(i){if(!isAdmin)return;if(!confirm(cloud.allowed[i]+' ni Remove Cheyyala?'))return;cloud.allowed.splice(i,1);cloudSave();renderUsers();alert('✅ Removed!')}
 buildSelects();
 function localDate(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 var lastDate='';
