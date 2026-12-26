@@ -80,9 +80,17 @@ select,input,textarea{width:100%;padding:11px;border-radius:12px;border:2px soli
 #hwPreview{width:100%;max-height:420px;object-fit:contain;border-radius:14px;margin-top:8px;display:none;background:#333}
 #eventPreview{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:8px}
 #eventPreview img{width:100%;height:90px;object-fit:cover;border-radius:10px}
+#studentsList .stuCard{padding:8px 10px;margin:6px 0;gap:9px;border-radius:12px}
+#studentsList .avatar{width:36px;height:36px;min-width:36px;font-size:15px}
+#studentsList .stuRoll{font-size:9px}
+#studentsList .stuName{font-size:14px}
+#studentsList .stuInfo{font-size:12px;line-height:1.35}
+#studentsList .callBtn,#studentsList .callBtn2{padding:5px 11px;font-size:11px;margin-top:5px}
+#sec-students .statBox{padding:8px 4px}
+#sec-students .statBox .num{font-size:17px}
 @media(min-width:768px){body{max-width:1100px;margin:0 auto}.menuGrid{grid-template-columns:repeat(4,1fr)}.classGrid{grid-template-columns:repeat(4,1fr)}.statsGrid{max-width:700px;margin:10px auto}}
 </style></head><body>
-<div id="loginBox"><div class="loginCard"><div style="color:#fbbf24;font-size:24px;font-weight:900;line-height:1.2">KARTEEK<br>VIDYALAYAM</div><p><b>LOGIN</b></p><input id="loginEmail" type="email" placeholder="Email" autocomplete="off"><input id="loginPass" type="password" placeholder="Password" autocomplete="new-password"><label style="display:block;text-align:left;font-weight:bold;margin:6px 0"><input type="checkbox" style="width:auto;transform:scale(1.3)" onclick="document.getElementById('loginPass').type=this.checked?'text':'password'"> Show Password</label><button class="waBlue" onclick="doLogin()">🔐 LOGIN</button><p id="loginMsg" style="color:#f87171;font-weight:bold"></p></div></div>
+<div id="loginBox"><div class="loginCard"><img src="header.jpg" style="width:100%;height:auto;display:block;border-radius:14px" onerror="this.style.display='none'"><p><b>LOGIN</b></p><input id="loginEmail" type="email" placeholder="Email" autocomplete="off"><input id="loginPass" type="password" placeholder="Password" autocomplete="new-password"><label style="display:block;text-align:left;font-weight:bold;margin:6px 0"><input type="checkbox" style="width:auto;transform:scale(1.3)" onclick="document.getElementById('loginPass').type=this.checked?'text':'password'"> Show Password</label><button class="waBlue" onclick="doLogin()">🔐 LOGIN</button><p id="loginMsg" style="color:#f87171;font-weight:bold"></p></div></div>
 <div id="homeView">
 <div class="top" style="padding:8px"><div style="display:flex;align-items:center;justify-content:center;gap:10px"><img src="logo.png" style="width:62px!important;height:62px!important;object-fit:contain!important;border-radius:50%;border:2px solid #fbbf24;box-sizing:border-box;mix-blend-mode:screen" onerror="this.style.display='none'"><div style="text-align:left"><div style="color:#fbbf24;font-size:21px;font-weight:900;letter-spacing:1px;line-height:1.15">KARTEEK<br>VIDYALAYAM</div><div style="color:#bbb;font-size:9px;font-weight:bold;letter-spacing:2px;margin-top:2px">SCHOOL MANAGEMENT</div></div></div><span class="dateLabel" id="todayLabel" style="margin-top:6px;padding:2px 12px;font-size:11px"></span></div>
 <div class="tickerWrap"><div class="tickerLabel">📢 NEWS</div><div class="tickerBox"><div class="tickerText" id="tickerText"></div></div></div>
@@ -135,12 +143,13 @@ select,input,textarea{width:100%;padding:11px;border-radius:12px;border:2px soli
 <div id="sec-mark" class="section"><button class="backBtn" onclick="goBack()">⬅️ BACK</button><h2>📝 MARK SHEET</h2><div class="card"><div class="classBox"><select class="classSel" onchange="changeClass(this.value)"></select><div class="attLabel">📝 Exam <span>*</span></div><select id="examSel" onchange="curExam=this.value;showClass()"><option>FA-1</option><option>FA-2</option><option>FA-3</option><option>FA-4</option><option>SA-1</option><option>SA-2</option></select><p class="countLabel"></p></div><div class="statsGrid"><div class="statBox statMarkAvg"><span class="num" id="markStatAvg">0%</span><span class="lab">AVG</span></div><div class="statBox statMarkTop"><span class="num" id="markStatTop">0</span><span class="lab">TOPPER</span></div><div class="statBox statMarkPass"><span class="num" id="markStatPass">0</span><span class="lab">PASS</span></div></div>
 <div class="gradeChart"><div class="gradeTitle">🏆 GRADE CHART</div><div class="gradeRow"><div class="gradeBox gAp">A+<small>90-100</small></div><div class="gradeBox gA">A<small>80-89</small></div><div class="gradeBox gBp">B+<small>70-79</small></div><div class="gradeBox gB">B<small>60-69</small></div><div class="gradeBox gC">C<small>50-59</small></div><div class="gradeBox gD">D<small>35-49</small></div><div class="gradeBox gF">F<small>0-34</small></div></div></div>
 <div id="markList"></div><button class="viewBtn" onclick="showMark=!showMark;showClass()">VIEW ALL</button><button class="waPurple" onclick="startSend('nextMarkBtn')">📤 SEND MARKS</button><button class="waBlue" id="nextMarkBtn" style="display:none" onclick="nextParent()">NEXT</button></div></div>
-<div id="sec-hw" class="section"><button class="backBtn" onclick="goBack()">⬅️ BACK</button><h2>📚 HOMEWORK</h2><div class="card"><div class="classBox"><select class="classSel" onchange="changeClass(this.value)"></select><p class="countLabel"></p><p class="countLabel" id="hwDateLabel"></p></div><div id="hwSubjects"></div>
-<div class="attLabel">Inka Emaina Text (Optional)</div><textarea id="extraText" placeholder="Example: Repu test undi, prepare avvandi"></textarea>
-<label class="hwPhotoBtn" for="hwFile">📷 DIARY PHOTO SELECT CHEYYI</label>
+<div id="sec-hw" class="section"><button class="backBtn" onclick="goBack()">⬅️ BACK</button><h2>📚 HOMEWORK</h2><div class="card"><div class="classBox"><select class="classSel" onchange="changeClass(this.value)"></select><p class="countLabel"></p><p class="countLabel" id="hwDateLabel"></p></div>
+<div class="attLabel">Homework Text</div>
+<textarea id="hwText" style="height:120px" placeholder="Write homework here" oninput="saveHwText(this)"></textarea>
+<label class="hwPhotoBtn" for="hwFile">📷 SELECT DIARY PHOTO</label>
 <input type="file" id="hwFile" accept="image/*" onchange="previewHw(this)"><div id="hwFileName"></div><img id="hwPreview">
-<button class="wa" onclick="shareHomework()">📤 SEND TEXT + DIARY OKESARI</button>
-<button class="waBlue" onclick="sendOnlyText()">📤 ONLY TEXT PAMPINCHU</button></div></div>
+<button class="wa" onclick="shareHomework()">📤 SEND TEXT + DIARY TOGETHER</button>
+<button class="waBlue" onclick="sendOnlyText()">📤 SEND ONLY TEXT</button></div></div>
 <div id="sec-week" class="section"><button class="backBtn" onclick="goBack()">⬅️ BACK</button><h2>📅 WEEKLY SHEET</h2><div class="card">
 <div class="attLabel">Class <span>*</span></div><select class="classSel" onchange="changeClass(this.value)"></select>
 <div class="attLabel">Section <span>*</span></div><select id="weekSection" onchange="showClass()"><option>NON-IIT</option><option>IIT</option><option>A</option><option>B</option><option>C</option></select>
@@ -158,12 +167,12 @@ select,input,textarea{width:100%;padding:11px;border-radius:12px;border:2px soli
 <div id="sec-event" class="section"><button class="backBtn" onclick="goBack()">⬅️ BACK</button><h2>🎉 EVENTS</h2><div class="card"><div class="classBox"><select class="classSel" onchange="changeClass(this.value)"></select><p class="countLabel"></p></div>
 <div class="attLabel">Event Name <span>*</span></div><input id="eventName" placeholder="Example: Annual Day / Sports Day">
 <div class="attLabel">Event Date</div><input type="date" id="eventDate">
-<div class="attLabel">Event Text</div><textarea id="eventText" placeholder="Event gurinchi rayi"></textarea>
-<label class="hwPhotoBtn" for="eventFile">📷 EVENT PHOTOS SELECT CHEYYI</label>
+<div class="attLabel">Event Text</div><textarea id="eventText" placeholder="Write about the event"></textarea>
+<label class="hwPhotoBtn" for="eventFile">📷 SELECT EVENT PHOTOS</label>
 <input type="file" id="eventFile" accept="image/*" multiple style="display:none" onchange="previewEvent(this)">
 <div id="eventFileName"></div><div id="eventPreview"></div>
-<button class="waPurple" onclick="shareEvent()">📤 SEND TEXT + PHOTOS OKESARI</button>
-<button class="waBlue" onclick="window.open('https://wa.me/?text='+encodeURIComponent(eventMessage()))">📤 ONLY TEXT PAMPINCHU</button></div></div>
+<button class="waPurple" onclick="shareEvent()">📤 SEND TEXT + PHOTOS TOGETHER</button>
+<button class="waBlue" onclick="window.open('https://wa.me/?text='+encodeURIComponent(eventMessage()))">📤 SEND ONLY TEXT</button></div></div>
 <div id="sec-holiday" class="section"><button class="backBtn" onclick="goBack()">⬅️ BACK</button><h2>🏖️ HOLIDAY</h2><div class="card"><input type="date"><input placeholder="Holiday Name"><button class="waOrange">➕ ADD HOLIDAY</button></div></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -173,9 +182,9 @@ var FB_CONFIG={apiKey:"AIzaSyA3CVs73o7tCc4G9P-LflJ3Y6tRYL7JL1s",authDomain:"kart
 firebase.initializeApp(FB_CONFIG);firebase.auth().setPersistence(firebase.auth.Auth.Persistence.NONE);
 if(!sessionStorage.getItem('kvLogin')){firebase.auth().signOut()}
 var db=firebase.firestore(),uid=null,saveTimer=null,isAdmin=false,ADMIN_EMAIL='venu.khammamclouds@gmail.com';
-var cloud={students:{},att:{},fees:{},marks:{},hw:{},allowed:[]};
+var cloud={students:{},att:{},fees:{},marks:{},hw:{},hwText:{},allowed:[]};
 function cloudSave(){if(!uid)return;clearTimeout(saveTimer);saveTimer=setTimeout(function(){cloud.fees=FEES;cloud.marks=MARKS;db.collection('school').doc('karteek').set(cloud).catch(function(e){console.log(e)})},600)}
-function applyData(d){cloud.students=d.students||{};cloud.att=d.att||{};cloud.fees=d.fees||{};cloud.marks=d.marks||{};cloud.hw=(d.hw&&typeof d.hw=='object')?d.hw:{};cloud.allowed=d.allowed||[];FEES=cloud.fees;MARKS=cloud.marks}
+function applyData(d){cloud.students=d.students||{};cloud.att=d.att||{};cloud.fees=d.fees||{};cloud.marks=d.marks||{};cloud.hw=(d.hw&&typeof d.hw=='object')?d.hw:{};cloud.hwText=(d.hwText&&typeof d.hwText=='object')?d.hwText:{};cloud.allowed=d.allowed||[];FEES=cloud.fees;MARKS=cloud.marks}
 function doLogin(){document.getElementById('loginMsg').innerText='Wait...';sessionStorage.setItem('kvLogin','1');firebase.auth().signInWithEmailAndPassword(document.getElementById('loginEmail').value.trim(),document.getElementById('loginPass').value).catch(function(){sessionStorage.removeItem('kvLogin');document.getElementById('loginMsg').innerText='Email / Password Wrong'})}
 firebase.auth().onAuthStateChanged(function(user){if(!user){uid=null;isAdmin=false;document.getElementById('adminBtns').style.display='none';document.getElementById('loginBox').style.display='flex';document.getElementById('loginPass').value='';return}uid=user.uid;isAdmin=(user.email||'').toLowerCase()==ADMIN_EMAIL;document.getElementById('adminBtns').style.display=isAdmin?'block':'none';
 db.collection('school').doc('karteek').get().then(function(doc){
@@ -186,7 +195,6 @@ else{document.getElementById('loginBox').style.display='none';showClass();render
 var CLASS_LIST=[['1-A','Class I-A','📚'],['1-B','Class I-B','📚'],['1-C','Class I-C','📚'],['2-A','Class II-A','🔢'],['2-B','Class II-B','🌍'],['2-C','Class II-C','🌈'],['3-A','Class III-A','📖'],['3-B','Class III-B','✏️'],['4-A','Class IV-A','🧮'],['4-B','Class IV-B','🎨'],['5-A','Class V-A','🔬'],['5-B','Class V-B','🏆'],['5-C','Class V-C','🏆'],['6','Class VI','🚀'],['7','Class VII','💡'],['8','Class VIII','🎯'],['9','Class IX','⭐'],['10','Class X','👑']];
 var curClass='1-A',curClassName='Class I-A',curExam='FA-1',showAtt=false,showFee=false,showMark=false,FEES={},MARKS={};
 function subjects(){return parseInt(curClass)<=5?['TEL','HIN','ENG','MAT','EVS']:['TEL','HIN','ENG','MAT','PHY','BIO','SOC']}
-function subName(c){return{TEL:'Telugu',HIN:'Hindi',ENG:'English',MAT:'Maths',EVS:'EVS',PHY:'Physics',BIO:'Biology',SOC:'Social'}[c]}
 function gradeOf(p){if(p>=90)return'A+';if(p>=80)return'A';if(p>=70)return'B+';if(p>=60)return'B';if(p>=50)return'C';if(p>=35)return'D';return'F'}
 function gradeColor(g){return{'A+':'#15803d','A':'#16a34a','B+':'#0284c7','B':'#2563eb','C':'#7c3aed','D':'#ea580c','F':'#dc2626','-':'#555'}[g]}
 function resultOf(mk){var entered=mk.filter(function(x){return x!==''&&x!=null}).length,tot=mk.reduce(function(a,b){return a+(+b||0)},0),full=entered==mk.length&&entered>0,per=mk.length?tot/mk.length:0,pass=full&&mk.every(function(x){return(+x||0)>=35});return{tot:tot,per:per,pass:pass,entered:entered,full:full,grade:full?(pass?gradeOf(per):'F'):'-',label:entered==0?'NOT ENTERED':(!full?'ENTERING...':(pass?'✅ PASS':'❌ FAIL'))}}
@@ -233,10 +241,8 @@ function getMark(i){var k=markKey(i),n=subjects().length;if(!MARKS[k]&&curExam==
 function attBtn(i,st){return '<button class="stBtn '+(attTaken()&&getAtt(i)==st?'st'+st:'')+'" onclick="setAtt('+i+',\''+st+'\')">'+st+'</button>'}
 function daySheetHTML(l){if(!attTaken())return '<div class="dayRow dayNotTaken">⚠️ ATTENDANCE NOT TAKEN YET</div>';var g={P:[],A:[],L:[],H:[],HD:[]};l.forEach(function(s,i){g[getAtt(i)].push((i+1)+'. '+s.name)});
 return '<div class="dayRow dayPresent"><b>✅ PRESENT ('+g.P.length+')</b><span>'+(g.P.join(', ')||'-')+'</span></div><div class="dayRow dayAbsent"><b>❌ ABSENT ('+g.A.length+')</b><span>'+(g.A.join(', ')||'-')+'</span></div><div class="dayRow dayLate"><b>⏰ LATE ('+g.L.length+')</b><span>'+(g.L.join(', ')||'-')+'</span></div><div class="dayRow dayHoliday"><b>🏖️ HOLIDAY ('+g.H.length+')</b><span>'+(g.H.join(', ')||'-')+'</span></div><div class="dayRow dayHalf"><b>🌗 HALF DAY ('+g.HD.length+')</b><span>'+(g.HD.join(', ')||'-')+'</span></div>'}
-function getHw(){if(!cloud.hw||typeof cloud.hw!='object')cloud.hw={};return cloud.hw[curClass]||(cloud.hw[curClass]={})}
-function saveHw(code,el){getHw()[code]=el.value;cloudSave()}
-function renderHw(){var hw=getHw();document.getElementById('hwDateLabel').innerText='📅 '+document.getElementById('todayLabel').innerText;
-document.getElementById('hwSubjects').innerHTML=subjects().map(function(c){return '<div class="attLabel">'+subName(c)+'</div><input placeholder="'+subName(c)+' Homework" value="'+(hw[c]||'').replace(/"/g,'&quot;')+'" oninput="saveHw(\''+c+'\',this)">'}).join('')}
+function saveHwText(el){if(!cloud.hwText||typeof cloud.hwText!='object')cloud.hwText={};cloud.hwText[curClass]=el.value;cloudSave()}
+function renderHw(){document.getElementById('hwDateLabel').innerText='📅 '+document.getElementById('todayLabel').innerText;document.getElementById('hwText').value=(cloud.hwText&&cloud.hwText[curClass])||''}
 function showClass(){var l=curList(),subs=subjects();document.querySelectorAll('.countLabel').forEach(function(e){if(e.id!='hwDateLabel')e.innerText=curClassName+' - '+l.length+' Students'});
 var h='',f='',m='';if(!l.length)h=f=m='<div class="emptyBox">No Students - ADD STUDENT</div>';
 else{h='<table class="attTable"><tr><th>Roll</th><th>Name</th><th>Attendance</th></tr>';
@@ -260,12 +266,11 @@ document.getElementById('dashFees').innerText='₹'+f}
 function calcFee(i,el){var c=el.closest('.stuCard'),inp=c.getElementsByTagName('input'),fee=getFee(i);fee.total=+inp[0].value||0;fee.paid=+inp[1].value||0;if(fee.paid>0&&!fee.date){fee.date=localDate(new Date());inp[2].value=fee.date}if(fee.paid==0){fee.date='';inp[2].value=''}c.querySelector('.pend').innerText=fee.total-fee.paid;updateStats();updateDash();cloudSave()}
 function calcFeeDate(i,el){getFee(i).date=el.value;cloudSave()}
 function calcMark(i,el){var c=el.closest('.stuCard'),inp=c.getElementsByTagName('input'),mk=getMark(i);for(var j=0;j<inp.length;j++){mk[j]=inp[j].value===''?'' :+inp[j].value;var sr=c.querySelectorAll('.subRes')[j];if(mk[j]===''){sr.innerText=''}else{var g=gradeOf(mk[j]);sr.innerText=g+' '+(mk[j]>=35?'PASS':'FAIL');sr.style.color=gradeColor(g)}}MARKS[markKey(i)]=mk;var r=resultOf(mk);c.querySelector('.mtot').innerText=r.tot;c.querySelector('.mper').innerText=r.full?r.per.toFixed(1)+'%':'-';c.querySelector('.mgrade').innerText=r.grade;c.querySelector('.mBadgeGrade').innerText=r.grade;c.querySelector('.mBadge').style.background=gradeColor(r.grade);var mr=c.querySelector('.mres');mr.innerText=r.label;mr.className='mres '+(r.full?(r.pass?'passTxt':'failTxt'):'greyTxt');updateStats();cloudSave()}
-function hwLines(){var hw=getHw();return subjects().filter(function(c){return hw[c]&&hw[c].trim()}).map(function(c){return subName(c)+': '+hw[c].trim()})}
-function hwMessage(){var lines=hwLines(),extra=document.getElementById('extraText').value.trim();if(extra)extra.split('\n').forEach(function(e){lines.push(e)});return 'KARTEEK VIDYALAYAM\n'+curClassName+' HOMEWORK\n'+document.getElementById('todayLabel').innerText+(lines.length?'\n'+lines.join('\n'):'')}
+function hwLines(){return document.getElementById('hwText').value.trim().split('\n').filter(function(e){return e.trim()})}
+function hwMessage(){var lines=hwLines();return 'KARTEEK VIDYALAYAM\n'+curClassName+' HOMEWORK\n'+document.getElementById('todayLabel').innerText+(lines.length?'\n'+lines.join('\n'):'')}
 function sendOnlyText(){window.open('https://wa.me/?text='+encodeURIComponent(hwMessage()))}
 function previewHw(inp){var f=inp.files[0],img=document.getElementById('hwPreview');document.getElementById('hwFileName').innerText=f?('✅ '+f.name):'';if(!f){img.style.display='none';return}img.src=URL.createObjectURL(f);img.style.display='block'}
-function makeHwFile(f){return new Promise(function(resolve){var img=new Image();img.onload=function(){var W=1080,photoH=Math.round(img.height*(W/img.width)),lines=[],allLines=hwLines(),extra=document.getElementById('extraText').value.trim();
-if(extra)extra.split('\n').forEach(function(e){allLines.push(e)});
+function makeHwFile(f){return new Promise(function(resolve){var img=new Image();img.onload=function(){var W=1080,photoH=Math.round(img.height*(W/img.width)),lines=[],allLines=hwLines();
 allLines.forEach(function(line){while(line.length>40){lines.push(line.slice(0,40));line='   '+line.slice(40)}lines.push(line)});
 var headH=170,textH=lines.length*60+40,c=document.createElement('canvas');c.width=W;c.height=headH+textH+photoH;var x=c.getContext('2d');
 x.fillStyle='#111111';x.fillRect(0,0,W,headH+textH);x.textAlign='center';x.fillStyle='#fbbf24';x.font='900 54px Arial';x.fillText('KARTEEK VIDYALAYAM',W/2,68);
@@ -277,7 +282,7 @@ async function shareHomework(){var f=document.getElementById('hwFile').files[0];
 if(!f){sendOnlyText();return}
 var combined=await makeHwFile(f);
 if(navigator.canShare&&navigator.canShare({files:[combined]})){try{await navigator.share({title:'KARTEEK VIDYALAYAM HOMEWORK',files:[combined]});return}catch(e){if(e.name=='AbortError')return}}
-var a=document.createElement('a');a.href=URL.createObjectURL(combined);a.download='homework-diary.jpg';a.click();alert('Text + Diary kalipina okka photo download ayindi. WhatsApp lo attach chesi pampu.')}
+var a=document.createElement('a');a.href=URL.createObjectURL(combined);a.download='homework-diary.jpg';a.click();alert('Text and diary combined photo downloaded. Attach it in WhatsApp and send.')}
 function eventMessage(){var n=document.getElementById('eventName').value.trim(),d=document.getElementById('eventDate').value,t=document.getElementById('eventText').value.trim();
 return 'KARTEEK VIDYALAYAM\n🎉 '+(n||'EVENT')+'\n'+curClassName+(d?'\n📅 '+fmtDate(d):'')+(t?'\n'+t:'')}
 function previewEvent(inp){var box=document.getElementById('eventPreview');box.innerHTML='';
@@ -294,7 +299,7 @@ async function shareEvent(){var files=Array.from(document.getElementById('eventF
 if(!files.length){window.open('https://wa.me/?text='+encodeURIComponent(eventMessage()));return}
 files[0]=await makeEventFile(files[0]);
 if(navigator.canShare&&navigator.canShare({files:files})){try{await navigator.share({title:'KARTEEK VIDYALAYAM EVENT',files:files})}catch(e){}}
-else alert('Ee phone lo photos + text okesari share avvatledu. Chrome lo open chesi try cheyyi.')}
+else alert('This phone cannot share photos and text together. Open in Chrome and try.')}
 var sendQueue=[],sendPos=0,sendBtnId='';
 function startSend(id){sendBtnId=id;sendPos=0;sendQueue=curList().map(function(s,i){return{s:s,i:i}}).filter(function(x){if(!x.s.phone||x.s.phone.replace(/\D/g,'').length<10)return false;if(id=='nextBtn')return attTaken()&&getAtt(x.i)=='A';if(id=='nextFeeBtn')return getFee(x.i).total-getFee(x.i).paid>0;if(id=='nextMarkBtn')return resultOf(getMark(x.i)).full;return true});
 if(!sendQueue.length)return alert(id=='nextBtn'?'No Absent Students / No Phone Number':id=='nextMarkBtn'?'Marks not entered fully for anyone':'No one to send');
