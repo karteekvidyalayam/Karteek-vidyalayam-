@@ -442,3 +442,13 @@ w.location='https://wa.me/'+(ph?'91'+ph:'')+'?text='+encodeURIComponent(msg);
 if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]});
 else{var a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click();alert('Cloud upload fail ayindi, image download ayindi')}}},'image/jpeg',0.92)};
 </script>
+<script>
+kvShare=function(c,name){var s=kvCur;alert('Receipt upload avutundi, 5 sec wait cheyyi...');
+c.toBlob(async function(b){try{
+var ref=firebase.storage().ref('receipts/'+Date.now()+'-'+name);
+await ref.put(b);var url=await ref.getDownloadURL();
+var msg='KARTEEK VIDYALAYAM\n'+(s?s.name+', '+curClassName+'\n':'')+'Receipt: '+url;
+var ph=s&&s.phone?s.phone.replace(/\D/g,'').slice(-10):'';
+location.href='https://wa.me/'+(ph?'91'+ph:'')+'?text='+encodeURIComponent(msg);
+}catch(err){alert('Upload error: '+(err.code||err.message))}},'image/jpeg',0.92)};
+</script>
