@@ -427,3 +427,18 @@ var kvOldShow=showClass;showClass=function(){kvOldShow();kvSearch('feeSearch','f
 ['feeSearch','markSearch'].forEach(function(id){var e=document.getElementById(id);if(e&&e.value)e.oninput()})};
 showClass();
 </script></html>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+<script>
+var kvCur=null;
+document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var oc=b.getAttribute('onclick')||'';var m=oc.match(/(?:feeReceipt|markReceipt)\((\d+)\)/);if(m)kvCur=curList()[+m[1]]},true);
+kvShare=function(c,name){var s=kvCur;var w=window.open('','_blank');
+c.toBlob(async function(b){try{
+var ref=firebase.storage().ref('receipts/'+Date.now()+'-'+name);
+await ref.put(b);var url=await ref.getDownloadURL();
+var msg='KARTEEK VIDYALAYAM\n'+(s?s.name+', '+curClassName+'\n':'')+'Receipt: '+url;
+var ph=s&&s.phone?s.phone.replace(/\D/g,'').slice(-10):'';
+w.location='https://wa.me/'+(ph?'91'+ph:'')+'?text='+encodeURIComponent(msg);
+}catch(err){if(w)w.close();var f=new File([b],name,{type:'image/jpeg'});
+if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]});
+else{var a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click();alert('Cloud upload fail ayindi, image download ayindi')}}},'image/jpeg',0.92)};
+</script>
