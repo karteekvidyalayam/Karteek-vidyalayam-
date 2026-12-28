@@ -462,5 +462,4 @@ bk.className=wa.className;bk.removeAttribute('style');bk.innerHTML='💾<br>BACK
 [tg,bk].forEach(function(e){e.style.width='44%';e.style.display='inline-block';e.style.verticalAlign='top';e.style.margin='4px';e.style.boxSizing='border-box';e.style.cursor='pointer'});
 tg.onclick=async function(){var t=localStorage.getItem('tgToken')||prompt('Telegram token paste cheyyi');if(!t)return;localStorage.setItem('tgToken',t.trim());try{var r=await fetch('https://api.telegram.org/bot'+t.trim()+'/getUpdates');var d=await r.json();if(!d.ok||!d.result.length){alert('Mundu bot ki /start pampu');return}var chat=d.result[d.result.length-1].message.chat.id;localStorage.setItem('tgChat',chat);var r2=await fetch('https://api.telegram.org/bot'+t.trim()+'/sendMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:chat,text:'KARTEEK VIDYALAYAM Telegram connect ayindi'})});var d2=await r2.json();alert(d2.ok?'Test message vellindi':'Error: '+d2.description)}catch(e){alert('Error: '+e.message)}};
 };
-                                        }500);
-</script>
+},500);</script>
