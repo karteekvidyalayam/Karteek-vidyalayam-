@@ -455,7 +455,7 @@ location.href='https://wa.me/'+(ph?'91'+ph:'')+'?text='+encodeURIComponent(msg);
 <script>(function(){
 function find(t){return [...document.querySelectorAll('button,div,a')].find(e=>e.textContent.trim().toUpperCase().includes(t)&&e.textContent.trim().length<30)}
 var timer=setInterval(function(){
-var wa=find('WHATSAPP'),bk=find('BACKUP');
+var wa=find('ADD STUDENT'),bk=find('BACKUP');
 if(!wa||!bk||document.getElementById('tgTile'))return;
 clearInterval(timer);
 var tg=wa.cloneNode(true);tg.id='tgTile';tg.removeAttribute('onclick');tg.innerHTML='✈️<br>TELEGRAM';
