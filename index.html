@@ -387,4 +387,43 @@ document.getElementById('attDate').value=document.getElementById('dayDate').valu
 document.getElementById('monthDate').value=localDate(t0).slice(0,7);
 updateDate();setInterval(updateDate,30000);showClass();renderClassGrid();
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}
-</script></body></html>
+</script></body><script>
+/* ===== NEW: Search + Send + History + White Receipts ===== */
+function kvDateTop(x,left,right){x.fillStyle='#555';x.font='bold 34px Arial';x.textAlign='left';x.fillText(left,80,250);x.textAlign='right';x.fillText(right,1000,250)}
+function kvHead(x,title){x.fillStyle='#fff';x.fillRect(0,0,1080,1250);x.strokeStyle='#f59e0b';x.lineWidth=8;x.strokeRect(25,25,1030,1200);x.textAlign='center';x.fillStyle='#000';x.font='900 58px Arial';x.fillText('KARTEEK VIDYALAYAM',540,110);x.fillStyle='#b45309';x.font='900 46px Arial';x.fillText(title,540,185)}
+function kvSign(x){x.strokeStyle='#000';x.lineWidth=3;x.beginPath();x.moveTo(640,1130);x.lineTo(990,1130);x.stroke();x.fillStyle='#000';x.font='bold 32px Arial';x.textAlign='center';x.fillText('Authorised Signature',815,1180)}
+function kvShare(c,name){c.toBlob(async function(b){var f=new File([b],name,{type:'image/jpeg'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name=='AbortError')return}}var a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click()},'image/jpeg',0.92)}
+function kvSaveHist(type,i,txt){try{var k='kvHist_'+type+'_'+curClass+'_'+i,a=JSON.parse(localStorage.getItem(k)||'[]');a.unshift(txt);localStorage.setItem(k,JSON.stringify(a.slice(0,20)))}catch(e){}}
+function kvHist(type,i,btn){var box=btn.parentElement.querySelector('.kvHistBox');if(box.style.display=='block'){box.style.display='none';return}
+var h=[];try{h=JSON.parse(localStorage.getItem('kvHist_'+type+'_'+curClass+'_'+i)||'[]')}catch(e){}
+if(type=='mark'){['FA-1','FA-2','FA-3','FA-4','SA-1','SA-2'].forEach(function(ex){var mk=MARKS[curClass+'_'+ex+'_'+i];if(mk&&mk.some(function(v){return v!==''&&v!=null}))h.push(ex+': '+mk.join(', '))})}
+if(type=='fee'){var f=getFee(i);h.push('Now: Total Rs.'+f.total+' | Paid Rs.'+f.paid+' | Pending Rs.'+(f.total-f.paid)+(f.date?' | '+fmtDate(f.date):''))}
+box.innerHTML=h.length?h.map(function(t){return '<div style="padding:7px;border-bottom:1px solid #444">'+t+'</div>'}).join(''):'No History Yet';
+box.style.display='block'}
+async function feeReceipt(i){var s=curList()[i],fee=getFee(i),c=document.createElement('canvas');c.width=1080;c.height=1250;var x=c.getContext('2d');
+kvHead(x,'FEE RECEIPT');kvDateTop(x,'Class: '+curClassName,'Date: '+fmtDate(fee.date||localDate(new Date())));
+x.fillStyle='#000';x.textAlign='left';x.font='bold 42px Arial';
+[['Student',s.name],['Phone',s.phone||'-'],['Total Fee','Rs.'+fee.total],['Paid','Rs.'+fee.paid],['Pending','Rs.'+(fee.total-fee.paid)]].forEach(function(r,j){x.fillStyle='#555';x.fillText(r[0],80,360+j*105);x.fillStyle='#000';x.textAlign='right';x.fillText(r[1],1000,360+j*105);x.textAlign='left'});
+x.fillStyle='#16a34a';x.font='900 40px Arial';x.fillText('Thank You',80,1170);kvSign(x);
+kvSaveHist('fee',i,fmtDate(fee.date||localDate(new Date()))+' - Paid Rs.'+fee.paid+' | Pending Rs.'+(fee.total-fee.paid));
+kvShare(c,'fee-receipt.jpg')}
+async function markReceipt(i){var s=curList()[i],mk=getMark(i),r=resultOf(mk),subs=subjects(),c=document.createElement('canvas');c.width=1080;c.height=1250;var x=c.getContext('2d');
+kvHead(x,'MARK SHEET - '+curExam);kvDateTop(x,'Class: '+curClassName,'Date: '+fmtDate(localDate(new Date())));
+x.fillStyle='#000';x.textAlign='left';x.font='900 42px Arial';x.fillText('Student: '+s.name,80,340);x.font='bold 40px Arial';
+subs.forEach(function(sub,j){var y=450+j*82;x.fillText(sub,80,y);x.textAlign='right';x.fillText((mk[j]===''?'AB':mk[j])+' / 100',1000,y);x.textAlign='left';x.strokeStyle='#ddd';x.beginPath();x.moveTo(80,y+22);x.lineTo(1000,y+22);x.stroke()});
+var y=470+subs.length*82;x.textAlign='center';x.fillStyle=r.pass?'#16a34a':'#dc2626';x.font='900 42px Arial';
+x.fillText('TOTAL '+r.tot+'/'+(subs.length*100)+'  '+(r.full?r.per.toFixed(1)+'%':'')+'  GRADE '+r.grade,540,y);
+x.fillText('RESULT: '+r.label,540,y+70);kvSign(x);
+kvSaveHist('mark',i,curExam+' '+fmtDate(localDate(new Date()))+' - Total '+r.tot+' Grade '+r.grade);
+kvShare(c,'mark-sheet.jpg')}
+function kvAddBtns(){document.querySelectorAll('#feeList .stuCard').forEach(function(card){if(card.querySelector('.kvBtns'))return;var b=card.querySelector('button[onclick^="feeReceipt"]');if(!b)return;var i=b.getAttribute('onclick').match(/\d+/)[0];
+b.innerText='📤 SEND RECEIPT';var d=document.createElement('div');d.className='kvBtns';d.innerHTML='<button class="waBlue" style="padding:8px" onclick="kvHist(\'fee\','+i+',this)">🕘 HISTORY</button><div class="kvHistBox" style="display:none;background:#1f1f1f;border-radius:12px;padding:8px;margin-top:8px;font-size:13px;font-weight:bold"></div>';b.parentElement.appendChild(d)});
+document.querySelectorAll('#markList .stuCard').forEach(function(card,idx){if(card.querySelector('.kvBtns'))return;var d=document.createElement('div');d.className='kvBtns';
+d.innerHTML='<button class="wa" style="padding:9px" onclick="markReceipt('+idx+')">📤 SEND MARK SHEET</button><button class="waBlue" style="padding:8px" onclick="kvHist(\'mark\','+idx+',this)">🕘 HISTORY</button><div class="kvHistBox" style="display:none;background:#1f1f1f;border-radius:12px;padding:8px;margin-top:8px;font-size:13px;font-weight:bold"></div>';card.appendChild(d)})}
+function kvSearch(id,listId){var el=document.getElementById(id);if(el)return;var inp=document.createElement('input');inp.id=id;inp.placeholder='🔍 Search student name / phone...';
+inp.oninput=function(){var q=inp.value.trim().toUpperCase();document.querySelectorAll('#'+listId+' .stuCard').forEach(function(card,idx){var s=curList()[idx];var txt=s?(s.name+' '+(s.phone||'')):card.innerText;card.style.display=(!q||txt.toUpperCase().indexOf(q)>=0)?'':'none'})};
+var list=document.getElementById(listId);list.parentElement.insertBefore(inp,list)}
+var kvOldShow=showClass;showClass=function(){kvOldShow();kvSearch('feeSearch','feeList');kvSearch('markSearch','markList');kvAddBtns();
+['feeSearch','markSearch'].forEach(function(id){var e=document.getElementById(id);if(e&&e.value)e.oninput()})};
+showClass();
+</script></html>
