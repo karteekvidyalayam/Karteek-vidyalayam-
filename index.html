@@ -727,6 +727,47 @@ all.parentNode.insertBefore(row,all);
 row.appendChild(all);
 row.appendChild(bk);
 },800);
+</script><style>
+.section .wa,.section .waBlue,.section .waOrange,
+.section .waPurple,.section .saveBtn,.section .viewBtn{
+width:2.6in!important;max-width:85%!important;
+display:block!important;margin:8px auto!important;
+padding:9px 5px!important;font-size:12px!important;
+}
+#brBtns button{width:100%!important;max-width:100%!important}
+#markList .kvBtns,#feeList .kvBtns{
+display:flex!important;flex-wrap:wrap!important;
+justify-content:center!important;gap:8px!important;
+}
+#markList .kvBtns button,#feeList .kvBtns button{
+width:auto!important;max-width:none!important;
+margin:8px 0 0!important;padding:9px 14px!important;
+}
+#markList .kvHistBox,#feeList .kvHistBox{flex-basis:100%!important}
+.kvWaBtn{background:#25D366!important;color:#fff!important;
+border:0!important;border-radius:14px!important;font-weight:bold!important}
+</style>
+<script>
+function kvWaMark(i){
+var s=curList()[i];
+if(!s||!s.phone)return alert('Phone number ledu');
+var mk=getMark(i),r=resultOf(mk),subs=subjects();
+var msg='*KARTEEK VIDYALAYAM*\n'+curExam+' Mark Sheet\n\nStudent: '+s.name+'\nClass: '+curClassName+'\n\n';
+subs.forEach(function(sub,j){msg+=sub+': '+(mk[j]===''||mk[j]==null?'-':mk[j])+'\n'});
+msg+='\nTotal: '+r.tot+'\nPercentage: '+r.per.toFixed(1)+'%\nGrade: '+r.grade;
+window.open('https://wa.me/91'+s.phone+'?text='+encodeURIComponent(msg));
+}
+setInterval(function(){
+document.querySelectorAll('#markList .stuCard').forEach(function(card,idx){
+var box=card.querySelector('.kvBtns');
+if(!box||box.querySelector('.kvWaBtn'))return;
+var b=document.createElement('button');
+b.className='kvWaBtn';
+b.innerText='💬 WHATSAPP';
+b.onclick=function(){kvWaMark(idx)};
+box.insertBefore(b,box.querySelector('.kvHistBox'));
+});
+},800);
 </script>
 </body>
 </html>
