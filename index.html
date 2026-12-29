@@ -2125,5 +2125,71 @@ setInterval(function(){
 },400);
 })();
 </script>
+<style>
+#kvProfile .photo{width:72px!important;height:72px!important;margin-top:8px!important;font-size:34px!important}
+#kvProfile .det{line-height:1.65!important;margin:10px 0!important;padding:10px 14px!important}
+#kvProfile .set{padding:11px 14px!important;margin:5px 0!important}
+#kvProfile .logout{margin-top:12px!important;padding:13px!important}
+#kvEdit{border:1px solid #8a6d1f;border-radius:16px;background:#0a0a18;padding:12px;margin:10px 0;text-align:left}
+#kvEdit b{color:#e8c766}
+#kvEdit input{width:100%;box-sizing:border-box;margin:5px 0 10px;padding:11px;border-radius:10px;border:1px solid #8a6d1f;background:#111;color:#fff;font-size:15px}
+#kvSave{width:100%;padding:12px;border:none;border-radius:11px;background:#c9a227;color:#000;font-weight:bold;font-size:15px}
+</style>
+<script>
+(function(){
+function key(){var u=firebase.auth().currentUser;return 'kvProfile_'+(u?u.email:'guest')}
+function saved(){try{return JSON.parse(localStorage.getItem(key())||'{}')}catch(e){return{}}}
+function apply(){
+  var s=saved();
+  if(s.name){
+    document.getElementById('kvPName').innerText=s.name;
+    document.getElementById('kvDName').innerText=s.name;
+  }
+  if(s.phone)document.getElementById('kvDPhone').innerText=s.phone;
+  if(s.photo)document.getElementById('kvPhotoBox').innerHTML='<img src="'+s.photo+'">';
+}
+setInterval(function(){
+  var p=document.getElementById('kvProfile');if(!p)return;
+  if(!document.getElementById('kvEdit')){
+    var e=document.createElement('div');e.id='kvEdit';
+    e.innerHTML='<b>✏️ Edit Profile</b>'
+    +'<input id="kvEName" placeholder="Name">'
+    +'<input id="kvEPhone" placeholder="Phone Number" type="tel">'
+    +'<input id="kvEPhoto" type="file" accept="image/*">'
+    +'<button id="kvSave">SAVE</button>';
+    var det=p.querySelector('.det');
+    det.parentNode.insertBefore(e,det.nextSibling);
+    document.getElementById('kvSave').onclick=function(){
+      var s=saved();
+      s.name=document.getElementById('kvEName').value.trim()||s.name;
+      s.phone=document.getElementById('kvEPhone').value.trim()||s.phone;
+      var f=document.getElementById('kvEPhoto').files[0];
+      function done(){
+        localStorage.setItem(key(),JSON.stringify(s));apply();
+        var u=firebase.auth().currentUser;
+        if(u&&s.name)u.updateProfile({displayName:s.name});
+        alert('Profile save ayindi');
+      }
+      if(f){
+        var img=new Image();
+        img.onload=function(){
+          var c=document.createElement('canvas');c.width=c.height=200;
+          c.getContext('2d').drawImage(img,0,0,200,200);
+          s.photo=c.toDataURL('image/jpeg',0.8);done();
+        };
+        img.src=URL.createObjectURL(f);
+      }else done();
+    };
+  }
+  if(p.style.display==='block'){
+    apply();
+    var s=saved();
+    var n=document.getElementById('kvEName'),ph=document.getElementById('kvEPhone');
+    if(n&&document.activeElement!==n)n.value=s.name||'';
+    if(ph&&document.activeElement!==ph)ph.value=s.phone||'';
+  }
+},500);
+})();
+</script>
 </body>
 </html>
