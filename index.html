@@ -613,6 +613,22 @@ d.onclick=function(){openAllClasses()};
 grid.insertBefore(d,grid.firstChild);
 }
 },700);
-</script>
+</script><style>
+#loginBox{height:100dvh!important;max-height:100dvh!important;overflow:hidden!important;padding:10px!important}
+.loginCard{max-width:380px!important;max-height:96dvh!important;padding:14px 18px!important;overflow:hidden!important}
+.loginCard img{width:auto!important;max-width:100%!important;max-height:34dvh!important;object-fit:contain!important;margin:0 auto!important}
+.loginCard p{margin:8px 0!important}
+.loginCard input{padding:9px 11px!important;margin:3px 0!important}
+.loginCard .waBlue{padding:10px!important;margin-top:6px!important}
+@media(max-height:650px){
+.loginCard img{max-height:26dvh!important}
+.loginCard{padding:10px 16px!important}
+.loginCard input{padding:7px 10px!important}
+}
+@media(min-width:901px){
+.loginCard{max-width:420px!important}
+.loginCard img{max-height:38dvh!important}
+}
+</style>
 </body>
 </html>
