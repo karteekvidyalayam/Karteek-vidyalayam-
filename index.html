@@ -688,6 +688,28 @@ window.addEventListener('load',repairMenu);
 setTimeout(repairMenu,700);
 setTimeout(repairMenu,1700);
 })();
+</script><script>
+(function(){
+function fourIcons(){
+let names=['ALL CLASSES','ATTENDANCE','FEES','MARK SHEET','HOMEWORK','DAY SHEET','WEEKLY SHEET','MONTHLY SHEET','EVENTS','HOLIDAY','ADD STUDENT','BULK ADD','STUDENTS','TELEGRAM','BACKUP'];
+document.querySelectorAll('button').forEach(b=>{
+let t=b.textContent.trim().toUpperCase();
+if(names.some(n=>t.includes(n))){
+b.style.setProperty('width','calc(24% - 12px)','important');
+b.style.setProperty('max-width','150px','important');
+b.style.setProperty('display','inline-block','important');
+b.style.setProperty('vertical-align','top','important');
+b.style.setProperty('margin','3px','important');
+b.style.setProperty('min-height','52px','important');
+b.style.setProperty('padding','6px 4px','important');
+b.style.setProperty('font-size','12px','important');
+}
+});
+}
+window.addEventListener('load',fourIcons);
+setTimeout(fourIcons,800);
+setTimeout(fourIcons,1800);
+})();
 </script>
 </body>
 </html>
