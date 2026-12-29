@@ -1796,5 +1796,43 @@ setInterval(function(){
   });
 },500);
 </script>
+<style>
+#kvStats,#school35,#kvContact{display:none!important}
+</style>
+<script>
+setInterval(function(){
+  var home=document.getElementById('homeView');
+  var dash=document.getElementById('kvDash');
+  if(home&&dash){
+    [].slice.call(home.children).forEach(function(ch){
+      if(ch.id!='kvDash')ch.style.setProperty('display','none','important');
+    });
+    home.style.opacity='1';
+  }
+  var s=document.getElementById('kvStats');
+  if(s)s.style.setProperty('display','none','important');
+
+  document.querySelectorAll('button,div,select').forEach(function(el){
+    if(el.closest('#kvDash')||el.closest('#bottomNav'))return;
+    var t=(el.innerText||'').toUpperCase().trim();
+    if(t=='ALL CLASSES ▼'||(t.includes('BACKUP & RESTORE')&&t.length<40)){
+      el.style.setProperty('display','none','important');
+    }
+  });
+
+  if(window.kvSvg){
+    document.querySelectorAll('#kvGrid button').forEach(function(btn){
+      var ic=btn.querySelector('.ic');
+      if(!ic)return;
+      for(var name in kvSvg){
+        if(btn.innerText.includes(name)&&ic.dataset.gold!=name){
+          ic.innerHTML='<svg viewBox="0 0 32 32">'+kvSvg[name]+'</svg>';
+          ic.dataset.gold=name;
+        }
+      }
+    });
+  }
+},400);
+</script>
 </body>
 </html>
