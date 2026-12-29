@@ -815,6 +815,82 @@ box.insertBefore(wa,box.querySelector('.kvTgBtn'));
 }
 });
 },800);
+</script><script>
+function kvPaper(title){
+var c=document.createElement('canvas');c.width=900;c.height=1150;
+var x=c.getContext('2d');
+x.fillStyle='#fff';x.fillRect(0,0,900,1150);
+x.strokeStyle='#000';x.lineWidth=4;x.strokeRect(25,25,850,1100);
+x.fillStyle='#000';x.textAlign='center';
+x.font='900 46px Arial';x.fillText('KARTEEK VIDYALAYAM',450,105);
+x.font='900 34px Arial';x.fillText(title,450,165);
+x.font='bold 26px Arial';x.textAlign='right';
+x.fillText('Date: '+fmtDate(localDate(new Date())),830,165);
+x.fillRect(70,195,760,4);
+return[c,x];
+}
+function kvLine(x,y,label,val){
+x.textAlign='left';x.font='bold 30px Arial';x.fillText(label,90,y);
+x.font='30px Arial';x.fillText(': '+val,420,y);
+}
+function kvSign(x,y){
+x.textAlign='right';x.font='bold 26px Arial';
+x.fillText('Authorised Signature',810,y);
+x.fillRect(540,y-45,270,3);
+}
+async function kvShareCard(c,name){
+c.toBlob(async function(b){
+var f=new File([b],name,{type:'image/jpeg'});
+if(navigator.canShare&&navigator.canShare({files:[f]})){
+try{await navigator.share({files:[f]});return}catch(e){}
+}
+var a=document.createElement('a');
+a.href=URL.createObjectURL(b);a.download=name;a.click();
+},'image/jpeg',0.95);
+}
+window.feeReceipt=function(i){
+var s=curList()[i],fee=getFee(i),p=kvPaper('FEE RECEIPT'),c=p[0],x=p[1];
+kvLine(x,290,'Student Name',s.name);
+kvLine(x,365,'Class',curClassName);
+kvLine(x,440,'Phone Number',s.phone||'-');
+kvLine(x,515,'Total Fee',fee.total);
+kvLine(x,590,'Paid',fee.paid);
+kvLine(x,665,'Pending',fee.total-fee.paid);
+kvLine(x,740,'Payment Mode','Cash');
+kvSign(x,900);
+x.fillRect(70,960,760,4);
+x.textAlign='center';x.font='900 36px Arial';
+x.fillText('Thank You',450,1040);
+kvShareCard(c,'fee-receipt.jpg');
+};
+window.markReceipt=function(i){
+var s=curList()[i],mk=getMark(i),r=resultOf(mk),subs=subjects();
+var names={TEL:'Telugu',HIN:'Hindi',ENG:'English',MAT:'Maths',EVS:'EVS',PHY:'Physics',BIO:'Biology',SOC:'Social'};
+var p=kvPaper('MARK SHEET'),c=p[0],x=p[1];
+kvLine(x,270,'Student Name',s.name);
+kvLine(x,335,'Class',curClassName);
+var y=400;
+x.fillStyle='#000';x.fillRect(90,y,720,60);
+x.fillStyle='#fff';x.font='bold 30px Arial';x.textAlign='left';
+x.fillText('Subject',120,y+42);
+x.textAlign='right';x.fillText('Marks',770,y+42);
+x.fillStyle='#000';y+=60;
+subs.forEach(function(sub,j){
+x.strokeRect(90,y,720,58);
+x.font='30px Arial';x.textAlign='left';
+x.fillText(names[sub]||sub,120,y+40);
+x.textAlign='right';
+x.fillText(mk[j]===''||mk[j]==null?'-':mk[j],770,y+40);
+y+=58;
+});
+y+=70;
+x.textAlign='left';x.font='bold 30px Arial';
+x.fillText('Total : '+r.tot+' / '+(subs.length*100),90,y);
+x.fillText('Percentage : '+r.per.toFixed(1)+'%',90,y+60);
+x.fillText('Grade : '+r.grade+'    Result : '+(r.pass?'PASS':'FAIL'),90,y+120);
+kvSign(x,y+230);
+kvShareCard(c,'mark-sheet.jpg');
+};
 </script>
 </body>
 </html>
