@@ -1917,5 +1917,39 @@ setInterval(function(){
   }
 },500);
 </script>
+<style>
+#kvPhoto img{
+  position:absolute!important;left:0!important;top:0!important;
+  width:100%!important;height:100%!important;object-fit:fill!important;
+}
+</style>
+<script>
+setInterval(function(){
+  var img=document.querySelector('#kvPhoto img');
+  if(img&&!img.src.includes('dashboard2.png'))img.src='dashboard2.png';
+
+  var home=document.getElementById('homeView');
+  var onHome=home&&home.offsetParent!==null;
+  document.querySelectorAll('button,div,a').forEach(function(el){
+    if(el.children.length==0&&(el.innerText||'').trim().toUpperCase().includes('LOGOUT')){
+      (el.closest('button')||el).style.display=onHome?'none':'';
+    }
+  });
+
+  var zones=document.querySelectorAll('#kvPhoto .kvZone');
+  if(zones.length>=14){
+    zones[0].style.cssText='left:1%;top:0%;width:15%;height:7%';
+    zones[1].style.cssText='left:84%;top:0%;width:15%;height:7%';
+    for(var i=0;i<12;i++){
+      var col=i%3,row=Math.floor(i/3);
+      zones[i+2].style.left=(2+col*33)+'%';
+      zones[i+2].style.top=(23+row*13.8)+'%';
+      zones[i+2].style.width='31%';
+      zones[i+2].style.height='13%';
+    }
+    zones[13].style.top='93%';
+  }
+},500);
+</script>
 </body>
 </html>
