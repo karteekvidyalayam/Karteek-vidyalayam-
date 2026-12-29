@@ -1607,5 +1607,57 @@ setInterval(function(){
   }
 },500);
 </script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Playfair+Display:ital,wght@0,700;1,600&display=swap');
+#homeView{background:radial-gradient(circle at 50% 0,#2a2108,#050505 55%)!important}
+#homeView .top{
+  flex-direction:column!important;text-align:center!important;
+  border:none!important;background:none!important;margin:0!important;padding:4px!important;
+}
+#homeView .top img{width:104px!important;height:104px!important;margin:auto!important}
+#homeView .top h1,#homeView .top .title{
+  font-family:Cinzel,serif!important;color:#f5c451!important;
+  letter-spacing:3px!important;font-size:30px!important;margin:2px!important;
+}
+#homeView .menuCard{
+  background:linear-gradient(145deg,#1c1c1c,#0a0a0a)!important;
+  border:1.5px solid rgba(245,196,81,.65)!important;
+  border-radius:18px!important;padding:10px 4px!important;
+  box-shadow:inset 0 0 18px rgba(245,196,81,.12)!important;
+}
+#homeView .menuCard .icon{
+  width:66px!important;height:66px!important;margin:auto!important;
+  border:1.5px solid rgba(245,196,81,.8)!important;border-radius:50%!important;
+  background:radial-gradient(circle,#3a2c08,#111)!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  font-size:34px!important;
+}
+#homeView .menuCard .label,#homeView .menuCard div:last-child{
+  font-family:'Playfair Display',serif!important;color:#fff!important;font-size:14px!important;
+}
+#school35{font-family:'Playfair Display',serif!important}
+#school35 .line1{font-style:italic!important;font-size:19px!important;color:#fff!important}
+#kvContact{
+  border:3px double #f5c451!important;border-radius:18px!important;
+  background:linear-gradient(145deg,#1a1405,#050505)!important;padding:12px!important;
+  font-family:'Playfair Display',serif!important;
+}
+#kvContact .cName{color:#f5c451!important;font-size:21px!important}
+#kvContact .cTitle{letter-spacing:4px!important}
+</style>
+<script>
+var kvIcons={'Attendance':'📋','Fees':'🧾','Mark Sheet':'📊','Homework':'📝','Day Sheet':'🌞','Weekly Sheet':'🗓️','Monthly Sheet':'📅','Events':'🎉','Holiday':'🏖️','Add Student':'👤','Bulk Add':'👥','Students':'👨‍👩‍👧'};
+setInterval(function(){
+  document.querySelectorAll('#homeView .menuCard').forEach(function(card){
+    var name=card.innerText.trim().split('\n').pop().trim();
+    var icon=card.querySelector('.icon');
+    if(icon&&kvIcons[name]&&icon.dataset.done!=name){
+      icon.innerHTML=kvIcons[name];icon.dataset.done=name;
+    }
+  });
+  var c=document.getElementById('kvContact'),f=document.getElementById('school35');
+  if(c&&f&&c.nextElementSibling==f)f.after(c);
+},500);
+</script>
 </body>
 </html>
