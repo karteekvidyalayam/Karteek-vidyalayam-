@@ -1539,5 +1539,73 @@ document.addEventListener('touchmove',function(e){
   height:33px!important;
 }
 </style>
+<style>
+#homeView .top{
+  border:2px solid rgba(245,158,11,.8)!important;
+  border-radius:18px!important;
+  background:linear-gradient(145deg,#262626,#141414)!important;
+  padding:8px!important;margin:6px!important;
+}
+#homeView .menuCard{
+  border:1.5px solid rgba(245,158,11,.55)!important;
+  border-radius:16px!important;
+}
+#homeView .menuCard .icon{font-size:31px!important;line-height:1!important}
+#homeView .menuCard .icon svg{width:36px!important;height:36px!important}
+#homeView .menuCard:active{
+  box-shadow:0 0 18px 4px rgba(245,158,11,.85)!important;
+  transform:scale(.96)!important;
+}
+#bottomNav{border-top:4px solid #f59e0b!important}
+#kvContact{
+  margin:8px 14px 6px;padding:8px 10px;text-align:center;
+  border:1.5px solid rgba(245,158,11,.75);border-radius:14px;
+  background:linear-gradient(145deg,rgba(245,158,11,.14),rgba(0,0,0,.25));
+  line-height:1.45;
+}
+#kvContact .cTitle{color:#fbbf24;font-weight:900;font-size:12px;letter-spacing:2px}
+#kvContact .cName{color:#fff;font-weight:900;font-size:15px}
+#kvContact .cRole{color:#ddd;font-size:11px;font-weight:bold}
+#kvContact .cLine{color:#fde68a;font-size:12px;font-weight:bold}
+#kvContact a{color:#fde68a;text-decoration:none}
+</style>
+<script>
+setInterval(function(){
+  /* Logo pic */
+  var logo=document.querySelector('#homeView .top img');
+  if(logo){
+    logo.style.display='block';
+    logo.style.width='74px';
+    logo.style.height='74px';
+    logo.style.objectFit='contain';
+    logo.style.borderRadius='50%';
+    logo.style.border='2px solid #fbbf24';
+    if(!logo.src.includes('logo.png'))logo.src='logo.png';
+    logo.onerror=function(){this.onerror=null;this.src='header.jpg';};
+  }
+  /* Contact box */
+  var home=document.getElementById('homeView');
+  var foot=document.getElementById('school35');
+  if(home&&!document.getElementById('kvContact')){
+    var box=document.createElement('div');
+    box.id='kvContact';
+    box.innerHTML='<div class="cTitle">— CONTACT —</div>'
+    +'<div class="cRole">Principal &amp; Correspondent</div>'
+    +'<div class="cName">Nallabolu Madhava Reddy</div>'
+    +'<div class="cLine">📞 <a href="tel:9849815982">9849815982</a>, <a href="tel:6301237010">6301237010</a></div>'
+    +'<div class="cLine">✉️ <a href="mailto:karteekvidyalayam1992@gmail.com">karteekvidyalayam1992@gmail.com</a></div>';
+    if(foot&&foot.parentNode==home)foot.after(box);
+    else home.appendChild(box);
+  }
+  /* Double gold line */
+  var nav=document.getElementById('bottomNav');
+  if(nav&&!document.getElementById('navLine2')){
+    var line=document.createElement('div');
+    line.id='navLine2';
+    line.style.cssText='position:absolute;top:7px;left:0;right:0;height:3px;background:#f59e0b;pointer-events:none';
+    nav.appendChild(line);
+  }
+},500);
+</script>
 </body>
 </html>
