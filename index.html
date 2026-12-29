@@ -711,6 +711,22 @@ var login=document.getElementById('loginBox');
 if(login)logout.style.display=login.style.display=='none'?'block':'none';
 }
 },800);
+</script><style>
+#topBtnRow{max-width:560px!important;margin:0 auto!important;display:flex!important;justify-content:space-between!important;align-items:center!important}
+#topBtnRow .allClassBtn,#topBtnRow #bkTile{float:none!important;margin:10px 0!important}
+.tickerText{padding-left:35%!important}
+</style>
+<script>
+setInterval(function(){
+var all=document.querySelector('.allClassBtn');
+var bk=document.getElementById('bkTile');
+if(!all||!bk||document.getElementById('topBtnRow'))return;
+var row=document.createElement('div');
+row.id='topBtnRow';
+all.parentNode.insertBefore(row,all);
+row.appendChild(all);
+row.appendChild(bk);
+},800);
 </script>
 </body>
 </html>
