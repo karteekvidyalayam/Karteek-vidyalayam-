@@ -1951,5 +1951,66 @@ setInterval(function(){
   }
 },500);
 </script>
+<style>
+#kvDash,#kvPhoto{display:none!important}
+#homeView{background:radial-gradient(circle at 50% 0,#1b1b30,#050510 65%);padding:0 13px 26px;font-family:Georgia,serif;text-align:center}
+#homeView .top,#homeView .tickerWrap,#homeView .allClassBtn,#homeView .statsGrid{display:none!important}
+#homeView .card{display:block!important;background:none!important;border:none!important;box-shadow:none!important;padding:0!important}
+#homeView .card h3{display:none!important}
+.kvTop{display:flex;justify-content:space-between;padding:14px 3px 0}
+.kvTop button{width:46px;height:46px;border-radius:50%;border:1px solid #c9a227;background:#111;color:#e8c766;font-size:19px;cursor:pointer}
+.kvLogo{width:112px;height:112px;object-fit:contain;margin-top:-38px}
+.kvName{font-size:42px;letter-spacing:5px;color:#e8c766;line-height:1}
+.kvName2{font-size:20px;letter-spacing:10px;color:#e8c766;margin-top:5px}
+.kvSub{margin:9px 0 17px;font-size:12px;letter-spacing:3px;color:#eee}
+#homeView .menuGrid{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:11px!important}
+#homeView .menuCard{display:block!important;background:linear-gradient(160deg,#18182c,#0a0a18)!important;border:1px solid #8a6d1f!important;border-radius:17px!important;padding:14px 2px 11px!important;color:#fff!important;font-family:Georgia,serif!important;font-size:12.5px!important;cursor:pointer}
+#homeView .menuCard:active{transform:scale(.95);border-color:#e8c766!important}
+#homeView .menuCard .icon{width:66px;height:66px;margin:0 auto 8px;border:1.5px solid #c9a227;border-radius:50%;background:radial-gradient(circle,#3a2c08,#0d0d1a);display:flex;align-items:center;justify-content:center;font-size:30px}
+#homeView .menuCard svg{width:34px;height:34px;fill:none;stroke:#e8c766;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.kvYears{margin:23px 0 5px;font-size:21px;font-style:italic;color:#fff}
+.kvYears b{color:#e8c766}
+.kvTag{color:#ddd;font-size:13.5px;line-height:1.55}
+.kvContact{margin-top:19px;border:1.5px solid #c9a227;border-radius:19px;padding:16px 6px;background:#0a0a18;color:#fff;line-height:1.65;font-size:14px}
+.kvContact .ct{letter-spacing:4px;color:#e8c766}
+.kvContact .nm{font-size:22px;color:#e8c766}
+.kvContact a{color:#fff;text-decoration:none}
+</style>
+<script>
+(function(){
+var home=document.getElementById('homeView');
+if(!home||document.getElementById('kvHead'))return;
+var head=document.createElement('div');head.id='kvHead';
+head.innerHTML='<div class="kvTop">'
++'<button onclick="if(confirm(\'Logout cheyyala?\')){sessionStorage.removeItem(\'kvLogin\');firebase.auth().signOut()}">👤</button>'
++'<button onclick="goToSec(\'event\')">🔔</button></div>'
++'<img class="kvLogo" src="logo.png" onerror="this.style.display=\'none\'">'
++'<div class="kvName">KARTEEK</div><div class="kvName2">VIDYALAYAM</div>'
++'<div class="kvSub">— ◆ NALLABOLU • ESTD 1992 ◆ —</div>';
+home.insertBefore(head,home.firstChild);
+var foot=document.createElement('div');foot.id='kvFoot';
+foot.innerHTML='<div class="kvYears">35 Years of <b>Excellence in Education</b></div>'
++'<div class="kvTag">Serving generations with discipline,<br>values and quality learning.</div>'
++'<div class="kvContact"><div class="ct">— CONTACT —</div>Principal & Correspondent'
++'<div class="nm">Nallabolu Madhava Reddy</div>'
++'📞 <a href="tel:9849815982">9849815982</a>, <a href="tel:6301237010">6301237010</a><br>'
++'✉️ <a href="mailto:karteekvidyalayam1992@gmail.com">karteekvidyalayam1992@gmail.com</a></div>';
+var card=home.querySelector('.card');
+card.parentNode.insertBefore(foot,card.nextSibling);
+var names={'ATTENDANCE':'Attendance','FEES':'Fees','MARK SHEET':'Mark Sheet','HOMEWORK':'Homework',
+'DAY SHEET':'Day Sheet','WEEKLY SHEET':'Weekly Sheet','MONTHLY SHEET':'Monthly Sheet','EVENTS':'Events',
+'HOLIDAY':'Holiday','ADD STUDENT':'Add Student','BULK ADD':'Bulk Add','STUDENTS':'Students'};
+home.querySelectorAll('.menuCard').forEach(function(c){
+  var t=c.innerText.trim().toUpperCase();
+  if(names[t])c.childNodes[c.childNodes.length-1].textContent=names[t];
+});
+setInterval(function(){
+  var d=document.getElementById('kvDash');if(d)d.remove();
+  var p=document.getElementById('kvPhoto');if(p)p.remove();
+  var c=document.getElementById('kvContact');if(c)c.remove();
+  var f=document.getElementById('school35');if(f)f.remove();
+},300);
+})();
+</script>
 </body>
 </html>
