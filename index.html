@@ -1096,6 +1096,17 @@ if(t.indexOf('TELEGRAM')>=0)b.onclick=function(){kvTgMark(idx)};
   };
   document.body.appendChild(btn);
 })();
+</script><script>
+setInterval(function(){
+  document.querySelectorAll('button').forEach(function(b){
+    if(b.innerText.includes('Telegram Auto Send')){
+      var text=document.body.innerText.toUpperCase();
+      var isLogin = text.includes('LOGIN') && text.includes('PASSWORD');
+      var needSend = text.includes('FEE') || text.includes('ATTENDANCE') || text.includes('HOMEWORK') || text.includes('HOME WORK') || text.includes('MARKSHEET') || text.includes('REPORT');
+      b.style.display = (!isLogin && needSend) ? 'block' : 'none';
+    }
+  });
+},500);
 </script>
 </body>
 </html>
