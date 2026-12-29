@@ -1834,5 +1834,54 @@ setInterval(function(){
   }
 },400);
 </script>
+<style>
+#kvDash{padding:0!important;margin:0!important;background:#000!important}
+#kvPhoto{position:relative;width:100%;height:calc(100dvh - 74px);overflow:hidden}
+#kvPhoto img{width:100%;height:100%;object-fit:fill;display:block}
+.kvZone{position:absolute;background:transparent;border:none;cursor:pointer;padding:0}
+.kvZone:active{background:rgba(245,196,81,.25);border-radius:18px}
+</style>
+<script>
+setInterval(function(){
+  var dash=document.getElementById('kvDash');
+  if(!dash||document.getElementById('kvPhoto'))return;
+  var home=document.getElementById('homeView');
+  var cards=[].slice.call(home.querySelectorAll('.menuCard'));
+  function openOld(name){
+    var c=cards.find(function(x){return x.innerText.toUpperCase().includes(name);});
+    if(c)c.click();
+  }
+  dash.innerHTML='<div id="kvPhoto"><img src="dashboard.png"></div>';
+  var photo=document.getElementById('kvPhoto');
+  function zone(left,top,width,height,fn){
+    var b=document.createElement('button');
+    b.className='kvZone';
+    b.style.left=left+'%';b.style.top=top+'%';
+    b.style.width=width+'%';b.style.height=height+'%';
+    b.onclick=fn;photo.appendChild(b);
+  }
+  /* User + Notification */
+  zone(1,1,15,8,function(){
+    if(confirm('Logout cheyyala?')){
+      var btn=[].slice.call(document.querySelectorAll('button')).find(function(x){
+        return x.innerText.toUpperCase().includes('LOGOUT');
+      });
+      if(btn)btn.click();
+    }
+  });
+  zone(84,1,15,8,function(){openOld('EVENTS');});
+
+  /* 12 icons */
+  var names=['ATTENDANCE','FEES','MARK SHEET','HOMEWORK','DAY SHEET','WEEKLY SHEET',
+             'MONTHLY SHEET','EVENTS','HOLIDAY','ADD STUDENT','BULK ADD','STUDENTS'];
+  names.forEach(function(name,i){
+    var col=i%3,row=Math.floor(i/3);
+    zone(2+col*33,29.5+row*12.6,31,12,function(){openOld(name);});
+  });
+
+  /* Contact phone */
+  zone(15,90.5,70,4,function(){location.href='tel:9849815982';});
+},600);
+</script>
 </body>
 </html>
