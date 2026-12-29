@@ -1173,6 +1173,82 @@ setInterval(function(){
   });
 },500);
 })();
+</script><script>
+(function(){
+function tgInfo(){
+  var t=localStorage.getItem('tgToken'),c=localStorage.getItem('tgChat')||localStorage.getItem('parentChatId');
+  if(!t){t=prompt('Telegram token');if(t)localStorage.setItem('tgToken',t.trim());}
+  if(!c){c=prompt('Chat ID');if(c)localStorage.setItem('tgChat',c.trim());}
+  return t&&c?[t.trim(),c.trim()]:null;
+}
+async function tgText(msg){
+  var x=tgInfo();if(!x)return;
+  var r=await fetch('https://api.telegram.org/bot'+x[0]+'/sendMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:x[1],text:msg})});
+  var d=await r.json();alert(d.ok?'✅ Sent':'Error: '+d.description);
+}
+async function tgPhoto(blob){
+  var x=tgInfo();if(!x)return;
+  var f=new FormData();f.append('chat_id',x[1]);f.append('photo',blob,'send.jpg');f.append('caption','KARTEEK VIDYALAYAM');
+  var r=await fetch('https://api.telegram.org/bot'+x[0]+'/sendPhoto',{method:'POST',body:f});
+  var d=await r.json();alert(d.ok?'✅ Sent':'Error: '+d.description);
+}
+function choose(wa,tg){
+  if(document.getElementById('sendChoose'))return;
+  var d=document.createElement('div');d.id='sendChoose';
+  d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:99999;display:flex;align-items:center;justify-content:center';
+  d.innerHTML='<div style="background:#fff;padding:22px;border-radius:20px;display:flex;gap:18px">'
+  +'<button id="chWa" style="border:0;background:#25D366;color:#fff;padding:16px 20px;border-radius:16px;font-weight:bold"><img src="https://cdn.simpleicons.org/whatsapp/white" width="34"><br>WhatsApp</button>'
+  +'<button id="chTg" style="border:0;background:#229ED9;color:#fff;padding:16px 20px;border-radius:16px;font-weight:bold"><img src="https://cdn.simpleicons.org/telegram/white" width="34"><br>Telegram</button></div>';
+  document.body.appendChild(d);
+  var born=Date.now();
+  d.onclick=function(e){e.stopPropagation();if(e.target==d&&Date.now()-born>1000)d.remove();};
+  document.getElementById('chWa').onclick=function(e){e.stopPropagation();d.remove();wa();};
+  document.getElementById('chTg').onclick=function(e){e.stopPropagation();d.remove();tg();};
+}
+function canvasChoose(c,name){
+  c.toBlob(function(b){
+    choose(async function(){
+      var f=new File([b],name,{type:'image/jpeg'});
+      if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]});
+      else{var a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click();}
+    },function(){tgPhoto(b);});
+  },'image/jpeg',0.92);
+}
+kvShare=canvasChoose;
+shareImg=canvasChoose;
+shareHomework=function(){
+  choose(async function(){
+    var f=document.getElementById('hwFile').files[0];
+    if(!f){window.open('https://wa.me/?text='+encodeURIComponent(hwMessage()));return;}
+    var combined=await makeTextPhotoFile(f,hwMessage(),'homework.jpg');
+    if(navigator.canShare&&navigator.canShare({files:[combined]}))navigator.share({files:[combined]});
+  },async function(){
+    var f=document.getElementById('hwFile').files[0];
+    if(!f)return tgText(hwMessage());
+    tgPhoto(await makeTextPhotoFile(f,hwMessage(),'homework.jpg'));
+  });
+};
+shareEvent=function(){
+  choose(async function(){
+    var files=Array.from(document.getElementById('eventFile').files);
+    if(!files.length){window.open('https://wa.me/?text='+encodeURIComponent(eventMessage()));return;}
+    files[0]=await makeTextPhotoFile(files[0],eventMessage(),'event.jpg');
+    if(navigator.canShare&&navigator.canShare({files:files}))navigator.share({files:files});
+  },async function(){
+    var files=Array.from(document.getElementById('eventFile').files);
+    if(!files.length)return tgText(eventMessage());
+    for(var i=0;i<files.length;i++){
+      var p=i==0?await makeTextPhotoFile(files[0],eventMessage(),'event.jpg'):files[i];
+      await tgPhoto(p);
+    }
+  });
+};
+setInterval(function(){
+  document.querySelectorAll('button').forEach(function(b){
+    if(b.innerText.includes('Telegram Auto Send'))b.style.display='none';
+  });
+},500);
+})();
 </script>
 </body>
 </html>
