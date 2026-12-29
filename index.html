@@ -1780,5 +1780,21 @@ setInterval(function(){
   });
 },600);
 </script>
+<script>
+setInterval(function(){
+  var s=document.getElementById('kvStats');
+  if(s)s.style.setProperty('display','none','important');
+  document.querySelectorAll('#kvGrid button').forEach(function(btn){
+    var ic=btn.querySelector('.ic');
+    if(!ic)return;
+    for(var name in kvSvg){
+      if(btn.innerText.includes(name)&&ic.dataset.gold!=name){
+        ic.innerHTML='<svg viewBox="0 0 32 32">'+kvSvg[name]+'</svg>';
+        ic.dataset.gold=name;
+      }
+    }
+  });
+},500);
+</script>
 </body>
 </html>
