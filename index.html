@@ -1508,5 +1508,36 @@ document.addEventListener('touchmove',function(e){
   line-height:1.45!important;
 }
 </style>
+<style>
+#bottomNav{
+  border-top:4px solid #f59e0b!important;
+}
+#bottomNav::before{
+  content:''!important;
+  position:absolute!important;
+  top:7px!important;
+  left:0!important;
+  right:0!important;
+  height:3px!important;
+  background:#f59e0b!important;
+  pointer-events:none!important;
+}
+#homeView .menuCard:active{
+  box-shadow:0 0 18px 4px rgba(245,158,11,.85),inset 0 0 12px rgba(245,158,11,.5)!important;
+  transform:scale(.96)!important;
+}
+#bottomNav button:active{
+  text-shadow:0 0 12px #f59e0b!important;
+}
+#homeView .menuCard .icon{
+  font-size:29px!important;
+  line-height:1.05!important;
+  margin-bottom:1px!important;
+}
+#homeView .menuCard .icon svg{
+  width:33px!important;
+  height:33px!important;
+}
+</style>
 </body>
 </html>
