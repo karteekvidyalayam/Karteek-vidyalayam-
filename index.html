@@ -2012,5 +2012,25 @@ setInterval(function(){
 },300);
 })();
 </script>
+<script>
+for(var i=1;i<10000;i++){clearInterval(i);clearTimeout(i);}
+setInterval(function(){
+  var d=document.getElementById('kvDash');if(d)d.remove();
+  var p=document.getElementById('kvPhoto');if(p)p.remove();
+  var home=document.getElementById('homeView');
+  if(home){
+    home.querySelectorAll('.card,.menuGrid,.menuCard,#kvHead,#kvFoot').forEach(function(el){
+      el.style.display='';
+    });
+    var card=home.querySelector('.card');if(card)card.style.display='block';
+  }
+  document.querySelectorAll('button,div,a').forEach(function(el){
+    if(el.children.length==0&&(el.innerText||'').trim().toUpperCase().includes('LOGOUT')){
+      (el.closest('button')||el).style.display=
+        (home&&home.offsetParent!==null)?'none':'';
+    }
+  });
+},400);
+</script>
 </body>
 </html>
