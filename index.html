@@ -710,6 +710,39 @@ window.addEventListener('load',fourIcons);
 setTimeout(fourIcons,800);
 setTimeout(fourIcons,1800);
 })();
+</script><script>
+(function(){
+function fixTop(){
+let names=['ALL CLASSES','ATTENDANCE','FEES','MARK SHEET','HOMEWORK','DAY SHEET','WEEKLY SHEET','MONTHLY SHEET','EVENTS','HOLIDAY','ADD STUDENT','BULK ADD','STUDENTS','TELEGRAM','BACKUP'];
+document.querySelectorAll('button').forEach(b=>{
+let t=b.textContent.trim().toUpperCase();
+if(names.some(n=>t.includes(n))&&!t.includes('▼')){
+['width','max-width','display','vertical-align','margin','min-height','padding','font-size'].forEach(p=>b.style.removeProperty(p));
+}
+});
+let btns=[...document.querySelectorAll('button')];
+let topClass=btns.find(b=>b.textContent.toUpperCase().includes('ALL CLASSES')&&b.textContent.includes('▼'));
+let backups=btns.filter(b=>b.textContent.toUpperCase().includes('BACKUP'));
+let backup=backups[backups.length-1];
+if(topClass&&backup){
+let row=topClass.parentElement;
+row.style.setProperty('display','flex','important');
+row.style.setProperty('justify-content','space-between','important');
+row.style.setProperty('align-items','center','important');
+row.style.setProperty('width','100%','important');
+backup.style.setProperty('margin-left','auto','important');
+backup.style.setProperty('width','auto','important');
+backup.style.setProperty('max-width','220px','important');
+backup.style.setProperty('border','2px solid #d4af37','important');
+backup.style.setProperty('border-radius','10px','important');
+backup.style.setProperty('box-shadow','0 0 0 1px #d4af37 inset','important');
+row.appendChild(backup);
+}
+}
+window.addEventListener('load',fixTop);
+setTimeout(fixTop,900);
+setTimeout(fixTop,1900);
+})();
 </script>
 </body>
 </html>
