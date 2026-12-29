@@ -561,6 +561,58 @@ b.onclick=function(){markSheetSend(i)};
 card.appendChild(b);
 });
 },700);
+</script><style>
+*{box-sizing:border-box}
+html,body{width:100%;overflow-x:hidden}
+img{max-width:100%}
+.menuGrid{gap:6px!important;padding:7px!important}
+.menuCard{min-height:52px!important;padding:7px 2px!important;font-size:10px!important;border-radius:12px!important}
+.menuCard .icon{font-size:18px!important;margin-bottom:2px!important}
+.menuCard .icon svg{width:21px!important;height:21px!important}
+.allClassBtn{display:none!important}
+.attTable,.weekTable{display:block;overflow-x:auto;white-space:nowrap}
+@media(max-width:480px){
+body{padding:5px 5px 70px!important}
+.menuGrid{grid-template-columns:repeat(3,1fr)!important}
+.classGrid{grid-template-columns:repeat(2,1fr)!important}
+.statsGrid{grid-template-columns:repeat(2,1fr)!important}
+select,input,textarea{font-size:16px!important}
+}
+@media(min-width:481px) and (max-width:900px){
+body{max-width:820px;margin:0 auto;padding:10px 10px 80px!important}
+.menuGrid{grid-template-columns:repeat(4,1fr)!important}
+.classGrid{grid-template-columns:repeat(3,1fr)!important}
+}
+@media(min-width:901px) and (max-width:1280px){
+body{max-width:1050px;margin:0 auto;padding:12px 12px 80px!important}
+.menuGrid{grid-template-columns:repeat(5,1fr)!important}
+.classGrid{grid-template-columns:repeat(4,1fr)!important}
+}
+@media(min-width:1281px){
+body{max-width:1200px;margin:0 auto;padding:14px 14px 80px!important}
+.menuGrid{grid-template-columns:repeat(6,1fr)!important}
+.classGrid{grid-template-columns:repeat(6,1fr)!important}
+.menuCard{min-height:58px!important;font-size:11px!important}
+}
+</style>
+<script>
+var t2=setInterval(function(){
+var grid=document.querySelector('.menuGrid');
+var tg=document.getElementById('tgTile');
+if(!grid||!tg)return;
+clearInterval(t2);
+function gold(p){return '<span class="icon"><svg viewBox="0 0 24 24">'+p+'</svg></span>'}
+tg.innerHTML=gold('<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>')+'TELEGRAM';
+var bk=document.getElementById('bkTile');
+if(bk)bk.innerHTML=gold('<path d="M5 3h11l5 5v13H5z"/><path d="M8 3v5h8V3M8 21v-7h8v7"/>')+'BACKUP & RESTORE';
+if(!document.getElementById('allTile')){
+var d=document.createElement('div');
+d.className='menuCard';d.id='allTile';
+d.innerHTML=gold('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5M16 5a3.5 3.5 0 0 1 0 6.5M18 14.7c2 .7 3.5 2.4 3.5 5.3"/>')+'ALL CLASSES';
+d.onclick=function(){openAllClasses()};
+grid.insertBefore(d,grid.firstChild);
+}
+},700);
 </script>
 </body>
 </html>
