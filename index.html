@@ -2032,5 +2032,37 @@ setInterval(function(){
   });
 },400);
 </script>
+<style>
+.kvSub{display:none!important}
+#homeView .menuCard .icon{width:40px!important;height:40px!important;font-size:19px!important}
+#homeView .menuCard svg{width:22px!important;height:22px!important}
+#homeView .menuCard{padding:7px 2px 6px!important;font-size:11px!important}
+</style>
+<script>
+setInterval(function(){
+  var home=document.getElementById('homeView');if(!home)return;
+  var grid=home.querySelector('.menuGrid');if(!grid)return;
+  home.querySelectorAll('.menuCard').forEach(function(c){
+    var t=c.innerText.trim().toUpperCase();
+    if(t.includes('ALL CLASSES')){
+      c.style.display='block';
+      if(grid.firstChild!==c)grid.insertBefore(c,grid.firstChild);
+    }
+    if(t.includes('TELEGRAM')||t.includes('USER ADD'))c.style.display='none';
+  });
+  if(!document.getElementById('kvBackupCard')){
+    var b=document.createElement('div');
+    b.id='kvBackupCard';b.className='menuCard';
+    b.innerHTML='<span class="icon">💾</span>Backup';
+    b.onclick=function(){
+      document.querySelectorAll('button,div,a').forEach(function(el){
+        var t=(el.innerText||'').trim().toUpperCase();
+        if(t.includes('BACKUP & RESTORE')&&el.id!=='kvBackupCard'&&el.children.length<=2)el.click();
+      });
+    };
+    grid.appendChild(b);
+  }
+},400);
+</script>
 </body>
 </html>
