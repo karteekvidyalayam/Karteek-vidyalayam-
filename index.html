@@ -1050,5 +1050,52 @@ if(t.indexOf('TELEGRAM')>=0)b.onclick=function(){kvTgMark(idx)};
 });
 },500);
 </script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+(function(){
+  var BOT_TOKEN='9012336451:AAF7vcRDlvhttdxxD3YnXveSSnuBycbblm0';
+
+  var btn=document.createElement('button');
+  btn.innerText='✈️ Telegram Auto Send';
+  btn.style.cssText='position:fixed;left:12px;bottom:180px;z-index:9999;padding:12px 16px;border:0;border-radius:20px;background:#229ED9;color:#fff;font-weight:bold;box-shadow:0 2px 8px rgba(0,0,0,.4)';
+  
+  btn.onclick=async function(){
+    var chatId=localStorage.getItem('parentChatId');
+    if(!chatId){
+      chatId=prompt('Parent Chat ID enter cheyyi bro');
+      if(!chatId) return;
+      localStorage.setItem('parentChatId',chatId);
+    }
+
+    btn.innerText='Sending...';
+    try{
+      var target=document.body;
+      document.querySelectorAll('*').forEach(function(el){
+        if(el.children.length===0 && el.innerText && el.innerText.includes('Principal Signature')){
+          var p=el;
+          for(var i=0;i<6 && p.parentElement;i++){ p=p.parentElement; if(p.offsetWidth>300 && p.offsetWidth<700) target=p; }
+        }
+      });
+
+      var canvas=await html2canvas(target,{scale:2,useCORS:true});
+      canvas.toBlob(async function(blob){
+        var form=new FormData();
+        form.append('chat_id',chatId);
+        form.append('photo',blob,'report.png');
+        form.append('caption','Karteek Vidyalayam - Student Report');
+        var res=await fetch('https://api.telegram.org/bot'+BOT_TOKEN+'/sendPhoto',{method:'POST',body:form});
+        var data=await res.json();
+        if(data.ok){ alert('Telegram ki direct ga vellindi bro ✅'); }
+        else{ alert('Error: '+data.description); localStorage.removeItem('parentChatId'); }
+        btn.innerText='✈️ Telegram Auto Send';
+      },'image/png');
+    }catch(e){
+      alert('Error vachindi bro: '+e.message);
+      btn.innerText='✈️ Telegram Auto Send';
+    }
+  };
+  document.body.appendChild(btn);
+})();
+</script>
 </body>
 </html>
