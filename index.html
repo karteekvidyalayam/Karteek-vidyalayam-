@@ -2064,5 +2064,66 @@ setInterval(function(){
   }
 },400);
 </script>
+<style>
+#kvProfile{position:fixed;inset:0;z-index:10001;background:radial-gradient(circle at 50% 0,#1b1b30,#050510 65%);color:#fff;font-family:Georgia,serif;text-align:center;padding:18px 16px;overflow-y:auto;display:none}
+#kvProfile .close{position:absolute;top:14px;right:16px;width:40px;height:40px;border-radius:50%;border:1px solid #c9a227;background:#111;color:#e8c766;font-size:17px}
+#kvProfile .photo{width:96px;height:96px;margin:26px auto 10px;border-radius:50%;border:2px solid #c9a227;background:radial-gradient(circle,#3a2c08,#0d0d1a);display:flex;align-items:center;justify-content:center;font-size:44px;overflow:hidden}
+#kvProfile .photo img{width:100%;height:100%;object-fit:cover}
+#kvProfile h2{margin:0;color:#e8c766;font-size:24px}
+#kvProfile .det{margin:16px 0;border:1px solid #8a6d1f;border-radius:16px;background:#0a0a18;padding:14px;text-align:left;line-height:2;font-size:14px;word-break:break-all}
+#kvProfile .det b{color:#e8c766}
+#kvProfile .set{width:100%;margin:7px 0;padding:14px;border:1px solid #8a6d1f;border-radius:14px;background:linear-gradient(160deg,#18182c,#0a0a18);color:#fff;font-family:Georgia,serif;font-size:15px;text-align:left}
+#kvProfile .logout{width:100%;margin-top:20px;padding:15px;border:none;border-radius:14px;background:#b91c1c;color:#fff;font-size:16px;font-weight:bold}
+</style>
+<script>
+(function(){
+var p=document.createElement('div');p.id='kvProfile';
+p.innerHTML='<button class="close" onclick="document.getElementById(\'kvProfile\').style.display=\'none\'">✕</button>'
++'<div class="photo" id="kvPhotoBox">👤</div><h2 id="kvPName">User</h2>'
++'<div class="det"><b>Name:</b> <span id="kvDName">-</span><br>'
++'<b>Email:</b> <span id="kvDEmail">-</span><br>'
++'<b>Phone:</b> <span id="kvDPhone">-</span><br>'
++'<b>School:</b> Karteek Vidyalayam, Nallabolu</div>'
++'<button class="set" id="kvPass">🔑 &nbsp;Password Reset</button>'
++'<button class="set" id="kvUserAdd">👤 &nbsp;User Add</button>'
++'<button class="set" id="kvTele">✈️ &nbsp;Telegram Auto Send</button>'
++'<button class="set" id="kvBack">💾 &nbsp;Backup & Restore</button>'
++'<button class="logout" id="kvLogout">LOGOUT</button>';
+document.body.appendChild(p);
+function clickText(txt){
+  p.style.display='none';
+  document.querySelectorAll('button,div,a').forEach(function(el){
+    if((el.innerText||'').trim().toUpperCase().includes(txt)&&el.children.length<=2)el.click();
+  });
+}
+document.getElementById('kvUserAdd').onclick=function(){clickText('USER ADD')};
+document.getElementById('kvTele').onclick=function(){clickText('TELEGRAM AUTO SEND')};
+document.getElementById('kvBack').onclick=function(){clickText('BACKUP & RESTORE')};
+document.getElementById('kvPass').onclick=function(){
+  var u=firebase.auth().currentUser;
+  if(u&&u.email)firebase.auth().sendPasswordResetEmail(u.email)
+    .then(function(){alert('Password reset link mee email ki pampam')});
+};
+document.getElementById('kvLogout').onclick=function(){
+  p.style.display='none';
+  sessionStorage.removeItem('kvLogin');
+  firebase.auth().signOut();
+};
+setInterval(function(){
+  var b=document.querySelector('.kvTop button');
+  if(b)b.onclick=function(){
+    var u=firebase.auth().currentUser;
+    if(u){
+      document.getElementById('kvPName').innerText=u.displayName||'Admin';
+      document.getElementById('kvDName').innerText=u.displayName||'Admin';
+      document.getElementById('kvDEmail').innerText=u.email||'-';
+      document.getElementById('kvDPhone').innerText=u.phoneNumber||'-';
+      if(u.photoURL)document.getElementById('kvPhotoBox').innerHTML='<img src="'+u.photoURL+'">';
+    }
+    p.style.display='block';
+  };
+},400);
+})();
+</script>
 </body>
 </html>
