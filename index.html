@@ -629,6 +629,28 @@ grid.insertBefore(d,grid.firstChild);
 .loginCard{max-width:420px!important}
 .loginCard img{max-height:38dvh!important}
 }
-</style>
+</style><script>
+(function(){
+function smallMenu(){
+let btns=[...document.querySelectorAll('button')];
+let first=btns.find(b=>b.textContent.trim().toUpperCase().includes('ALL CLASSES'));
+if(!first)return;
+let grid=first.parentElement;
+grid.style.setProperty('display','grid','important');
+grid.style.setProperty('grid-template-columns','repeat(4,1fr)','important');
+grid.style.setProperty('gap','8px','important');
+grid.style.setProperty('max-width','760px','important');
+grid.style.setProperty('margin','0 auto','important');
+[...grid.children].forEach(b=>{
+b.style.setProperty('min-height','54px','important');
+b.style.setProperty('padding','6px 4px','important');
+b.style.setProperty('font-size','12px','important');
+});
+}
+window.addEventListener('load',smallMenu);
+setTimeout(smallMenu,600);
+setTimeout(smallMenu,1600);
+})();
+</script>
 </body>
 </html>
