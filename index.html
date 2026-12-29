@@ -1659,5 +1659,96 @@ setInterval(function(){
   if(c&&f&&c.nextElementSibling==f)f.after(c);
 },500);
 </script>
+<style>
+#kvDash{padding:6px 10px 10px;background:radial-gradient(circle at 50% 0,#2b2108,#050505 60%)}
+#kvDash .kvHead{text-align:center}
+#kvDash .kvHead img{width:105px;height:105px;object-fit:contain;border-radius:50%;border:2px solid #f5c451}
+#kvDash .kvName{font-family:Georgia,serif;color:#f5c451;font-size:34px;font-weight:900;letter-spacing:4px;line-height:1.1}
+#kvDash .kvName2{font-family:Georgia,serif;color:#f5c451;font-size:21px;letter-spacing:9px}
+#kvDash .kvSub{color:#eee;letter-spacing:3px;font-size:10px;margin:4px 0 8px}
+#kvStats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0 10px}
+#kvStats div{border:1px solid rgba(245,196,81,.6);border-radius:10px;padding:5px 2px;text-align:center;background:#111}
+#kvStats b{display:block;color:#fff;font-size:15px}
+#kvStats span{color:#f5c451;font-size:8px;font-weight:bold;letter-spacing:.5px}
+#kvGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+#kvGrid button{background:linear-gradient(145deg,#1d1d1d,#080808);border:1.5px solid rgba(245,196,81,.65);border-radius:17px;padding:11px 3px 9px;color:#fff;font-family:Georgia,serif;font-size:14px;cursor:pointer}
+#kvGrid button:active{box-shadow:0 0 18px 4px rgba(245,196,81,.85);transform:scale(.96)}
+#kvGrid .ic{width:64px;height:64px;margin:0 auto 7px;border:1.5px solid rgba(245,196,81,.85);border-radius:50%;background:radial-gradient(circle,#3a2c08,#111);display:flex;align-items:center;justify-content:center;font-size:33px}
+#kv35{text-align:center;margin:16px 4px 10px;font-family:Georgia,serif}
+#kv35 .a{color:#fff;font-style:italic;font-size:20px}
+#kv35 .a b{color:#f5c451}
+#kv35 .b{color:#ddd;font-size:12px;margin-top:5px;line-height:1.5}
+#kvCon{border:3px double #f5c451;border-radius:18px;background:linear-gradient(145deg,#1a1405,#050505);text-align:center;padding:13px 8px;font-family:Georgia,serif}
+#kvCon .t{color:#f5c451;letter-spacing:4px;font-size:15px}
+#kvCon .r{color:#eee;font-size:13px;margin-top:4px}
+#kvCon .n{color:#f5c451;font-size:23px;font-weight:bold;margin:3px 0}
+#kvCon .l{color:#fff;font-size:14px;line-height:1.7}
+#kvCon a{color:#fff;text-decoration:none}
+</style>
+<script>
+setInterval(function(){
+  var home=document.getElementById('homeView');
+  if(!home||document.getElementById('kvDash'))return;
+  var cards=[].slice.call(home.querySelectorAll('.menuCard'));
+  if(!cards.length)return;
+
+  function findCard(name){
+    return cards.find(function(c){return c.innerText.toUpperCase().includes(name);});
+  }
+  function stat(label){
+    var els=[].slice.call(home.querySelectorAll('*'));
+    var el=els.find(function(e){return e.children.length==0&&e.innerText&&e.innerText.toUpperCase().includes(label);});
+    if(!el)return '0';
+    var box=el.parentElement;
+    var num=box?box.innerText.match(/\d+/):null;
+    return num?num[0]:'0';
+  }
+
+  var items=[
+    ['ATTENDANCE','Attendance','📋'],['FEES','Fees','🧾'],['MARK SHEET','Mark Sheet','📊'],
+    ['HOMEWORK','Homework','📝'],['DAY SHEET','Day Sheet','🌞'],['WEEKLY SHEET','Weekly Sheet','🗓️'],
+    ['MONTHLY SHEET','Monthly Sheet','📅'],['EVENTS','Events','🎉'],['HOLIDAY','Holiday','🏖️'],
+    ['ADD STUDENT','Add Student','👤'],['BULK ADD','Bulk Add','👥'],['STUDENTS','Students','👨‍👩‍👧']
+  ];
+
+  var dash=document.createElement('div');
+  dash.id='kvDash';
+  dash.innerHTML=
+    '<div class="kvHead"><img src="logo.png" onerror="this.src=\'header.jpg\'">'
+    +'<div class="kvName">KARTEEK</div><div class="kvName2">VIDYALAYAM</div>'
+    +'<div class="kvSub">NALLABOLU • ESTD 1992</div></div>'
+    +'<div id="kvStats">'
+    +'<div><b>'+stat('TOTAL STUDENTS')+'</b><span>STUDENTS</span></div>'
+    +'<div><b>'+stat('PRESENT')+'</b><span>PRESENT</span></div>'
+    +'<div><b>'+stat('ABSENT')+'</b><span>ABSENT</span></div>'
+    +'<div><b>'+stat('FEE')+'</b><span>FEE</span></div></div>'
+    +'<div id="kvGrid"></div>'
+    +'<div id="kv35"><div class="a">35 Years of <b>Excellence</b> in Education</div>'
+    +'<div class="b">Serving generations with discipline,<br>values and quality learning.</div></div>'
+    +'<div id="kvCon"><div class="t">— CONTACT —</div>'
+    +'<div class="r">Principal &amp; Correspondent</div>'
+    +'<div class="n">Nallabolu Madhava Reddy</div>'
+    +'<div class="l">📞 <a href="tel:9849815982">9849815982</a>, <a href="tel:6301237010">6301237010</a><br>'
+    +'✉️ <a href="mailto:karteekvidyalayam1992@gmail.com">karteekvidyalayam1992@gmail.com</a></div></div>';
+
+  home.prepend(dash);
+
+  var grid=document.getElementById('kvGrid');
+  items.forEach(function(it){
+    var btn=document.createElement('button');
+    btn.innerHTML='<div class="ic">'+it[2]+'</div>'+it[1];
+    btn.onclick=function(){
+      var old=findCard(it[0]);
+      if(old)old.click();
+    };
+    grid.appendChild(btn);
+  });
+
+  /* Old dashboard hide, kothadi matrame kanipistundi */
+  [].slice.call(home.children).forEach(function(ch){
+    if(ch.id!='kvDash')ch.style.display='none';
+  });
+},600);
+</script>
 </body>
 </html>
