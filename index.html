@@ -768,6 +768,53 @@ b.onclick=function(){kvWaMark(idx)};
 box.insertBefore(b,box.querySelector('.kvHistBox'));
 });
 },800);
+</script><style>
+.section .card{max-width:560px!important;margin:0 auto!important}
+.section select,.section input[type="date"]{
+width:100%!important;max-width:560px!important;
+display:block!important;margin:4px auto!important;
+}
+.attLabel{max-width:560px!important;margin:8px auto 0!important}
+.kvWaBtn{background:#25D366!important;color:#fff!important;border:0!important;border-radius:14px!important;font-weight:bold!important;padding:9px 14px!important}
+.kvTgBtn{background:#229ED9!important;color:#fff!important;border:0!important;border-radius:14px!important;font-weight:bold!important;padding:9px 14px!important}
+</style>
+<script>
+function kvMarkMsg(i){
+var s=curList()[i],mk=getMark(i),r=resultOf(mk),subs=subjects();
+var msg='KARTEEK VIDYALAYAM\n'+curExam+' Mark Sheet\n\nStudent: '+s.name+'\nClass: '+curClassName+'\n\n';
+subs.forEach(function(sub,j){msg+=sub+': '+(mk[j]===''||mk[j]==null?'-':mk[j])+'\n'});
+msg+='\nTotal: '+r.tot+'\nPercentage: '+r.per.toFixed(1)+'%\nGrade: '+r.grade;
+return msg;
+}
+function kvWaMark(i){
+var s=curList()[i];
+if(!s||!s.phone)return alert('Phone number ledu');
+window.open('https://wa.me/91'+s.phone+'?text='+encodeURIComponent(kvMarkMsg(i)));
+}
+function kvTgMark(i){
+window.open('https://t.me/share/url?url=&text='+encodeURIComponent(kvMarkMsg(i)));
+}
+setInterval(function(){
+document.querySelectorAll('#markList .stuCard').forEach(function(card,idx){
+card.querySelectorAll('button').forEach(function(b){
+var t=b.innerText.trim();
+if(t=='SEND'||t.indexOf('SEND MARK')>=0)b.style.display='none';
+});
+var box=card.querySelector('.kvBtns')||card;
+if(!box.querySelector('.kvTgBtn')){
+var tg=document.createElement('button');
+tg.className='kvTgBtn';tg.innerText='✈️ TELEGRAM';
+tg.onclick=function(){kvTgMark(idx)};
+box.insertBefore(tg,box.querySelector('.kvHistBox'));
+}
+if(!box.querySelector('.kvWaBtn')){
+var wa=document.createElement('button');
+wa.className='kvWaBtn';wa.innerText='💬 WHATSAPP';
+wa.onclick=function(){kvWaMark(idx)};
+box.insertBefore(wa,box.querySelector('.kvTgBtn'));
+}
+});
+},800);
 </script>
 </body>
 </html>
