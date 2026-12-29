@@ -2191,5 +2191,17 @@ setInterval(function(){
 },500);
 })();
 </script>
+<script>
+setInterval(function(){
+  var home=document.getElementById('homeView');
+  if(!home||home.offsetParent===null)return;
+  home.style.zoom='1';
+  home.style.height='auto';
+  home.style.overflow='hidden';
+  var need=home.scrollHeight;
+  var have=window.innerHeight-62;
+  if(need>have)home.style.zoom=(have/need);
+},1000);
+</script>
 </body>
 </html>
