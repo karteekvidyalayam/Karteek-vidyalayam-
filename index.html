@@ -644,6 +644,37 @@ if(!bk||!all)return;
 clearInterval(bkTimer);
 all.parentNode.insertBefore(bk,all.nextSibling);
 },800);
+</script><style>
+.allClassBtn,#bkTile{width:23%!important;max-width:182px!important;min-height:52px!important;padding:8px 4px!important;font-size:11px!important}
+.top img{width:76px!important;height:76px!important}
+#logoutIcon{position:fixed!important;top:10px!important;right:10px!important;width:38px!important;height:38px!important;padding:0!important;margin:0!important;border:2px solid #d4af37!important;border-radius:50%!important;background:#1f1f1f!important;color:#fbbf24!important;font-size:18px!important;z-index:999!important}
+@media(max-width:480px){.allClassBtn,#bkTile{font-size:8px!important}.top img{width:62px!important;height:62px!important}}
+</style>
+<script>
+var topTimer=setInterval(function(){
+var name=[...document.querySelectorAll('.top div')].find(d=>d.textContent.trim()=='KARTEEK VIDYALAYAM');
+if(name)name.style.setProperty('font-size','28px','important');
+var grid=document.querySelector('.menuGrid');
+var tg=document.getElementById('tgTile');
+if(grid&&tg&&!document.getElementById('userTile')){
+var d=document.createElement('div');
+d.className='menuCard';d.id='userTile';
+d.innerHTML='<span class="icon"><svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.5"/><path d="M3 20c0-3.5 3-5.5 7-5.5 2.5 0 4.5.8 5.8 2.3M18 5v6M15 8h6"/></svg></span>USER ADD';
+d.onclick=function(){goToSec('users');renderUsers()};
+tg.after(d);
+}
+var userTile=document.getElementById('userTile');
+var admin=document.getElementById('adminBtns');
+if(userTile&&admin)userTile.style.display=admin.style.display=='none'?'none':'';
+var logout=[...document.querySelectorAll('button')].find(b=>b.textContent.trim()=='LOGOUT');
+if(logout&&logout.id!='logoutIcon'){
+logout.id='logoutIcon';logout.innerHTML='⏻';logout.title='Logout';
+document.body.appendChild(logout);
+}
+var li=document.getElementById('logoutIcon');
+var login=document.getElementById('loginBox');
+if(li&&login)li.style.display=login.style.display=='none'?'block':'none';
+},800);
 </script>
 </body>
 </html>
