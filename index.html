@@ -651,6 +651,43 @@ window.addEventListener('load',smallMenu);
 setTimeout(smallMenu,600);
 setTimeout(smallMenu,1600);
 })();
+</script><script>
+(function(){
+function repairMenu(){
+let btns=[...document.querySelectorAll('button')];
+let first=btns.find(b=>b.textContent.trim().toUpperCase().includes('ALL CLASSES'));
+if(!first)return;
+let wrong=first.parentElement;
+['display','grid-template-columns','gap','max-width','margin'].forEach(p=>wrong.style.removeProperty(p));
+[...wrong.children].forEach(b=>{
+['min-height','padding','font-size'].forEach(p=>b.style.removeProperty(p));
+});
+let candidates=[...document.querySelectorAll('div')].filter(d=>{
+let n=d.querySelectorAll('button').length;
+return n>=15&&n<=17&&d.contains(first);
+});
+candidates.sort((a,b)=>a.querySelectorAll('*').length-b.querySelectorAll('*').length);
+let grid=candidates[0];
+if(!grid)return;
+grid.style.setProperty('display','grid','important');
+grid.style.setProperty('grid-template-columns','repeat(4,1fr)','important');
+grid.style.setProperty('gap','8px','important');
+grid.style.setProperty('max-width','760px','important');
+grid.style.setProperty('margin','0 auto','important');
+[...grid.querySelectorAll('button')].forEach(b=>{
+if(b.textContent.toUpperCase().includes('USER ADD')||b.textContent.toUpperCase().includes('LOGOUT')){
+b.style.setProperty('grid-column','1/-1','important');
+}else{
+b.style.setProperty('min-height','54px','important');
+b.style.setProperty('padding','6px 4px','important');
+b.style.setProperty('font-size','12px','important');
+}
+});
+}
+window.addEventListener('load',repairMenu);
+setTimeout(repairMenu,700);
+setTimeout(repairMenu,1700);
+})();
 </script>
 </body>
 </html>
