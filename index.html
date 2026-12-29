@@ -1375,5 +1375,83 @@ setInterval(function(){
 },600);
 })();
 </script>
+<script>
+(function(){
+/* Blink button remove */
+setInterval(function(){
+  document.querySelectorAll('button').forEach(function(b){
+    if(b.innerText.includes('Telegram Auto Send'))b.remove();
+  });
+},100);
+
+/* Home fixed screen */
+function fitHome(){
+  var home=document.getElementById('homeView');
+  var foot=document.getElementById('school35');
+  if(!home)return;
+  if(foot&&foot.parentNode!=home)home.appendChild(foot);
+  var secOpen=false;
+  document.querySelectorAll('.section').forEach(function(s){
+    if(getComputedStyle(s).display!='none')secOpen=true;
+  });
+  var login=document.getElementById('loginBox');
+  var isLogin=login&&getComputedStyle(login).display!='none';
+  if(secOpen||isLogin){
+    document.body.style.overflow='auto';
+    home.style.transform='';
+    home.style.marginBottom='';
+    return;
+  }
+  document.body.style.overflow='hidden';
+  home.style.transform='';
+  var h=home.scrollHeight;
+  var avail=window.innerHeight-78;
+  var scale=Math.min(1,avail/h);
+  home.style.transformOrigin='top center';
+  home.style.transform='scale('+scale+')';
+  home.style.marginBottom=(-(h-(h*scale)))+'px';
+  window.scrollTo(0,0);
+}
+setInterval(fitHome,600);
+window.addEventListener('resize',fitHome);
+
+/* Attendance Telegram */
+var oldStartSend=startSend;
+function tgText(msg){
+  var t=localStorage.getItem('tgToken')||(typeof TG_TOKEN!=='undefined'?TG_TOKEN:'');
+  var c=localStorage.getItem('tgChat')||localStorage.getItem('parentChatId')||(typeof TG_CHAT!=='undefined'?TG_CHAT:'');
+  if(!t){t=prompt('Telegram token');if(t)localStorage.setItem('tgToken',t.trim());}
+  if(!c){c=prompt('Chat ID');if(c)localStorage.setItem('tgChat',c.trim());}
+  if(!t||!c)return Promise.resolve();
+  return fetch('https://api.telegram.org/bot'+String(t).trim()+'/sendMessage',{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({chat_id:String(c).trim(),text:msg})
+  }).then(function(r){return r.json();});
+}
+startSend=function(id){
+  if(id!='nextBtn')return oldStartSend(id);
+  var absent=curList().map(function(s,i){return{s:s,i:i};})
+    .filter(function(x){return attTaken()&&getAtt(x.i)=='A';});
+  if(!absent.length)return alert('No Absent Students');
+  var d=document.createElement('div');
+  d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:99999;display:flex;align-items:center;justify-content:center';
+  d.innerHTML='<div style="background:#fff;padding:22px;border-radius:20px;display:flex;gap:18px">'
+  +'<button id="attWa" style="border:0;background:#25D366;color:#fff;padding:16px 20px;border-radius:16px;font-weight:bold"><img src="https://cdn.simpleicons.org/whatsapp/white" width="34"><br>WhatsApp</button>'
+  +'<button id="attTg" style="border:0;background:#229ED9;color:#fff;padding:16px 20px;border-radius:16px;font-weight:bold"><img src="https://cdn.simpleicons.org/telegram/white" width="34"><br>Telegram</button></div>';
+  document.body.appendChild(d);
+  d.onclick=function(e){if(e.target==d)d.remove();};
+  document.getElementById('attWa').onclick=function(){d.remove();oldStartSend(id);};
+  document.getElementById('attTg').onclick=async function(){
+    d.remove();
+    for(var k=0;k<absent.length;k++){
+      var x=absent[k];
+      var msg='Dear Parent, Message from KARTEEK VIDYALAYAM.\nYour child '+x.s.name+', '+curClassName+' was ABSENT to school today ('+fmtDate(document.getElementById('attDate').value)+').\nPlease inform the reason. Thank you.';
+      await tgText(msg);
+    }
+    alert('✅ Sent');
+  };
+};
+})();
+</script>
 </body>
 </html>
