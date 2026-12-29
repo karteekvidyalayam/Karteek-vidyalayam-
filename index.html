@@ -1883,5 +1883,39 @@ setInterval(function(){
   zone(15,90.5,70,4,function(){location.href='tel:9849815982';});
 },600);
 </script>
+<style>
+#kvPhoto img{
+  position:absolute!important;left:0!important;top:-6.5%!important;
+  width:100%!important;height:113%!important;object-fit:fill!important;
+}
+</style>
+<script>
+setInterval(function(){
+  /* Dashboard lo LOGOUT hide, lopala pages lo chupinchu */
+  var home=document.getElementById('homeView');
+  var onHome=home&&home.offsetParent!==null;
+  document.querySelectorAll('button,div,a').forEach(function(el){
+    if(el.children.length==0&&(el.innerText||'').trim().toUpperCase().includes('LOGOUT')){
+      var box=el.closest('button')||el;
+      box.style.display=onHome?'none':'';
+    }
+  });
+  /* Icon zones correct position */
+  var zones=document.querySelectorAll('#kvPhoto .kvZone');
+  if(zones.length>=14){
+    for(var i=0;i<12;i++){
+      var col=i%3,row=Math.floor(i/3);
+      var z=zones[i+2];
+      z.style.left=(2+col*33)+'%';
+      z.style.top=(25+row*13.2)+'%';
+      z.style.width='31%';
+      z.style.height='12.6%';
+    }
+    zones[0].style.top='0%';zones[0].style.height='7%';
+    zones[1].style.top='0%';zones[1].style.height='7%';
+    zones[13].style.top='91%';
+  }
+},500);
+</script>
 </body>
 </html>
