@@ -891,6 +891,58 @@ x.fillText('Grade : '+r.grade+'    Result : '+(r.pass?'PASS':'FAIL'),90,y+120);
 kvSign(x,y+230);
 kvShareCard(c,'mark-sheet.jpg');
 };
+</script><script>
+var TG_TOKEN='9012336451:AAF7vcRDlvhttdxxD3YnXveSSnuBycbblm0';
+var TG_CHAT='8000568662';
+function kvMarkCanvas(i){
+var s=curList()[i],mk=getMark(i),r=resultOf(mk),subs=subjects();
+var names={TEL:'Telugu',HIN:'Hindi',ENG:'English',MAT:'Maths',EVS:'EVS',PHY:'Physics',BIO:'Biology',SOC:'Social'};
+var p=kvPaper('MARK SHEET'),c=p[0],x=p[1];
+kvLine(x,270,'Student Name',s.name);
+kvLine(x,335,'Class',curClassName);
+var y=400;
+x.fillRect(90,y,720,60);
+x.fillStyle='#fff';x.font='bold 30px Arial';x.textAlign='left';
+x.fillText('Subject',120,y+42);
+x.textAlign='right';x.fillText('Marks',770,y+42);
+x.fillStyle='#000';y+=60;
+subs.forEach(function(sub,j){
+x.strokeRect(90,y,720,58);
+x.font='30px Arial';x.textAlign='left';
+x.fillText(names[sub]||sub,120,y+40);
+x.textAlign='right';
+x.fillText(mk[j]===''||mk[j]==null?'-':mk[j],770,y+40);
+y+=58;
+});
+y+=70;x.textAlign='left';x.font='bold 30px Arial';
+x.fillText('Total : '+r.tot+' / '+(subs.length*100),90,y);
+x.fillText('Percentage : '+r.per.toFixed(1)+'%',90,y+60);
+x.fillText('Grade : '+r.grade+'    Result : '+(r.pass?'PASS':'FAIL'),90,y+120);
+kvSign(x,y+230);
+return c;
+}
+function kvTgMark(i){
+var s=curList()[i];
+kvMarkCanvas(i).toBlob(function(b){
+var fd=new FormData();
+fd.append('chat_id',TG_CHAT);
+fd.append('photo',b,'mark-sheet.jpg');
+fd.append('caption','KARTEEK VIDYALAYAM\n'+curExam+' Mark Sheet - '+s.name+' ('+curClassName+')');
+fetch('https://api.telegram.org/bot'+TG_TOKEN+'/sendPhoto',{method:'POST',body:fd})
+.then(function(r){return r.json()})
+.then(function(d){alert(d.ok?'✅ Telegram bot ki vellindi':'❌ Bot error: '+d.description)})
+.catch(function(){alert('❌ Internet check cheyyi')});
+},'image/jpeg',0.95);
+}
+setInterval(function(){
+document.querySelectorAll('#markList .stuCard').forEach(function(card,idx){
+card.querySelectorAll('button').forEach(function(b){
+if(b.innerText.toUpperCase().indexOf('TELEGRAM')>=0){
+b.onclick=function(){kvTgMark(idx)};
+}
+});
+});
+},500);
 </script>
 </body>
 </html>
