@@ -452,14 +452,115 @@ var ph=s&&s.phone?s.phone.replace(/\D/g,'').slice(-10):'';
 location.href='https://wa.me/'+(ph?'91'+ph:'')+'?text='+encodeURIComponent(msg);
 }catch(err){alert('Upload error: '+(err.code||err.message))}},'image/jpeg',0.92)};
 </script>
-<script>var timer=setInterval(function(){function findBtn(t){return [...document.querySelectorAll('button,div,a')].find(e=>e.textContent.trim().toUpperCase().includes(t)&&e.textContent.trim().length<30&&e.offsetParent)}var timer=setInterval(function(){
-var wa=findBtn('ADD STUDENT'),bk=findBtn('BACKUP');
-if(!wa||!bk||document.getElementById('tgTile'))return;
-clearInterval(timer);
-var tg=wa.cloneNode(true);tg.id='tgTile';tg.removeAttribute('onclick');tg.innerHTML='✈️<br>TELEGRAM';
-bk.parentNode.insertBefore(tg,bk);
-bk.className=wa.className;bk.removeAttribute('style');bk.innerHTML='💾<br>BACKUP & RESTORE';
-[tg,bk].forEach(function(e){e.style.width='44%';e.style.display='inline-block';e.style.verticalAlign='top';e.style.margin='4px';e.style.boxSizing='border-box';e.style.cursor='pointer'});
-tg.onclick=async function(){var t=localStorage.getItem('tgToken')||prompt('Telegram token paste cheyyi');if(!t)return;localStorage.setItem('tgToken',t.trim());try{var r=await fetch('https://api.telegram.org/bot'+t.trim()+'/getUpdates');var d=await r.json();if(!d.ok||!d.result.length){alert('Mundu bot ki /start pampu');return}var chat=d.result[d.result.length-1].message.chat.id;localStorage.setItem('tgChat',chat);var r2=await fetch('https://api.telegram.org/bot'+t.trim()+'/sendMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:chat,text:'KARTEEK VIDYALAYAM Telegram connect ayindi'})});var d2=await r2.json();alert(d2.ok?'Test message vellindi':'Error: '+d2.description)}catch(e){alert('Error: '+e.message)}};
+<script>
+function shareImg(c,name){
+c.toBlob(async function(b){
+var f=new File([b],name,{type:'image/jpeg'});
+if(navigator.canShare&&navigator.canShare({files:[f]})){
+try{await navigator.share({files:[f]});return}catch(e){if(e.name=='AbortError')return}
+}
+var a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click();
+},'image/jpeg',.95);
+}
+function paper(title){
+var c=document.createElement('canvas');c.width=900;c.height=1150;
+var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,900,1150);
+x.fillStyle='#000';x.textAlign='center';
+x.font='900 42px Arial';x.fillText('KARTEEK VIDYALAYAM',450,80);
+x.font='900 34px Arial';x.fillText(title,450,140);
+x.font='bold 24px Arial';x.textAlign='right';
+x.fillText('Date: '+fmtDate(localDate(new Date())),830,140);
+x.textAlign='left';return[c,x];
+}
+function line(x,y,a,b){
+x.font='28px Arial';x.fillText(a,80,y);
+x.font='bold 28px Arial';x.fillText(': '+b,360,y);
+}
+window.feeReceipt=function(i){
+var s=curList()[i],fee=getFee(i),p=paper('FEE RECEIPT'),c=p[0],x=p[1];
+var ph=(s.phone||'').replace(/\D/g,'').slice(-10);
+ph=ph?ph.slice(0,5)+' XXXXX':'-';
+line(x,230,'Student Name',s.name);
+line(x,300,'Class',curClassName);
+line(x,370,'Phone Number',ph);
+line(x,440,'Total Fee',fee.total);
+line(x,510,'Paid',fee.paid);
+line(x,580,'Pending',fee.total-fee.paid);
+line(x,650,'Payment Mode','Cash');
+x.beginPath();x.moveTo(560,830);x.lineTo(820,830);x.stroke();
+x.font='bold 24px Arial';x.fillText('Authorised Signature',560,870);
+x.beginPath();x.moveTo(70,950);x.lineTo(830,950);x.lineWidth=3;x.stroke();
+x.textAlign='center';x.font='900 34px Arial';x.fillText('Thank You',450,1020);
+shareImg(c,'fee-receipt.jpg');
 };
-},500);</script>
+window.markSheetSend=function(i){
+var s=curList()[i],mk=getMark(i),r=resultOf(mk),subs=subjects();
+var names={TEL:'Telugu',HIN:'Hindi',ENG:'English',MAT:'Maths',EVS:'EVS',PHY:'Physics',BIO:'Biology',SOC:'Social'};
+var p=paper('MARK SHEET'),c=p[0],x=p[1];
+line(x,220,'Student Name',s.name);
+line(x,285,'Class',curClassName);
+var y=360;
+x.fillStyle='#000';x.fillRect(80,y,740,60);
+x.fillStyle='#fff';x.font='bold 28px Arial';
+x.fillText('Subject',110,y+40);x.fillText('Marks',680,y+40);
+x.fillStyle='#000';y+=60;
+subs.forEach(function(sub,j){
+x.strokeRect(80,y,740,58);
+x.font='28px Arial';x.fillText(names[sub]||sub,110,y+40);
+x.font='bold 28px Arial';x.fillText(mk[j]===''?'':mk[j],700,y+40);
+y+=58;
+});
+y+=60;
+x.font='bold 30px Arial';
+x.fillText('Total : '+r.tot+' / '+(subs.length*100),80,y);y+=55;
+x.fillText('Percentage : '+(r.full?r.per.toFixed(1):'-')+'%',80,y);y+=55;
+x.fillText('Grade : '+r.grade+'    Result : '+(r.full?(r.pass?'PASS':'FAIL'):'-'),80,y);
+x.beginPath();x.moveTo(560,y+110);x.lineTo(820,y+110);x.stroke();
+x.font='bold 24px Arial';x.fillText('Authorised Signature',560,y+150);
+shareImg(c,'mark-sheet.jpg');
+};
+var timer=setInterval(function(){
+var grid=document.querySelector('.menuGrid');
+if(grid&&!document.getElementById('tgTile')){
+function tile(id,icon,name,fn){
+var d=document.createElement('div');d.className='menuCard';d.id=id;
+d.innerHTML='<span class="icon">'+icon+'</span>'+name;
+d.onclick=fn;grid.appendChild(d);
+}
+tile('tgTile','✈️','TELEGRAM',async function(){
+var t=localStorage.getItem('tgToken')||prompt('Telegram token paste cheyyi');
+if(!t)return;localStorage.setItem('tgToken',t.trim());
+try{
+var r=await fetch('https://api.telegram.org/bot'+t.trim()+'/getUpdates'),d=await r.json();
+if(!d.ok||!d.result.length){alert('Mundu bot ki /start pampu');return}
+var chat=d.result[d.result.length-1].message.chat.id;
+localStorage.setItem('tgChat',chat);
+var r2=await fetch('https://api.telegram.org/bot'+t.trim()+'/sendMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:chat,text:'KARTEEK VIDYALAYAM Telegram connect అయ్యింది'})});
+var d2=await r2.json();alert(d2.ok?'Test message vellindi':'Error: '+d2.description);
+}catch(e){alert('Error: '+e.message)}
+});
+var bk=document.querySelector('#adminBtns .waPurple');
+if(bk){bk.style.display='none';
+tile('bkTile','💾','BACKUP & RESTORE',function(){
+var x=document.getElementById('brBtns');
+x.style.display=x.style.display=='none'?'block':'none';
+x.scrollIntoView({behavior:'smooth'});
+});}
+}
+document.querySelectorAll('#feeList button').forEach(function(b){
+if(b.textContent.includes('FEE RECEIPT')){
+b.style.cssText='width:auto;float:right;padding:9px 18px;margin-top:-42px;background:#2563eb';
+}
+});
+document.querySelectorAll('#markList .markCard').forEach(function(card,i){
+if(card.querySelector('.singleSend'))return;
+var b=document.createElement('button');
+b.className='singleSend';b.innerText='SEND';
+b.style.cssText='width:auto;float:right;background:#7c3aed;color:#fff;border:0;padding:9px 24px;border-radius:12px;font-weight:bold;margin-top:-48px';
+b.onclick=function(){markSheetSend(i)};
+card.appendChild(b);
+});
+},700);
+</script>
+</body>
+</html>
