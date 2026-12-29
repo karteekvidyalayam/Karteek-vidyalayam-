@@ -1453,5 +1453,41 @@ startSend=function(id){
 };
 })();
 </script>
+<style>
+body.kvFixed2{overflow:hidden!important;position:fixed!important;inset:0!important;width:100%!important}
+body.kvFixed2 #homeView{position:fixed!important;top:0!important;left:0!important;right:0!important;bottom:78px!important;overflow:hidden!important;transform:none!important;margin:0!important}
+</style>
+<script>
+(function(){
+function fixScreen(){
+  var home=document.getElementById('homeView');
+  var foot=document.getElementById('school35');
+  if(!home)return;
+  if(foot&&foot.parentNode!=home)home.appendChild(foot);
+  var secOpen=false;
+  document.querySelectorAll('.section').forEach(function(s){
+    if(getComputedStyle(s).display!='none')secOpen=true;
+  });
+  var login=document.getElementById('loginBox');
+  var isLogin=login&&getComputedStyle(login).display!='none';
+  if(secOpen||isLogin){
+    document.body.classList.remove('kvFixed2');
+    home.style.zoom='';
+    return;
+  }
+  document.body.classList.add('kvFixed2');
+  home.style.zoom='1';
+  var h=home.scrollHeight;
+  var avail=window.innerHeight-78;
+  if(h>avail)home.style.zoom=(avail/h);
+  window.scrollTo(0,0);
+}
+setInterval(fixScreen,500);
+window.addEventListener('resize',fixScreen);
+document.addEventListener('touchmove',function(e){
+  if(document.body.classList.contains('kvFixed2'))e.preventDefault();
+},{passive:false});
+})();
+</script>
 </body>
 </html>
