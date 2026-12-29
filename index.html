@@ -1749,6 +1749,36 @@ setInterval(function(){
     if(ch.id!='kvDash')ch.style.display='none';
   });
 },600);
+</script><style>
+#kvStats{display:none!important}
+#kvGrid .ic{filter:none!important}
+#kvGrid .ic svg{width:42px;height:42px;stroke:#f5c451;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<script>
+var kvSvg={
+'Attendance':'<rect x="7" y="4" width="18" height="25" rx="2"/><path d="M12 4h8v4h-8zM11 13l3 3 5-6M11 22h10M11 26h7"/>',
+'Fees':'<path d="M8 3h16v26l-3-2-3 2-2-2-3 2-3-2-2 2z"/><path d="M12 10h8M12 15h8M12 20h5"/>',
+'Mark Sheet':'<path d="M5 4v24h23"/><rect x="10" y="17" width="4" height="8"/><rect x="17" y="12" width="4" height="13"/><rect x="24" y="7" width="4" height="18"/>',
+'Homework':'<path d="M7 26l2-8L23 4l5 5L14 23z"/><path d="M20 7l5 5M5 29h24"/>',
+'Day Sheet':'<circle cx="16" cy="16" r="6"/><path d="M16 3v4M16 25v4M3 16h4M25 16h4M7 7l3 3M22 22l3 3M25 7l-3 3M10 22l-3 3"/>',
+'Weekly Sheet':'<rect x="4" y="6" width="24" height="22" rx="2"/><path d="M4 12h24M10 3v6M22 3v6M9 17h4M15 17h4M21 17h4M9 23h4M15 23h4"/>',
+'Monthly Sheet':'<rect x="4" y="6" width="24" height="22" rx="2"/><path d="M4 12h24M10 3v6M22 3v6"/><circle cx="11" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/><circle cx="23" cy="19" r="1.6"/>',
+'Events':'<path d="M7 27L19 5l8 8L15 27z"/><path d="M19 5l3-2M24 10l4-1M10 21l4 4"/><circle cx="25" cy="22" r="1.4"/><circle cx="7" cy="10" r="1.4"/>',
+'Holiday':'<path d="M16 27V15M16 15C12 8 6 7 3 10c4 1 7 3 9 6M16 15c1-8 7-11 12-10-2 4-6 7-10 8M16 15c-6-5-12-4-14 1M16 15c6-5 12-4 14 1"/><path d="M9 29h14"/>',
+'Add Student':'<circle cx="14" cy="10" r="5"/><path d="M4 28c1-6 5-9 10-9 3 0 6 1 8 4M25 19v8M21 23h8"/>',
+'Bulk Add':'<circle cx="11" cy="10" r="4"/><circle cx="22" cy="11" r="3.5"/><path d="M3 27c1-5 4-8 8-8s7 3 8 8M20 20c4 0 7 3 8 7"/>',
+'Students':'<circle cx="10" cy="10" r="4"/><circle cx="23" cy="10" r="4"/><path d="M2 27c1-5 4-8 8-8s7 3 8 8M19 20c4-1 8 2 9 7"/>'
+};
+setInterval(function(){
+  document.querySelectorAll('#kvGrid button').forEach(function(btn){
+    var name=btn.innerText.trim();
+    var ic=btn.querySelector('.ic');
+    if(ic&&kvSvg[name]&&ic.dataset.gold!=name){
+      ic.innerHTML='<svg viewBox="0 0 32 32">'+kvSvg[name]+'</svg>';
+      ic.dataset.gold=name;
+    }
+  });
+},600);
 </script>
 </body>
 </html>
