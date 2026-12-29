@@ -628,121 +628,22 @@ grid.insertBefore(d,grid.firstChild);
 @media(min-width:901px){
 .loginCard{max-width:420px!important}
 .loginCard img{max-height:38dvh!important}
-}
-</style><script>
-(function(){
-function smallMenu(){
-let btns=[...document.querySelectorAll('button')];
-let first=btns.find(b=>b.textContent.trim().toUpperCase().includes('ALL CLASSES'));
-if(!first)return;
-let grid=first.parentElement;
-grid.style.setProperty('display','grid','important');
-grid.style.setProperty('grid-template-columns','repeat(4,1fr)','important');
-grid.style.setProperty('gap','8px','important');
-grid.style.setProperty('max-width','760px','important');
-grid.style.setProperty('margin','0 auto','important');
-[...grid.children].forEach(b=>{
-b.style.setProperty('min-height','54px','important');
-b.style.setProperty('padding','6px 4px','important');
-b.style.setProperty('font-size','12px','important');
-});
-}
-window.addEventListener('load',smallMenu);
-setTimeout(smallMenu,600);
-setTimeout(smallMenu,1600);
-})();
-</script><script>
-(function(){
-function repairMenu(){
-let btns=[...document.querySelectorAll('button')];
-let first=btns.find(b=>b.textContent.trim().toUpperCase().includes('ALL CLASSES'));
-if(!first)return;
-let wrong=first.parentElement;
-['display','grid-template-columns','gap','max-width','margin'].forEach(p=>wrong.style.removeProperty(p));
-[...wrong.children].forEach(b=>{
-['min-height','padding','font-size'].forEach(p=>b.style.removeProperty(p));
-});
-let candidates=[...document.querySelectorAll('div')].filter(d=>{
-let n=d.querySelectorAll('button').length;
-return n>=15&&n<=17&&d.contains(first);
-});
-candidates.sort((a,b)=>a.querySelectorAll('*').length-b.querySelectorAll('*').length);
-let grid=candidates[0];
-if(!grid)return;
-grid.style.setProperty('display','grid','important');
-grid.style.setProperty('grid-template-columns','repeat(4,1fr)','important');
-grid.style.setProperty('gap','8px','important');
-grid.style.setProperty('max-width','760px','important');
-grid.style.setProperty('margin','0 auto','important');
-[...grid.querySelectorAll('button')].forEach(b=>{
-if(b.textContent.toUpperCase().includes('USER ADD')||b.textContent.toUpperCase().includes('LOGOUT')){
-b.style.setProperty('grid-column','1/-1','important');
-}else{
-b.style.setProperty('min-height','54px','important');
-b.style.setProperty('padding','6px 4px','important');
-b.style.setProperty('font-size','12px','important');
-}
-});
-}
-window.addEventListener('load',repairMenu);
-setTimeout(repairMenu,700);
-setTimeout(repairMenu,1700);
-})();
-</script><script>
-(function(){
-function fourIcons(){
-let names=['ALL CLASSES','ATTENDANCE','FEES','MARK SHEET','HOMEWORK','DAY SHEET','WEEKLY SHEET','MONTHLY SHEET','EVENTS','HOLIDAY','ADD STUDENT','BULK ADD','STUDENTS','TELEGRAM','BACKUP'];
-document.querySelectorAll('button').forEach(b=>{
-let t=b.textContent.trim().toUpperCase();
-if(names.some(n=>t.includes(n))){
-b.style.setProperty('width','calc(24% - 12px)','important');
-b.style.setProperty('max-width','150px','important');
-b.style.setProperty('display','inline-block','important');
-b.style.setProperty('vertical-align','top','important');
-b.style.setProperty('margin','3px','important');
-b.style.setProperty('min-height','52px','important');
-b.style.setProperty('padding','6px 4px','important');
-b.style.setProperty('font-size','12px','important');
-}
-});
-}
-window.addEventListener('load',fourIcons);
-setTimeout(fourIcons,800);
-setTimeout(fourIcons,1800);
-})();
-</script><script>
-(function(){
-function fixTop(){
-let names=['ALL CLASSES','ATTENDANCE','FEES','MARK SHEET','HOMEWORK','DAY SHEET','WEEKLY SHEET','MONTHLY SHEET','EVENTS','HOLIDAY','ADD STUDENT','BULK ADD','STUDENTS','TELEGRAM','BACKUP'];
-document.querySelectorAll('button').forEach(b=>{
-let t=b.textContent.trim().toUpperCase();
-if(names.some(n=>t.includes(n))&&!t.includes('▼')){
-['width','max-width','display','vertical-align','margin','min-height','padding','font-size'].forEach(p=>b.style.removeProperty(p));
-}
-});
-let btns=[...document.querySelectorAll('button')];
-let topClass=btns.find(b=>b.textContent.toUpperCase().includes('ALL CLASSES')&&b.textContent.includes('▼'));
-let backups=btns.filter(b=>b.textContent.toUpperCase().includes('BACKUP'));
-let backup=backups[backups.length-1];
-if(topClass&&backup){
-let row=topClass.parentElement;
-row.style.setProperty('display','flex','important');
-row.style.setProperty('justify-content','space-between','important');
-row.style.setProperty('align-items','center','important');
-row.style.setProperty('width','100%','important');
-backup.style.setProperty('margin-left','auto','important');
-backup.style.setProperty('width','auto','important');
-backup.style.setProperty('max-width','220px','important');
-backup.style.setProperty('border','2px solid #d4af37','important');
-backup.style.setProperty('border-radius','10px','important');
-backup.style.setProperty('box-shadow','0 0 0 1px #d4af37 inset','important');
-row.appendChild(backup);
-}
-}
-window.addEventListener('load',fixTop);
-setTimeout(fixTop,900);
-setTimeout(fixTop,1900);
-})();
+}</style><style>
+.menuGrid{grid-template-columns:repeat(4,1fr)!important;max-width:760px!important;margin:10px auto!important}
+.menuCard{min-height:52px!important;font-size:10px!important}
+.allClassBtn{display:inline-block!important;width:49%!important;vertical-align:top!important;margin:10px 0!important}
+#bkTile{display:inline-block!important;width:49%!important;float:right!important;vertical-align:top!important;margin:10px 0!important;padding:14px 4px!important;border:2px solid #d4af37!important;border-radius:16px!important;background:linear-gradient(145deg,#3a3a3a,#1f1f1f)!important;font-size:13px!important;box-sizing:border-box!important}
+#bkTile .icon{display:inline-block!important;vertical-align:middle!important;margin-right:6px!important}
+@media(max-width:480px){.menuGrid{grid-template-columns:repeat(4,1fr)!important}.menuCard{font-size:8px!important;padding:6px 1px!important}#bkTile{font-size:10px!important}}
+</style>
+<script>
+var bkTimer=setInterval(function(){
+var bk=document.getElementById('bkTile');
+var all=document.querySelector('.allClassBtn');
+if(!bk||!all)return;
+clearInterval(bkTimer);
+all.parentNode.insertBefore(bk,all.nextSibling);
+},800);
 </script>
 </body>
 </html>
