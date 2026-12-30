@@ -2377,5 +2377,43 @@ setInterval(function(){
     home.style.setProperty('padding-bottom','110px','important');
   }
 },300);
+</script><script>
+setInterval(function(){
+  var login=document.getElementById('loginBox');
+  var isLogin=login&&getComputedStyle(login).display!='none';
+  ['kvHeader','bottomNav','kvDock'].forEach(function(id){
+    var e=document.getElementById(id); if(e)e.remove();
+  });
+  var limg=document.querySelector('.loginCard img');
+  if(limg)limg.remove();
+  var dock=document.getElementById('kvDock2');
+  if(!dock){
+    dock=document.createElement('div');dock.id='kvDock2';
+    dock.innerHTML='<div>🏠<span>Home</span></div><div>✅<span>Attendance</span></div><div>💰<span>Fees</span></div><div>👤<span>Profile</span></div>';
+    dock.style.cssText='position:fixed;left:14px;right:14px;bottom:12px;z-index:9999;justify-content:space-around;background:rgba(20,20,35,.94);border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:9px 4px;box-shadow:0 10px 30px rgba(0,0,0,.45);max-width:520px;margin:0 auto';
+    dock.querySelectorAll('div').forEach(function(b){
+      b.style.cssText='display:flex;flex-direction:column;align-items:center;font-size:20px;color:#fff;cursor:pointer;min-width:62px';
+      b.querySelector('span').style.cssText='font-size:10px;margin-top:2px';
+    });
+    var b=dock.children;
+    b[0].onclick=function(){goBack()};
+    b[1].onclick=function(){goToSec('att')};
+    b[2].onclick=function(){goToSec('fee')};
+    b[3].onclick=function(){var p=document.getElementById('kvProfile');if(p)p.style.display='block'};
+    document.body.appendChild(dock);
+  }
+  dock.style.setProperty('display',isLogin?'none':'flex','important');
+  document.body.classList.remove('kvFixed2');
+  document.body.style.setProperty('position','static','important');
+  document.body.style.setProperty('overflow-y','auto','important');
+  var home=document.getElementById('homeView');
+  if(home){
+    home.style.setProperty('position','static','important');
+    home.style.setProperty('height','auto','important');
+    home.style.setProperty('overflow','visible','important');
+    home.style.setProperty('zoom','1','important');
+    home.style.setProperty('padding-bottom','120px','important');
+  }
+},50);
 </script></body>
 </html>
