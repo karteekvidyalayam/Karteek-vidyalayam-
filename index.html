@@ -2760,5 +2760,47 @@ setInterval(function(){
     if(old)old.remove();
   });
 },300);
+</script><style>
+#kvSinceText{
+  position:static!important;
+  grid-column:1 / -1!important;
+  order:9999!important;
+  flex:0 0 100%!important;
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  margin:24px auto 160px!important;
+  padding:0 6px!important;
+  box-sizing:border-box!important;
+  text-align:center!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  color:#d4af37!important;
+  font-size:11px!important;
+  font-weight:700!important;
+  letter-spacing:1.5px!important;
+  font-family:Georgia,serif!important;
+  background:none!important;
+  border:none!important;
+  box-shadow:none!important;
+  text-shadow:none!important;
+  transform:none!important;
+}
+</style>
+<script>
+setInterval(function(){
+  var keep=document.getElementById('kvSinceText');
+  document.querySelectorAll('body *').forEach(function(el){
+    if(el===keep)return;
+    if(keep&&el.contains(keep))return;
+    if(el.children.length===0&&/SINCE\s*1991/i.test(el.textContent)){
+      el.remove();
+    }
+  });
+  ['kv35','kvSince','kvLoginHead'].forEach(function(id){
+    var old=document.getElementById(id);
+    if(old)old.remove();
+  });
+},300);
 </script></body>
 </html>
