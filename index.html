@@ -3012,5 +3012,36 @@ setInterval(function(){
     }
   });
 },300);
+</script><style>
+html,body{overflow-y:auto!important;height:auto!important;max-height:none!important}
+body{padding-bottom:130px!important}
+</style>
+<script>
+setInterval(function(){
+  var inner=false;
+  var marks=['BACK','Class Teacher','Attendance Register','Mark Sheet','Fee Collection','Collect Fee'];
+  document.querySelectorAll('body *').forEach(function(el){
+    if(el.children.length===0){
+      var txt=el.textContent.trim(),r=el.getBoundingClientRect();
+      if(r.width>0&&r.top>=0&&r.top<innerHeight&&marks.some(function(m){return txt.includes(m);}))inner=true;
+    }
+  });
+  var t=document.getElementById('kvFinalLines');
+  if(t)t.style.setProperty('display',inner?'none':'block','important');
+  if(inner){
+    document.querySelectorAll('body div,body section,body main').forEach(function(el){
+      var s=getComputedStyle(el);
+      if(s.position==='fixed'&&el.getBoundingClientRect().bottom<innerHeight-90)return;
+      if(el.scrollHeight>el.clientHeight+40){
+        el.style.setProperty('overflow-y','visible','important');
+        el.style.setProperty('height','auto','important');
+        el.style.setProperty('max-height','none','important');
+        if(s.position==='fixed'||s.position==='absolute')el.style.setProperty('position','static','important');
+      }
+    });
+    var mid=document.elementFromPoint(innerWidth/2,innerHeight/2);
+    if(mid&&mid.tagName==='DIV'&&!mid.querySelector('button,input,select'))mid.style.pointerEvents='none';
+  }
+},200);
 </script></body>
 </html>
