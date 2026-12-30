@@ -2848,5 +2848,31 @@ setInterval(function(){
     if(el.children.length===0&&/SINCE\s*1991/i.test(el.textContent))el.remove();
   });
 },300);
+</script><style>
+#kvSinceText,#kvSinceFinal{display:none!important}
+#homeView{
+  transform:translateY(-8px) scale(0.96)!important;
+  transform-origin:top center!important;
+}
+</style>
+<script>
+setInterval(function(){
+  var home=document.getElementById('homeView');
+  if(!home||getComputedStyle(home).display==='none')return;
+
+  var t=document.getElementById('kvSinceBottom');
+  if(!t){
+    t=document.createElement('div');
+    t.id='kvSinceBottom';
+    t.textContent='SINCE 1991 • 35 YEARS OF EXCELLENCE';
+    document.body.appendChild(t);
+  }
+  t.style.cssText='position:fixed;left:0;right:0;bottom:108px;z-index:998;text-align:center;white-space:nowrap;color:#d4af37;font-size:12px;font-weight:700;letter-spacing:2px;font-family:Georgia,serif;background:none;border:none;pointer-events:none;display:block';
+
+  document.querySelectorAll('body *').forEach(function(el){
+    if(el===t||el.contains(t))return;
+    if(el.children.length===0&&/SINCE\s*1991/i.test(el.textContent))el.remove();
+  });
+},300);
 </script></body>
 </html>
