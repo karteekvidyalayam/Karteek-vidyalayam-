@@ -2936,5 +2936,27 @@ setInterval(function(){
     });
   }
 },300);
+</script><script>
+(function(){
+  var t=document.getElementById('kvSinceBottom');
+  if(!t||t.dataset.locked)return;
+  t.dataset.locked='1';
+  var ih=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML');
+  var tc=Object.getOwnPropertyDescriptor(Node.prototype,'textContent');
+  window.__kvAllow=true;
+  t.innerHTML='🏆 35 YEARS OF EXCELLENCE 🏆<br><span style="font-size:9px;letter-spacing:2px;color:#ebdcb4">KNOWLEDGE • DISCIPLINE • CHARACTER</span>';
+  t.style.cssText='position:fixed;left:0;right:0;bottom:72px;z-index:998;text-align:center;white-space:nowrap;overflow:visible;padding:0 10px;box-sizing:border-box;color:#d4af37;font-size:13px;font-weight:700;letter-spacing:1px;line-height:1.4;font-family:Georgia,serif;background:none;border:none;pointer-events:none;display:block';
+  window.__kvAllow=false;
+  Object.defineProperty(t,'innerHTML',{configurable:true,
+    get:function(){return ih.get.call(this);},
+    set:function(v){if(window.__kvAllow)ih.set.call(this,v);}});
+  Object.defineProperty(t,'textContent',{configurable:true,
+    get:function(){return tc.get.call(this);},
+    set:function(v){if(window.__kvAllow)tc.set.call(this,v);}});
+  var st=t.style;
+  Object.defineProperty(st,'cssText',{configurable:true,
+    get:function(){return st.getPropertyValue('position')?'locked':'';},
+    set:function(v){if(window.__kvAllow)st.setAttribute('style',v);}});
+})();
 </script></body>
 </html>
