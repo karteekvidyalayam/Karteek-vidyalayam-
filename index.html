@@ -2991,5 +2991,26 @@ setInterval(function(){
   d.innerHTML='🏆 35 YEARS OF EXCELLENCE 🏆<br><span style="font-size:9px;letter-spacing:2px;color:#ebdcb4">KNOWLEDGE • DISCIPLINE • CHARACTER</span><span style="display:none">..............................................................................................................................</span>';
   document.body.appendChild(d);
 },200);
+</script><style>
+html,body{overflow-y:auto!important;height:auto!important;min-height:100%!important}
+body{padding-bottom:110px!important}
+</style>
+<script>
+setInterval(function(){
+  var home=false;
+  document.querySelectorAll('body *').forEach(function(el){
+    if(el.children.length===0&&el.textContent.trim()==='All Classes'&&el.offsetParent!==null)home=true;
+  });
+  var t=document.getElementById('kvFinalLines');
+  if(t)t.style.display=home?'block':'none';
+  document.querySelectorAll('body *').forEach(function(el){
+    var s=getComputedStyle(el);
+    if((s.overflowY==='hidden'||s.overflow==='hidden')&&el.scrollHeight>el.clientHeight+50&&el.clientHeight>300){
+      el.style.overflowY='auto';
+      el.style.height='auto';
+      el.style.maxHeight='none';
+    }
+  });
+},300);
 </script></body>
 </html>
