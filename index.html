@@ -2745,5 +2745,20 @@ setInterval(function(){
   }
 
 },300);
+</script><script>
+setInterval(function(){
+  var keep=document.getElementById('kvSinceText');
+  document.querySelectorAll('body *').forEach(function(el){
+    if(el===keep)return;
+    if(keep&&el.contains(keep))return;
+    if(el.children.length===0&&/SINCE\s*1991/i.test(el.textContent)){
+      el.remove();
+    }
+  });
+  ['kv35','kvSince','kvLoginHead'].forEach(function(id){
+    var old=document.getElementById(id);
+    if(old)old.remove();
+  });
+},300);
 </script></body>
 </html>
