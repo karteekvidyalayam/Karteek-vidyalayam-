@@ -2979,5 +2979,17 @@ var kvLock=setInterval(function(){
     set:function(v){if(window.__kvAllow)tc.set.call(this,v);}});
   clearInterval(kvLock);
 },100);
+</script><style>
+#kvSinceBottom{display:none!important}
+#kvFinalLines{position:fixed!important;left:0!important;right:0!important;bottom:72px!important;z-index:999!important;text-align:center!important;white-space:nowrap!important;color:#d4af37!important;font-size:13px!important;font-weight:700!important;letter-spacing:1px!important;line-height:1.4!important;font-family:Georgia,serif!important;background:none!important;border:none!important;pointer-events:none!important;display:block!important;opacity:1!important;visibility:visible!important}
+</style>
+<script>
+setInterval(function(){
+  if(document.getElementById('kvFinalLines'))return;
+  var d=document.createElement('div');
+  d.id='kvFinalLines';
+  d.innerHTML='🏆 35 YEARS OF EXCELLENCE 🏆<br><span style="font-size:9px;letter-spacing:2px;color:#ebdcb4">KNOWLEDGE • DISCIPLINE • CHARACTER</span><span style="display:none">..............................................................................................................................</span>';
+  document.body.appendChild(d);
+},200);
 </script></body>
 </html>
