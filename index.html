@@ -2458,5 +2458,16 @@ html{scroll-behavior:auto!important}
 html,body{overflow-x:hidden!important;overscroll-behavior-y:none!important}
 #homeView{transform:none!important;zoom:1!important;min-height:100dvh!important}
 #kvDock2{background:#141423!important}
-</style></body>
+</style><script>
+setInterval(function(){
+  document.querySelectorAll('#homeView img').forEach(function(img){
+    if(img.offsetWidth>80&&img.getBoundingClientRect().top<400){
+      if(!img.src.includes('logo.png?v=2'))img.src='logo.png?v=2';
+      img.style.setProperty('background','transparent','important');
+      img.style.setProperty('border-radius','50%','important');
+      img.style.setProperty('object-fit','contain','important');
+    }
+  });
+},500);
+</script></body>
 </html>
