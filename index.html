@@ -2203,5 +2203,70 @@ setInterval(function(){
   if(need>have)home.style.zoom=(have/need);
 },1000);
 </script>
+<script>
+setInterval(function(){
+  // 1) Telegram + Backup bar hide
+  document.querySelectorAll('*').forEach(function(el){
+    var t=(el.innerText||'').trim();
+    if((t.includes('Telegram Auto Send')||t.includes('BACKUP & RESTORE'))&&t.length<40){
+      var p=el;
+      for(var i=0;i<4;i++) if(p.parentElement&&p.parentElement.offsetHeight<130) p=p.parentElement;
+      p.style.setProperty('display','none','important');
+    }
+    // 2) Principal box chinnadi + line bright
+    if(t.includes('Principal')&&el.offsetHeight>60&&el.offsetHeight<240&&el.children.length>1){
+      el.style.padding='8px 12px';el.style.margin='6px 12px';el.style.minHeight='0';
+      el.querySelectorAll('*').forEach(function(c){
+        c.style.opacity='1';
+        if((c.innerText||'').includes('35 Years')){c.style.color='#fff';c.style.fontWeight='700';}
+        if(c.tagName==='IMG'){c.style.width='44px';c.style.height='44px';}
+      });
+    }
+  });
+
+  var home=document.getElementById('homeView')||document.body;
+
+  // 3) Header - app logo + name + Since 1992
+  if(!document.getElementById('kvHeader')){
+    var img=document.querySelector('img[src]:not([src=""])');
+    if(img){
+      var h=document.createElement('div');h.id='kvHeader';
+      h.innerHTML='<img src="'+img.src+'" style="width:52px;height:52px;object-fit:contain;border-radius:50%;background:#fff;padding:3px">'+
+      '<div><div style="font-size:20px;font-weight:800;color:#fff;line-height:1.1">KARTEEK VIDYALAYAM</div>'+
+      '<div style="font-size:12px;font-weight:700;color:#f5c542;letter-spacing:2px;margin-top:3px">SINCE 1992</div></div>';
+      h.style.cssText='display:flex;align-items:center;gap:12px;padding:12px 16px;margin:10px 12px 4px;background:rgba(20,20,35,.92);border:1px solid rgba(245,197,66,.35);border-radius:20px';
+      home.insertBefore(h,home.firstChild);
+    }
+  }
+
+  // 4) All Classes card first
+  var grid=home.querySelector('.menuGrid');
+  if(grid&&!document.getElementById('kvAll2')){
+    var a=document.createElement('div');a.id='kvAll2';a.className='menuCard';
+    a.innerHTML='<span class="icon">🎓</span>All Classes';
+    a.onclick=function(){if(typeof openAllClasses==='function')openAllClasses();};
+    grid.insertBefore(a,grid.firstChild);
+  }
+
+  // 5) Kinda floating dock
+  if(!document.getElementById('kvDock')){
+    var d=document.createElement('div');d.id='kvDock';
+    d.innerHTML='<div>🏠<span>Home</span></div><div>✅<span>Attendance</span></div><div>💰<span>Fees</span></div><div>👤<span>Profile</span></div>';
+    d.style.cssText='position:fixed;left:14px;right:14px;bottom:12px;z-index:9999;display:flex;justify-content:space-around;background:rgba(20,20,35,.94);border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:9px 4px;box-shadow:0 10px 30px rgba(0,0,0,.45)';
+    d.querySelectorAll('div').forEach(function(b){
+      b.style.cssText='display:flex;flex-direction:column;align-items:center;font-size:20px;color:#fff;cursor:pointer;min-width:62px';
+      b.querySelector('span').style.cssText='font-size:10px;margin-top:2px';
+    });
+    document.body.appendChild(d);
+  }
+
+  // 6) Scroll fix - dashboard fit
+  if(home.offsetParent!==null){
+    home.style.zoom='1';
+    var need=home.scrollHeight,have=window.innerHeight-70;
+    if(need>have)home.style.zoom=(have/need);
+  }
+},500);
+</script>
 </body>
 </html>
