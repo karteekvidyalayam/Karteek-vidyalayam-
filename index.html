@@ -2343,6 +2343,39 @@ setInterval(function(){
   dock.style.setProperty('display',onDash?'flex':'none','important');
 },400);
 </script>
-<style>#kvHeader{display:none!important}</style>
-</body>
+<script>
+setInterval(function(){
+  var login=document.getElementById('loginBox');
+  var isLogin=login&&getComputedStyle(login).display!='none';
+  var head=document.getElementById('kvHeader');
+  if(head)head.style.setProperty('display','none','important');
+  var limg=document.querySelector('.loginCard img');
+  if(limg)limg.style.setProperty('display','none','important');
+  var nav=document.getElementById('bottomNav');
+  if(nav)nav.style.setProperty('display','none','important');
+  var dock=document.getElementById('kvDock');
+  if(dock){
+    dock.style.setProperty('display',isLogin?'none':'flex','important');
+    if(!dock.dataset.fixed){
+      dock.dataset.fixed='1';
+      var b=dock.children;
+      if(b[0])b[0].onclick=function(){goBack()};
+      if(b[1])b[1].onclick=function(){goToSec('att')};
+      if(b[2])b[2].onclick=function(){goToSec('fee')};
+      if(b[3])b[3].onclick=function(){var p=document.getElementById('kvProfile');if(p)p.style.display='block'};
+    }
+  }
+  document.body.classList.remove('kvFixed2');
+  document.body.style.setProperty('position','static','important');
+  document.body.style.setProperty('overflow-y','auto','important');
+  var home=document.getElementById('homeView');
+  if(home){
+    home.style.setProperty('position','static','important');
+    home.style.setProperty('height','auto','important');
+    home.style.setProperty('overflow','visible','important');
+    home.style.setProperty('zoom','1','important');
+    home.style.setProperty('padding-bottom','110px','important');
+  }
+},300);
+</script></body>
 </html>
