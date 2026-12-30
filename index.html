@@ -2524,5 +2524,39 @@ setInterval(function(){
     '<div style="display:inline-block;margin-top:14px;padding:8px 22px;border:1.5px solid #d4af37;border-radius:999px;color:#f5d76e;background:linear-gradient(135deg,rgba(212,175,55,.20),rgba(212,175,55,.05));font-size:13px;font-weight:800;letter-spacing:2px;box-shadow:0 0 18px rgba(212,175,55,.35);font-family:Georgia,serif">🏆 SINCE 1991 • 35 YEARS OF EXCELLENCE 🏆</div>';
   card.parentNode.insertBefore(head,card);
 },500);
+</script><script>
+setInterval(function(){
+  var old=document.getElementById('kvLoginHead');
+  if(old)old.remove();
+  var oldBadge=document.getElementById('kv35');
+  if(oldBadge)oldBadge.remove();
+
+  var pw=document.querySelector('input[type="password"]');
+  var head=document.getElementById('kvLoginLogo');
+  if(pw&&pw.offsetParent){
+    if(!head){
+      head=document.createElement('div');
+      head.id='kvLoginLogo';
+      head.style.cssText='position:fixed;top:28px;left:0;right:0;text-align:center;z-index:999;pointer-events:none';
+      head.innerHTML='<img src="logo2.png" style="width:150px;height:150px;clip-path:circle(49% at 50% 50%);filter:drop-shadow(0 0 22px rgba(212,175,55,.45))">';
+      document.body.appendChild(head);
+    }
+    head.style.display='block';
+  }else if(head){
+    head.style.display='none';
+  }
+
+  var home=document.getElementById('homeView');
+  if(home&&home.offsetParent){
+    var badge=document.getElementById('kvSince');
+    if(!badge){
+      badge=document.createElement('div');
+      badge.id='kvSince';
+      badge.innerHTML='🏆 SINCE 1991 • 35 YEARS OF EXCELLENCE 🏆';
+      badge.style.cssText='display:block;width:fit-content;max-width:92%;margin:22px auto 90px;padding:10px 22px;border:1.5px solid #d4af37;border-radius:999px;color:#f5d76e;background:linear-gradient(135deg,rgba(212,175,55,.20),rgba(212,175,55,.05));font-size:13px;font-weight:800;letter-spacing:2px;text-align:center;box-shadow:0 0 18px rgba(212,175,55,.35);font-family:Georgia,serif';
+    }
+    if(home.lastElementChild!==badge)home.appendChild(badge);
+  }
+},500);
 </script></body>
 </html>
