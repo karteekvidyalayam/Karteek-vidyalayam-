@@ -2480,5 +2480,31 @@ setInterval(function(){
     }
   });
 },500);
+</script><script>
+setInterval(function(){
+  document.querySelectorAll('img').forEach(function(img){
+    if(img.offsetWidth>80&&img.getBoundingClientRect().top<450&&img.offsetParent){
+      if(!img.src.includes('logo2.png'))img.src='logo2.png';
+      img.style.setProperty('clip-path','circle(49% at 50% 50%)','important');
+      img.style.setProperty('background','transparent','important');
+      if(img.parentElement)img.parentElement.style.setProperty('background','transparent','important');
+    }
+  });
+  var pw=document.querySelector('input[type="password"]');
+  if(pw&&pw.offsetParent&&!document.getElementById('kv35')){
+    var logo=null;
+    document.querySelectorAll('img').forEach(function(i){
+      if(i.offsetWidth>80&&i.getBoundingClientRect().top<450&&i.offsetParent)logo=i;
+    });
+    if(logo){
+      var b=document.createElement('div');
+      b.id='kv35';
+      b.innerHTML='🏆 &nbsp;35 YEARS OF EXCELLENCE&nbsp; 🏆';
+      b.style.cssText='display:block;width:fit-content;margin:14px auto;padding:8px 22px;border:1.5px solid #d4af37;border-radius:999px;color:#f5d76e;background:linear-gradient(135deg,rgba(212,175,55,.18),rgba(212,175,55,.05));font-size:14px;font-weight:800;letter-spacing:2.5px;text-align:center;box-shadow:0 0 18px rgba(212,175,55,.35);font-family:Georgia,serif';
+      var anchor=logo.parentElement||logo;
+      anchor.parentNode.insertBefore(b,anchor.nextSibling);
+    }
+  }
+},500);
 </script></body>
 </html>
