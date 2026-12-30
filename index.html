@@ -2690,5 +2690,60 @@ setInterval(function(){
   }
 
 },300);
+</script><script>
+setInterval(function(){
+
+  /* 1. Show password tick box hide, only eye */
+  document.querySelectorAll('input[type="checkbox"]').forEach(function(cb){
+    var box=cb.closest('label')||cb.parentElement;
+    if(box&&/show password/i.test(box.textContent)){
+      box.style.display='none';
+    }
+  });
+  document.querySelectorAll('label,span,div').forEach(function(el){
+    if(el.children.length===0&&el.textContent.trim().toLowerCase()==='show password'){
+      var box=el.closest('label')||el.parentElement;
+      if(box)box.style.display='none';
+    }
+  });
+
+  var home=document.getElementById('homeView');
+  var onHome=home&&home.offsetParent;
+
+  /* 2. Since text, bottom bar paina only text */
+  var t=document.getElementById('kvSinceText');
+  if(onHome){
+    if(!t){
+      t=document.createElement('div');
+      t.id='kvSinceText';
+      t.textContent='SINCE 1991 • 35 YEARS OF EXCELLENCE';
+      home.appendChild(t);
+    }
+    t.style.cssText='position:fixed;left:0;right:0;bottom:112px;z-index:998;text-align:center;color:#d4af37;font-size:13px;font-weight:700;letter-spacing:3px;font-family:Georgia,serif;background:none;border:none;box-shadow:none;pointer-events:none;text-shadow:0 2px 8px rgba(0,0,0,.9);display:block';
+  }else if(t){
+    t.style.display='none';
+  }
+
+  /* 3. Sign out icon fix + English message */
+  var so=document.getElementById('kvSignOut');
+  if(so&&!so.dataset.en){
+    so.dataset.en='1';
+    so.innerHTML='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ff6b6b" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 6.5a8 8 0 1 0 11.4 0"/></svg>';
+    so.style.background='transparent';
+    so.style.borderRadius='50%';
+    so.onclick=function(){
+      if(!confirm('Do you want to sign out?'))return;
+      if(typeof logout==='function'){logout();return;}
+      if(typeof doLogout==='function'){doLogout();return;}
+      if(typeof signOut==='function'){signOut();return;}
+      sessionStorage.clear();
+      Object.keys(localStorage).forEach(function(k){
+        if(/session|login|auth|currentUser|logged/i.test(k))localStorage.removeItem(k);
+      });
+      location.reload();
+    };
+  }
+
+},300);
 </script></body>
 </html>
