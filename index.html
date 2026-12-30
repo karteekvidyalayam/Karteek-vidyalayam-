@@ -2469,5 +2469,16 @@ setInterval(function(){
     }
   });
 },500);
+</script><script>
+setInterval(function(){
+  document.querySelectorAll('#homeView img').forEach(function(img){
+    if(img.offsetWidth>80&&img.getBoundingClientRect().top<400){
+      if(!img.src.includes('logo2.png'))img.src='logo2.png';
+      img.style.setProperty('clip-path','circle(49% at 50% 50%)','important');
+      img.style.setProperty('background','transparent','important');
+      if(img.parentElement)img.parentElement.style.setProperty('background','transparent','important');
+    }
+  });
+},500);
 </script></body>
 </html>
