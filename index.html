@@ -2958,5 +2958,26 @@ setInterval(function(){
     get:function(){return st.getPropertyValue('position')?'locked':'';},
     set:function(v){if(window.__kvAllow)st.setAttribute('style',v);}});
 })();
+</script><style>
+#kvSinceBottom{bottom:72px!important;font-size:13px!important;letter-spacing:1px!important;line-height:1.4!important;display:block!important;opacity:1!important;visibility:visible!important}
+</style>
+<script>
+var kvLock=setInterval(function(){
+  var t=document.getElementById('kvSinceBottom');
+  if(!t||t.dataset.locked2)return;
+  t.dataset.locked2='1';
+  var ih=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML');
+  var tc=Object.getOwnPropertyDescriptor(Node.prototype,'textContent');
+  window.__kvAllow=true;
+  t.innerHTML='🏆 35 YEARS OF EXCELLENCE 🏆<br><span style="font-size:9px;letter-spacing:2px;color:#ebdcb4">KNOWLEDGE • DISCIPLINE • CHARACTER</span>';
+  window.__kvAllow=false;
+  Object.defineProperty(t,'innerHTML',{configurable:true,
+    get:function(){return ih.get.call(this);},
+    set:function(v){if(window.__kvAllow)ih.set.call(this,v);}});
+  Object.defineProperty(t,'textContent',{configurable:true,
+    get:function(){return tc.get.call(this);},
+    set:function(v){if(window.__kvAllow)tc.set.call(this,v);}});
+  clearInterval(kvLock);
+},100);
 </script></body>
 </html>
