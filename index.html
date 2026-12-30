@@ -2910,5 +2910,31 @@ setInterval(function(){
   t.innerHTML='🏆 35 YEARS OF EXCELLENCE 🏆<br><span style="font-size:9px;letter-spacing:2px;color:#ebdcb4">KNOWLEDGE • DISCIPLINE • CHARACTER</span>';
   t.style.cssText='position:fixed;left:0;right:0;bottom:80px;z-index:998;text-align:center;white-space:nowrap;overflow:visible;padding:0 10px;box-sizing:border-box;color:#d4af37;font-size:13px;font-weight:700;letter-spacing:1px;line-height:1.4;font-family:Georgia,serif;background:none;border:none;pointer-events:none;display:block';
 },300);
+</script><script>
+setInterval(function(){
+  var t=document.getElementById('kvSinceBottom');
+  if(t)t.style.bottom='72px';
+  var best=null,bestArea=1e12;
+  document.querySelectorAll('body *').forEach(function(el){
+    var txt=el.textContent.trim();
+    if(txt.length<60&&txt.includes('Home')&&txt.includes('Attendance')&&txt.includes('Fees')&&txt.includes('Profile')){
+      var r=el.getBoundingClientRect(),a=r.width*r.height;
+      if(r.width>200&&r.height>30&&a<bestArea){best=el;bestArea=a;}
+    }
+  });
+  if(best){
+    best.style.height='58px';
+    best.style.minHeight='58px';
+    best.style.padding='4px 8px';
+    best.style.bottom='8px';
+    best.querySelectorAll('*').forEach(function(c){
+      c.style.fontSize='11px';
+      c.style.lineHeight='1.2';
+      if(c.tagName==='IMG'||c.tagName==='svg'||c.tagName==='SVG'){
+        c.style.width='22px';c.style.height='22px';
+      }
+    });
+  }
+},300);
 </script></body>
 </html>
