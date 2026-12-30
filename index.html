@@ -3043,5 +3043,50 @@ setInterval(function(){
     if(mid&&mid.tagName==='DIV'&&!mid.querySelector('button,input,select'))mid.style.pointerEvents='none';
   }
 },200);
+</script><style>
+#kvFinalLines{display:none!important}
+#kvLinesHome{position:fixed!important;left:0!important;right:0!important;bottom:72px!important;z-index:999!important;text-align:center!important;white-space:nowrap!important;color:#d4af37!important;font-size:13px!important;font-weight:700!important;letter-spacing:1px!important;line-height:1.4!important;font-family:Georgia,serif!important;pointer-events:none!important}
+*{touch-action:pan-y!important}
+html,body{overflow-y:auto!important;height:auto!important;max-height:none!important}
+body{padding-bottom:130px!important}
+</style>
+<script>
+(function(){
+  var origAppend=document.body.appendChild.bind(document.body);
+  document.body.appendChild=function(el){
+    if(el&&el.id==='kvFinalLines')return el;
+    return origAppend(el);
+  };
+  var d=document.createElement('div');
+  d.id='kvLinesHome';
+  d.innerHTML='🏆 35 YEARS OF EXCELLENCE 🏆<br><span style="font-size:9px;letter-spacing:2px;color:#ebdcb4">KNOWLEDGE • DISCIPLINE • CHARACTER</span>';
+  origAppend(d);
+  setInterval(function(){
+    var old=document.getElementById('kvFinalLines');
+    if(old)old.remove();
+    var inner=false;
+    document.querySelectorAll('body *').forEach(function(el){
+      if(el.children.length===0&&el.textContent.trim().includes('BACK')){
+        var r=el.getBoundingClientRect();
+        if(r.width>0&&r.top>=0&&r.top<innerHeight)inner=true;
+      }
+    });
+    d.style.setProperty('display',inner?'none':'block','important');
+    if(inner){
+      document.querySelectorAll('body div,body section,body main').forEach(function(el){
+        if(el===d)return;
+        var r=el.getBoundingClientRect(),s=getComputedStyle(el);
+        if((s.position==='fixed'||s.position==='absolute')&&r.width>300&&r.height>400){
+          el.style.setProperty('position','static','important');
+        }
+        if(el.scrollHeight>el.clientHeight+40){
+          el.style.setProperty('overflow-y','visible','important');
+          el.style.setProperty('height','auto','important');
+          el.style.setProperty('max-height','none','important');
+        }
+      });
+    }
+  },200);
+})();
 </script></body>
 </html>
