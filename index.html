@@ -2506,5 +2506,23 @@ setInterval(function(){
     }
   }
 },500);
+</script><script>
+setInterval(function(){
+  var pw=document.querySelector('input[type="password"]');
+  var head=document.getElementById('kvLoginHead');
+  if(!pw||!pw.offsetParent){if(head)head.style.display='none';return;}
+  if(head){head.style.display='block';return;}
+  var card=pw;
+  while(card.parentElement&&card.getBoundingClientRect().width<window.innerWidth*0.8)card=card.parentElement;
+  head=document.createElement('div');
+  head.id='kvLoginHead';
+  head.style.cssText='text-align:center;margin:0 auto 20px;padding-top:10px';
+  head.innerHTML=
+    '<img src="logo2.png" style="width:155px;height:155px;clip-path:circle(49% at 50% 50%);filter:drop-shadow(0 0 22px rgba(212,175,55,.45))">'+
+    '<div style="margin-top:12px;font-family:Georgia,serif;font-size:27px;font-weight:900;letter-spacing:2px;color:#fff">KARTEEK <span style="color:#f5d76e">VIDYALAYAM</span></div>'+
+    '<div style="margin-top:6px;font-size:12px;letter-spacing:4px;color:#9db4d8">LEARN &nbsp;•&nbsp; LEAD &nbsp;•&nbsp; SHINE</div>'+
+    '<div style="display:inline-block;margin-top:14px;padding:8px 22px;border:1.5px solid #d4af37;border-radius:999px;color:#f5d76e;background:linear-gradient(135deg,rgba(212,175,55,.20),rgba(212,175,55,.05));font-size:13px;font-weight:800;letter-spacing:2px;box-shadow:0 0 18px rgba(212,175,55,.35);font-family:Georgia,serif">🏆 SINCE 1991 • 35 YEARS OF EXCELLENCE 🏆</div>';
+  card.parentNode.insertBefore(head,card);
+},500);
 </script></body>
 </html>
