@@ -2343,5 +2343,53 @@ setInterval(function(){
   dock.style.setProperty('display',onDash?'flex':'none','important');
 },400);
 </script>
+<style>
+#kvHeader{display:none !important}
+.menuCard{min-height:76px !important;padding:8px 4px !important;font-size:13px !important}
+.menuGrid{gap:9px !important;padding:10px !important}
+</style>
+<script>
+setInterval(function(){
+  var grid=document.querySelector('.menuGrid');
+  var onDash=grid&&grid.offsetParent!==null&&grid.offsetHeight>0;
+
+  // 1) Paina duplicate header teeseyyi
+  var head=document.getElementById('kvHeader');
+  if(head)head.style.setProperty('display','none','important');
+  if(!onDash)return;
+
+  // 2) Scrolling fix
+  document.body.style.overflow='hidden';
+  document.documentElement.style.overflow='hidden';
+  window.scrollTo(0,0);
+  document.querySelectorAll('img').forEach(function(i){
+    if(i.offsetHeight>110){i.style.width='92px';i.style.height='92px';i.style.objectFit='contain';}
+  });
+
+  document.querySelectorAll('*').forEach(function(el){
+    var t=(el.innerText||'').trim();
+    if(t==='KARTEEK'&&el.children.length===0)el.style.fontSize='36px';
+    if(t==='V I D Y A L A Y A M'&&el.children.length===0)el.style.fontSize='20px';
+
+    // 3) Paatha bottom bar 2 lines hide
+    if(t.includes('More')&&t.includes('Home')&&el.offsetHeight>30&&el.offsetHeight<110&&el.id!=='kvDock'){
+      el.style.setProperty('display','none','important');
+    }
+
+    // 4) 35 Years mundu cup icon + gold colour
+    if(t.includes('35 Years')&&el.children.length<3){
+      if(!t.includes('🏆'))el.innerText='🏆 '+t;
+      el.style.color='#f5c542';
+      el.style.fontWeight='800';
+      el.style.opacity='1';
+      el.style.textShadow='0 1px 6px rgba(245,197,66,.45)';
+    }
+  });
+
+  // 3) Okka gold line dock paina
+  var dock=document.getElementById('kvDock');
+  if(dock){dock.style.borderTop='2px solid #f5c542';dock.style.bottom='10px';}
+},400);
+</script>
 </body>
 </html>
