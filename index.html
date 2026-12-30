@@ -2558,5 +2558,137 @@ setInterval(function(){
     if(home.lastElementChild!==badge)home.appendChild(badge);
   }
 },500);
+</script><style>
+#kvLoginHead,#kv35,#kvSince{display:none!important}
+</style>
+<script>
+setInterval(function(){
+
+  /* Login password field gurthupettuko */
+  if(!window._kvPw){
+    window._kvPw=document.querySelector('input[type="password"]');
+  }
+  var pw=window._kvPw;
+  var onLogin=pw&&pw.offsetParent;
+
+  /* 1. Login screen paina only logo */
+  var head=document.getElementById('kvLoginLogo');
+  if(onLogin){
+    if(!head){
+      head=document.createElement('div');
+      head.id='kvLoginLogo';
+      head.style.cssText='position:fixed;top:24px;left:0;right:0;text-align:center;z-index:9999;pointer-events:none';
+      head.innerHTML='<img src="logo2.png" style="width:150px;height:150px;clip-path:circle(49% at 50% 50%);filter:drop-shadow(0 0 22px rgba(212,175,55,.45))">';
+      document.body.appendChild(head);
+    }
+    head.style.display='block';
+  }else if(head){
+    head.style.display='none';
+  }
+
+  /* 2. Show / Hide password eye */
+  var eye=document.getElementById('kvEye');
+  if(onLogin){
+    if(!eye){
+      eye=document.createElement('button');
+      eye.id='kvEye';
+      eye.type='button';
+      eye.textContent='👁️';
+      eye.title='Show Password';
+      eye.style.cssText='position:fixed;z-index:10000;background:none;border:none;outline:none;cursor:pointer;font-size:22px;padding:6px;line-height:1;transform:translateY(-50%)';
+      eye.onclick=function(e){
+        e.preventDefault();
+        if(pw.type==='password'){
+          pw.type='text';
+          eye.textContent='🙈';
+          eye.title='Hide Password';
+        }else{
+          pw.type='password';
+          eye.textContent='👁️';
+          eye.title='Show Password';
+        }
+        pw.focus();
+      };
+      document.body.appendChild(eye);
+      pw.style.paddingRight='52px';
+    }
+    var r=pw.getBoundingClientRect();
+    eye.style.display='block';
+    eye.style.left=(r.right-50)+'px';
+    eye.style.top=(r.top+r.height/2)+'px';
+  }else if(eye){
+    eye.style.display='none';
+  }
+
+  var home=document.getElementById('homeView');
+  if(!home||!home.offsetParent)return;
+
+  /* 3. Dashboard logo logo2.png, black square lekunda */
+  home.querySelectorAll('img').forEach(function(img){
+    if(img.offsetWidth>80&&img.getBoundingClientRect().top<450&&img.offsetParent){
+      if(!img.src.includes('logo2.png'))img.src='logo2.png';
+      img.style.setProperty('clip-path','circle(49% at 50% 50%)','important');
+      img.style.setProperty('background','transparent','important');
+      if(img.parentElement)img.parentElement.style.setProperty('background','transparent','important');
+    }
+  });
+
+  /* 4. Dashboard kinda only Since text, box ledu */
+  var t=document.getElementById('kvSinceText');
+  if(!t){
+    t=document.createElement('div');
+    t.id='kvSinceText';
+    t.textContent='SINCE 1991 • 35 YEARS OF EXCELLENCE';
+    t.style.cssText='text-align:center;margin:26px auto 95px;color:#d4af37;font-size:13px;font-weight:700;letter-spacing:3px;font-family:Georgia,serif;background:none;border:none;box-shadow:none';
+  }
+  if(home.lastElementChild!==t)home.appendChild(t);
+
+  /* 5. Bell place lo sign out */
+  if(!document.getElementById('kvSignOut')){
+    var bell=null;
+    home.querySelectorAll('*').forEach(function(el){
+      if(el.children.length===0&&el.textContent.trim()==='🔔')bell=el;
+    });
+    if(!bell){
+      var best=null,area=1e9;
+      home.querySelectorAll('button,div,span').forEach(function(el){
+        var b=el.getBoundingClientRect();
+        if(b.top>20&&b.top<200&&b.left>window.innerWidth*0.72&&b.width>=38&&b.width<=95&&b.height>=38&&b.height<=95&&b.width*b.height<area){
+          area=b.width*b.height;best=el;
+        }
+      });
+      bell=best;
+    }
+    if(bell){
+      var target=bell;
+      while(target.parentElement){
+        var b2=target.getBoundingClientRect();
+        if(b2.width>=38&&b2.height>=38)break;
+        target=target.parentElement;
+      }
+      var clone=target.cloneNode(false);
+      clone.id='kvSignOut';
+      clone.innerHTML='<span style="font-size:26px;color:#ff6b6b;line-height:1">⏻</span>';
+      clone.style.display='flex';
+      clone.style.alignItems='center';
+      clone.style.justifyContent='center';
+      clone.style.cursor='pointer';
+      clone.title='Sign Out';
+      clone.onclick=function(){
+        if(!confirm('Sign out cheyyala?'))return;
+        if(typeof logout==='function'){logout();return;}
+        if(typeof doLogout==='function'){doLogout();return;}
+        if(typeof signOut==='function'){signOut();return;}
+        sessionStorage.clear();
+        Object.keys(localStorage).forEach(function(k){
+          if(/session|login|auth|currentUser|logged/i.test(k))localStorage.removeItem(k);
+        });
+        location.reload();
+      };
+      target.parentNode.replaceChild(clone,target);
+    }
+  }
+
+},300);
 </script></body>
 </html>
