@@ -2802,5 +2802,51 @@ setInterval(function(){
     if(old)old.remove();
   });
 },300);
+</script><style>
+#kvSinceText{display:none!important}
+#kvSinceFinal{
+  grid-column:1 / -1!important;
+  order:9999!important;
+  display:block!important;
+  width:100%!important;
+  margin:10px auto 4px!important;
+  text-align:center!important;
+  white-space:nowrap!important;
+  color:#d4af37!important;
+  font-size:11px!important;
+  font-weight:700!important;
+  letter-spacing:1.5px!important;
+  font-family:Georgia,serif!important;
+  background:none!important;
+  border:none!important;
+}
+</style>
+<script>
+setInterval(function(){
+  var home=document.getElementById('homeView');
+  if(!home||!home.offsetParent)return;
+
+  var final=document.getElementById('kvSinceFinal');
+  if(!final){
+    var backup=null;
+    home.querySelectorAll('*').forEach(function(el){
+      if(el.children.length===0&&el.textContent.trim()==='Backup')backup=el;
+    });
+    if(!backup)return;
+    var panel=backup;
+    while(panel.parentElement&&!(panel.textContent.includes('All Classes')&&panel.textContent.includes('Students'))){
+      panel=panel.parentElement;
+    }
+    final=document.createElement('div');
+    final.id='kvSinceFinal';
+    final.textContent='SINCE 1991 • 35 YEARS OF EXCELLENCE';
+    panel.appendChild(final);
+  }
+
+  document.querySelectorAll('body *').forEach(function(el){
+    if(el===final||el.contains(final))return;
+    if(el.children.length===0&&/SINCE\s*1991/i.test(el.textContent))el.remove();
+  });
+},300);
 </script></body>
 </html>
