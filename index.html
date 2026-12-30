@@ -3088,5 +3088,32 @@ body{padding-bottom:130px!important}
     }
   },200);
 })();
+</script><script>
+setInterval(function(){
+  var inner=false;
+  document.querySelectorAll('body button,body a,body div,body span').forEach(function(el){
+    var txt=el.textContent.trim(),r=el.getBoundingClientRect();
+    if(txt.endsWith('BACK')&&r.width>50&&r.width<180&&r.height>25&&r.height<70&&r.top>=0&&r.top<150)inner=true;
+  });
+  ['kvFinalLines','kvLinesHome'].forEach(function(id){
+    var t=document.getElementById(id);
+    if(t)t.style.setProperty('display',inner?'none':'block','important');
+  });
+  if(inner){
+    document.documentElement.style.setProperty('overflow-y','auto','important');
+    document.body.style.setProperty('overflow-y','auto','important');
+    document.body.style.setProperty('height','auto','important');
+    document.querySelectorAll('body div,body section,body main').forEach(function(el){
+      var r=el.getBoundingClientRect(),s=getComputedStyle(el);
+      if((s.position==='fixed'||s.position==='absolute')&&r.width>300&&r.height>400)
+        el.style.setProperty('position','static','important');
+      if(el.scrollHeight>el.clientHeight+40){
+        el.style.setProperty('overflow-y','visible','important');
+        el.style.setProperty('height','auto','important');
+        el.style.setProperty('max-height','none','important');
+      }
+    });
+  }
+},150);
 </script></body>
 </html>
