@@ -2415,5 +2415,42 @@ setInterval(function(){
     home.style.setProperty('padding-bottom','120px','important');
   }
 },50);
+</script><script>
+(function(){
+var busy=false;
+function clean(){
+  if(busy)return; busy=true;
+  ['kvHeader','bottomNav','kvDock'].forEach(function(id){
+    var e=document.getElementById(id); if(e)e.remove();
+  });
+  var limg=document.querySelector('.loginCard img');
+  if(limg)limg.remove();
+  var login=document.getElementById('loginBox');
+  var isLogin=login&&getComputedStyle(login).display!='none';
+  var dock=document.getElementById('kvDock2');
+  if(dock){
+    var want=isLogin?'none':'flex';
+    if(dock.style.getPropertyValue('display')!=want)
+      dock.style.setProperty('display',want,'important');
+  }
+  if(document.body.classList.contains('kvFixed2'))
+    document.body.classList.remove('kvFixed2');
+  var home=document.getElementById('homeView');
+  if(home){
+    if(home.style.getPropertyValue('zoom')!='1')
+      home.style.setProperty('zoom','1','important');
+    if(home.style.getPropertyValue('position')!='static')
+      home.style.setProperty('position','static','important');
+    if(home.style.getPropertyValue('overflow')!='visible')
+      home.style.setProperty('overflow','visible','important');
+    if(home.style.getPropertyValue('height')!='auto')
+      home.style.setProperty('height','auto','important');
+  }
+  busy=false;
+}
+new MutationObserver(clean).observe(document.documentElement,
+  {childList:true,subtree:true,attributes:true,attributeFilter:['style','class']});
+clean();
+})();
 </script></body>
 </html>
