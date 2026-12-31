@@ -3355,10 +3355,27 @@ setTimeout(function(){
     });
     var foot=document.getElementById('kvTrophy3');
     if(foot)foot.style.setProperty('display',inner?'none':'block','important');
-    if(home){
-      home.style.setProperty('transform','none','important');
-      home.style.setProperty('zoom','1','important');
-    }
+    if(home&&!inner&&!isLogin){
+  home.style.setProperty('zoom','1','important');
+  home.style.setProperty('transform','none','important');
+  var hh=home.scrollHeight||home.offsetHeight;
+  var sc=Math.min(1,(window.innerHeight-120)/hh);
+  home.style.setProperty('transform-origin','top center','important');
+  home.style.setProperty('transform','scale('+sc+')','important');
+}
+document.querySelectorAll('img').forEach(function(im){
+  var r=im.getBoundingClientRect();
+  if(!im.dataset.kvLogo&&r.top<140&&r.width>30&&r.width<170&&r.left>window.innerWidth/2-130&&r.left<window.innerWidth/2+60){
+    var p=im.parentElement,pr=p?p.getBoundingClientRect():null;
+    var target=(p&&pr.width<190&&pr.height<190)?p:im;
+    target.dataset.kvLogoTarget='1';
+    im.dataset.kvLogo='1';
+  }
+});
+document.querySelectorAll('[data-kv-logo-target="1"]').forEach(function(e){
+  if(inner)e.style.setProperty('display','none','important');
+  else e.style.removeProperty('display');
+});
     document.body.classList.remove('kvFixed2');
     if(inner||isLogin){
       document.documentElement.style.setProperty('overflow-y','auto','important');
