@@ -3229,5 +3229,28 @@ setInterval(function(){
     }
   }
 },120);
+</script><script>
+setInterval(function(){
+  var foot=null;
+  document.querySelectorAll('div').forEach(function(e){
+    if(e.children.length===0 && e.textContent.indexOf('35 YEARS OF EXCELLENCE')>-1) foot=e;
+  });
+  if(foot) return;
+  [document.documentElement,document.body].forEach(function(e){
+    e.style.setProperty('overflow-y','auto','important');
+    e.style.setProperty('height','auto','important');
+    e.style.setProperty('position','static','important');
+    e.style.setProperty('touch-action','pan-y','important');
+  });
+  document.querySelectorAll('div,main,section').forEach(function(e){
+    var s=getComputedStyle(e);
+    if(e.scrollHeight>e.clientHeight+20 && (s.overflowY==='hidden'||s.overflowY==='visible')){
+      e.style.setProperty('overflow-y','auto','important');
+      e.style.setProperty('-webkit-overflow-scrolling','touch','important');
+      e.style.setProperty('touch-action','pan-y','important');
+      if(e.clientHeight>=window.innerHeight-5) e.style.setProperty('max-height','100dvh','important');
+    }
+  });
+},200);
 </script></body>
 </html>
