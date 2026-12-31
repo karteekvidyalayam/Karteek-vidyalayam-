@@ -3294,5 +3294,52 @@ setInterval(function(){
     });
   }
 },200);
+</script><script>
+if(!document.getElementById('kvFixStyle')){
+  var st=document.createElement('style');
+  st.id='kvFixStyle';
+  st.textContent='html.kv-inner,html.kv-inner body{overflow-y:auto!important;height:auto!important;max-height:none!important;position:static!important}html.kv-inner *{touch-action:pan-y!important}';
+  document.head.appendChild(st);
+}
+setInterval(function(){
+  function visibleText(t){
+    var f=false;
+    document.querySelectorAll('div,button,span,h1,h2,h3').forEach(function(e){
+      if(e.children.length===0 && e.textContent.trim()===t && e.getClientRects().length) f=true;
+    });
+    return f;
+  }
+  var isLogin=!!document.querySelector('input[type="password"]');
+  var isDash=visibleText('All Classes')||visibleText('Fees Collection');
+  document.documentElement.classList.toggle('kv-inner',!isLogin&&!isDash);
+  document.querySelectorAll('div,span').forEach(function(e){
+    if(e.textContent.indexOf('35 YEARS OF EXCELLENCE')>-1 && e.children.length<3){
+      var foot=e;
+      for(var i=0;i<5 && foot.parentElement;i++){
+        var p=getComputedStyle(foot).position;
+        if(p==='fixed'||p==='absolute') break;
+        foot=foot.parentElement;
+      }
+      foot.style.setProperty('pointer-events','none','important');
+      if(isLogin){
+        foot.style.removeProperty('display');
+      }else if(isDash){
+        foot.style.removeProperty('display');
+        foot.style.setProperty('bottom','14px','important');
+      }else{
+        foot.remove();
+      }
+    }
+  });
+  if(!isLogin&&!isDash){
+    document.querySelectorAll('div,main,section').forEach(function(e){
+      if(e.scrollHeight>e.clientHeight+20){
+        e.style.setProperty('overflow-y','auto','important');
+        e.style.setProperty('max-height','100dvh','important');
+        e.style.setProperty('-webkit-overflow-scrolling','touch','important');
+      }
+    });
+  }
+},16);
 </script></body>
 </html>
