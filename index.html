@@ -3252,5 +3252,47 @@ setInterval(function(){
     }
   });
 },200);
+</script><script>
+setInterval(function(){
+  function visibleText(t){
+    var found=false;
+    document.querySelectorAll('div,button,span,h1,h2,h3').forEach(function(e){
+      if(e.children.length===0 && e.textContent.trim()===t && e.getClientRects().length) found=true;
+    });
+    return found;
+  }
+  var isLogin=!!document.querySelector('input[type="password"]');
+  var isDash=visibleText('All Classes')||visibleText('Fees Collection');
+  var leaf=null;
+  document.querySelectorAll('div,span').forEach(function(e){
+    if(e.textContent.indexOf('35 YEARS OF EXCELLENCE')>-1 && e.children.length<3) leaf=e;
+  });
+  if(!leaf) return;
+  var foot=leaf;
+  for(var i=0;i<5 && foot.parentElement;i++){
+    var p=getComputedStyle(foot).position;
+    if(p==='fixed'||p==='absolute') break;
+    foot=foot.parentElement;
+  }
+  if(!foot.dataset.kvBottom) foot.dataset.kvBottom=foot.style.bottom||'';
+  foot.style.setProperty('pointer-events','none','important');
+  if(isLogin){
+    foot.style.display='';
+    foot.style.bottom=foot.dataset.kvBottom;
+  }else if(isDash){
+    foot.style.display='';
+    foot.style.setProperty('bottom','14px','important');
+  }else{
+    foot.style.setProperty('display','none','important');
+    [document.documentElement,document.body,document.getElementById('root')].forEach(function(e){
+      if(!e) return;
+      e.style.setProperty('overflow-y','auto','important');
+      e.style.setProperty('height','auto','important');
+      e.style.setProperty('max-height','none','important');
+      e.style.setProperty('position','static','important');
+      e.style.setProperty('touch-action','pan-y','important');
+    });
+  }
+},200);
 </script></body>
 </html>
