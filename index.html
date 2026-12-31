@@ -3341,7 +3341,7 @@ setInterval(function(){
     });
   }
 },999999);
-<script>
+</script><script>
 setTimeout(function(){
   for(var i=1;i<10000;i++)clearInterval(i);
   function apply(){
@@ -3349,12 +3349,12 @@ setTimeout(function(){
     var login=document.getElementById('loginBox');
     var isLogin=login&&getComputedStyle(login).display!='none';
     var home=document.getElementById('homeView');
-    document.querySelectorAll('body > *, html > *').forEach(function(e){
-      if(e.id=='loginBox'||e.id=='homeView')return;
-      if(e.classList&&e.classList.contains('section'))return;
-      if(e.textContent&&e.textContent.indexOf('35 YEARS OF EXCELLENCE')>-1)
-        e.style.setProperty('display',inner?'none':'block','important');
+    ['kvTrophy2','kvSinceBottom','kvSinceText','kvFinalLines','kvSinceFinal','kvLinesHome'].forEach(function(id){
+      var e=document.getElementById(id);
+      if(e)e.remove();
     });
+    var foot=document.getElementById('kvTrophy3');
+    if(foot)foot.style.setProperty('display',inner?'none':'block','important');
     if(home){
       home.style.setProperty('transform','none','important');
       home.style.setProperty('zoom','1','important');
@@ -3376,4 +3376,4 @@ setTimeout(function(){
   setInterval(apply,150);
 },2500);
 </script></body>
-</html>>
+</html>
