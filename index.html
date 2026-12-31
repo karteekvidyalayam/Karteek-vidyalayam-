@@ -3341,5 +3341,17 @@ setInterval(function(){
     });
   }
 },999999);
+</script><script>
+setInterval(function(){
+  var inner=!!document.querySelector('.section.show');
+  var f=document.getElementById('kvTrophy3');
+  if(f)f.style.setProperty('display',inner?'none':'block','important');
+  if(inner){
+    document.body.classList.remove('kvFixed2');
+    document.body.style.setProperty('overflow-y','auto','important');
+    document.body.style.setProperty('position','static','important');
+    document.body.style.setProperty('height','auto','important');
+  }
+},100);
 </script></body>
 </html>
