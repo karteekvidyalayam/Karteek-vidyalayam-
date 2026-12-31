@@ -3341,43 +3341,39 @@ setInterval(function(){
     });
   }
 },999999);
-</script><script>
-setInterval(function(){
-  var inner=!!document.querySelector('.section.show');
-  var f=document.getElementById('kvTrophy3');
-  if(f)f.style.setProperty('display',inner?'none':'block','important');
-  if(inner){
+<script>
+setTimeout(function(){
+  for(var i=1;i<10000;i++)clearInterval(i);
+  function apply(){
+    var inner=!!document.querySelector('.section.show');
+    var login=document.getElementById('loginBox');
+    var isLogin=login&&getComputedStyle(login).display!='none';
+    var home=document.getElementById('homeView');
+    document.querySelectorAll('body > *, html > *').forEach(function(e){
+      if(e.id=='loginBox'||e.id=='homeView')return;
+      if(e.classList&&e.classList.contains('section'))return;
+      if(e.textContent&&e.textContent.indexOf('35 YEARS OF EXCELLENCE')>-1)
+        e.style.setProperty('display',inner?'none':'block','important');
+    });
+    if(home){
+      home.style.setProperty('transform','none','important');
+      home.style.setProperty('zoom','1','important');
+    }
     document.body.classList.remove('kvFixed2');
-    document.body.style.setProperty('overflow-y','auto','important');
-    document.body.style.setProperty('position','static','important');
-    document.body.style.setProperty('height','auto','important');
+    if(inner||isLogin){
+      document.documentElement.style.setProperty('overflow-y','auto','important');
+      document.body.style.setProperty('overflow-y','auto','important');
+      document.body.style.setProperty('position','static','important');
+      document.body.style.setProperty('height','auto','important');
+    }else{
+      document.documentElement.style.setProperty('overflow','hidden','important');
+      document.body.style.setProperty('overflow','hidden','important');
+      document.body.style.setProperty('height','100dvh','important');
+      if(window.scrollY>0)window.scrollTo(0,0);
+    }
   }
-},100);
-</script><script>
-setInterval(function(){
-  var inner=!!document.querySelector('.section.show');
-  var login=document.getElementById('loginBox');
-  var isLogin=login&&getComputedStyle(login).display!='none';
-  var home=document.getElementById('homeView');
-  if(inner||isLogin){
-    document.documentElement.style.setProperty('overflow-y','auto','important');
-    document.body.style.setProperty('overflow-y','auto','important');
-    document.body.style.setProperty('position','static','important');
-    document.body.style.setProperty('height','auto','important');
-    if(home)home.style.setProperty('transform','none','important');
-    return;
-  }
-  document.documentElement.style.setProperty('overflow','hidden','important');
-  document.body.style.setProperty('overflow','hidden','important');
-  document.body.style.setProperty('height','100dvh','important');
-  if(window.scrollY>0)window.scrollTo(0,0);
-  if(home){
-    var h=home.scrollHeight;
-    var avail=window.innerHeight-90;
-    var s=Math.min(1,avail/h);
-    home.style.setProperty('transform-origin','top center','important');
-    home.style.setProperty('transform','scale('+s+')','important');
-  }
-},200);
+  apply();
+  setInterval(apply,150);
+},2500);
 </script></body>
-</html>
+</html>>
