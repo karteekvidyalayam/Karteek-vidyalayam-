@@ -739,5 +739,42 @@ var prof=document.getElementById('kvProfile');if(prof)prof.onclick=kvOpenSetting
 var nav=document.getElementById('kvNavProfile');if(nav)nav.onclick=kvOpenSettings;
 fill();
 })();
+</script><style>
+#kvTagline{text-align:center;color:#e8c877;font-family:Georgia,serif;font-size:15px;letter-spacing:4px;margin-top:5px}
+#kvGoldLine{width:170px;height:2px;margin:8px auto 0;background:linear-gradient(90deg,transparent,#c9a227,#ffe9a8,#c9a227,transparent);border-radius:2px}
+div[id$="View"]:not(#homeView):not(#loginView) h1,
+div[id$="View"]:not(#homeView):not(#loginView) h2,
+.pageTitle,.sectionTitle{
+ font-family:Georgia,serif!important;
+ color:#e8c877!important;
+ text-align:center!important;
+ text-transform:uppercase!important;
+ letter-spacing:2px!important;
+ font-size:21px!important;
+ margin:14px 0 16px!important;
+ padding-bottom:10px!important;
+ background:linear-gradient(90deg,transparent,#c9a227,#ffe9a8,#c9a227,transparent) bottom center/170px 2px no-repeat!important;
+ box-shadow:none!important;
+}
+</style>
+<script>
+(function(){
+function tick(){
+ var old=document.getElementById('kv35');if(old)old.remove();
+ if(document.getElementById('kvTagline'))return;
+ var els=document.querySelectorAll('h1,h2,div,span,p');
+ for(var i=0;i<els.length;i++){
+  if(els[i].children.length===0&&els[i].textContent.trim()==='VIDYALAYAM'){
+   var t=document.createElement('div');t.id='kvTagline';
+   t.textContent='LEARN • GROW • SHINE';
+   var l=document.createElement('div');l.id='kvGoldLine';
+   els[i].insertAdjacentElement('afterend',l);
+   els[i].insertAdjacentElement('afterend',t);
+   return;
+  }
+ }
+}
+tick();setInterval(tick,1000);
+})();
 </script></body>
 </html>
