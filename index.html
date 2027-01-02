@@ -845,5 +845,42 @@ function tick(){
 }
 tick();setInterval(tick,500);
 })();
+</script><style>
+#kvFoot,#kv35{display:none!important}
+#kvTagline{text-align:center;color:#e8c877;font-family:Georgia,serif;font-size:15px;letter-spacing:4px;margin-top:5px}
+#kvGoldLine{width:170px;height:2px;margin:8px auto 0;background:linear-gradient(90deg,transparent,#c9a227,#ffe9a8,#c9a227,transparent)}
+#kv35Dash{display:block;width:fit-content;margin:9px auto 0;padding:6px 20px;border-radius:22px;background:linear-gradient(90deg,#8a6508,#e8c877,#fff3c4,#e8c877,#8a6508);color:#241a00;font-weight:900;font-size:14px;letter-spacing:2px;box-shadow:0 0 18px rgba(232,200,119,.85);border:1px solid #fff3c4}
+div[id$="View"]:not(#homeView):not(#loginView) h1,div[id$="View"]:not(#homeView):not(#loginView) h2,.pageTitle,.sectionTitle{font-family:Georgia,serif!important;color:#e8c877!important;text-align:center!important;text-transform:uppercase!important;letter-spacing:2px!important;font-size:18px!important;margin:8px 0 10px!important;padding-bottom:7px!important;background:linear-gradient(90deg,transparent,#c9a227,#ffe9a8,#c9a227,transparent) bottom center/170px 2px no-repeat!important}
+div[id$="View"]:not(#homeView) input,div[id$="View"]:not(#homeView) select,div[id$="View"]:not(#homeView) textarea{height:36px!important;min-height:36px!important;padding:6px 10px!important;font-size:13px!important;border-radius:9px!important;margin:2px 0 8px!important}
+div[id$="View"]:not(#homeView) label{font-size:12px!important;margin:6px 0 2px!important}
+div[id$="View"]:not(#homeView) button{padding:7px 14px!important;font-size:13px!important;border-radius:9px!important}
+div[id$="View"]:not(#homeView) .icon{width:34px!important;height:34px!important;font-size:15px!important}
+div[id$="View"]:not(#homeView) svg{width:17px!important;height:17px!important}
+body.kvHomeFixed{overflow:hidden!important;height:100dvh!important}
+body.kvHomeFixed #homeView{height:100dvh!important;overflow:hidden!important;padding-bottom:76px!important;box-sizing:border-box}
+body.kvHomeFixed #homeView .menuCard{min-height:58px!important;padding:7px 4px!important}
+</style>
+<script>
+(function(){
+function findText(t){var e=document.querySelectorAll('h1,h2,div,span,p');for(var i=0;i<e.length;i++)if(e[i].children.length===0&&e[i].textContent.trim()===t)return e[i];return null}
+function logoSrc(){var imgs=document.querySelectorAll('img');for(var i=0;i<imgs.length;i++){var im=imgs[i];if(im.id==='kvLogoDash'||im.id==='kvLogoLogin')continue;if(/logo|school|karteek/i.test(im.src+' '+im.alt+' '+im.className))return im.src}for(var j=0;j<imgs.length;j++){var a=imgs[j];if(a.id&&a.id.indexOf('kv')===0)continue;if(a.src&&a.naturalWidth>0&&a.getBoundingClientRect().width<130)return a.src}return 'logo.png'}
+function makeLogo(id,src,size){var img=document.getElementById(id);if(!img){img=document.createElement('img');img.id=id}img.src=src;img.style.cssText='width:'+size+'px;height:'+size+'px;object-fit:contain;display:block;margin:0 auto 6px;filter:drop-shadow(0 5px 12px rgba(0,0,0,.65))';return img}
+function visible(el){if(!el)return false;var s=getComputedStyle(el),r=el.getBoundingClientRect();return s.display!=='none'&&s.visibility!=='hidden'&&r.width>0&&r.height>0}
+function tick(){
+ var src=logoSrc(),name=findText('KARTEEK'),vid=findText('VIDYALAYAM');
+ if(name)name.insertAdjacentElement('beforebegin',makeLogo('kvLogoDash',src,92));
+ var pwd=document.querySelector('input[type="password"]');
+ if(pwd){var box=pwd.closest('form')||pwd.parentElement;for(var i=0;i<5&&box;i++){if(box.querySelector('h1,h2')&&box.getBoundingClientRect().width>250)break;box=box.parentElement}if(box){var li=makeLogo('kvLogoLogin',src,145);if(li.parentElement!==box)box.insertBefore(li,box.firstChild)}}
+ if(vid&&!document.getElementById('kvTagline')){
+  var t=document.createElement('div');t.id='kvTagline';t.textContent='LEARN • GROW • SHINE';
+  var l=document.createElement('div');l.id='kvGoldLine';
+  var b=document.createElement('div');b.id='kv35Dash';b.textContent='★ 35 YEARS OF EXCELLENCE ★';
+  vid.insertAdjacentElement('afterend',b);vid.insertAdjacentElement('afterend',l);vid.insertAdjacentElement('afterend',t);
+ }
+ document.querySelectorAll('img').forEach(function(im){if(im.src===src&&im.id!=='kvLogoDash'&&im.id!=='kvLogoLogin')im.style.display='none'});
+ document.body.classList.toggle('kvHomeFixed',visible(document.getElementById('homeView')));
+}
+tick();setInterval(tick,500);
+})();
 </script></body>
 </html>
