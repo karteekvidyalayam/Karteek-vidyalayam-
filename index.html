@@ -817,5 +817,33 @@ function tick(){
 }
 tick();setInterval(tick,500);
 })();
+</script><style>
+#kvFoot{display:none!important}
+#kv35Dash{
+ display:block;width:fit-content;margin:9px auto 0;
+ padding:6px 20px;border-radius:22px;
+ background:linear-gradient(90deg,#8a6508,#e8c877,#fff3c4,#e8c877,#8a6508);
+ color:#241a00;font-weight:900;font-size:14px;letter-spacing:2px;
+ text-align:center;box-shadow:0 0 18px rgba(232,200,119,.85),0 3px 8px rgba(0,0,0,.5);
+ border:1px solid #fff3c4;
+}
+</style>
+<script>
+(function(){
+function tick(){
+ var foot=document.getElementById('kvFoot');if(foot)foot.remove();
+ if(document.getElementById('kv35Dash'))return;
+ var anchor=document.getElementById('kvGoldLine')||document.getElementById('kvTagline');
+ if(!anchor){
+  var els=document.querySelectorAll('h1,h2,div,span,p');
+  for(var i=0;i<els.length;i++)if(els[i].children.length===0&&els[i].textContent.trim()==='VIDYALAYAM'){anchor=els[i];break}
+ }
+ if(!anchor)return;
+ var b=document.createElement('div');b.id='kv35Dash';
+ b.textContent='★ 35 YEARS OF EXCELLENCE ★';
+ anchor.insertAdjacentElement('afterend',b);
+}
+tick();setInterval(tick,500);
+})();
 </script></body>
 </html>
