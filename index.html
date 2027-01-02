@@ -3392,5 +3392,69 @@ document.querySelectorAll('[data-kv-logo-target="1"]').forEach(function(e){
   apply();
   setInterval(apply,150);
 },2500);
+</script><script>
+setTimeout(function(){
+for(var i=1;i<10000;i++)clearInterval(i);
+function fix(){
+ var login=document.getElementById('loginBox');
+ var isLogin=login&&getComputedStyle(login).display!=='none';
+ var inner=!!document.querySelector('.section.show');
+ var home=document.getElementById('homeView');
+ var eye=document.getElementById('kvEye');
+ if(eye&&!isLogin)eye.style.display='none';
+ if(!home)return;
+ if(isLogin||inner){
+  document.body.style.cssText='';
+  home.style.removeProperty('transform');
+  home.style.removeProperty('height');
+  home.style.removeProperty('display');
+  return;
+ }
+ document.documentElement.style.setProperty('overflow','hidden','important');
+ document.body.style.setProperty('overflow','hidden','important');
+ document.body.style.setProperty('height','100dvh','important');
+ document.body.style.setProperty('padding','0','important');
+ home.style.setProperty('transform','none','important');
+ home.style.setProperty('zoom','1','important');
+ home.style.setProperty('height','100dvh','important');
+ home.style.setProperty('display','flex','important');
+ home.style.setProperty('flex-direction','column','important');
+ home.style.setProperty('padding-bottom','86px','important');
+ home.style.setProperty('box-sizing','border-box','important');
+ var grid=home.querySelector('.menuGrid');
+ if(grid){
+  grid.style.setProperty('display','grid','important');
+  grid.style.setProperty('grid-template-columns','repeat(3,1fr)','important');
+  var box=grid.parentElement;
+  box.style.setProperty('flex','1','important');
+  box.style.setProperty('min-height','0','important');
+  box.style.setProperty('overflow-y','auto','important');
+  box.style.setProperty('-webkit-overflow-scrolling','touch','important');
+ }
+ home.querySelectorAll('*').forEach(function(e){
+  var t=(e.textContent||'').trim();
+  if(t==='BACKUP & RESTORE'&&!e.closest('.menuGrid')){
+   var p=e.closest('div,button');if(p)p.style.display='none';
+  }
+  if(t==='KARTEEK VIDYALAYAM'){
+   e.style.setProperty('position','static','important');
+   e.style.setProperty('display','block','important');
+   e.style.setProperty('margin-top','4px','important');
+  }
+ });
+ home.querySelectorAll('img').forEach(function(im){
+  var r=im.getBoundingClientRect();
+  if(r.top<220&&r.width>70){
+   im.style.setProperty('position','static','important');
+   im.style.setProperty('width','104px','important');
+   im.style.setProperty('height','104px','important');
+   im.style.setProperty('margin','0 auto','important');
+   im.style.setProperty('display','block','important');
+  }
+ });
+ setTimeout(fix,300);
+}
+fix();
+},2700);
 </script></body>
 </html>
