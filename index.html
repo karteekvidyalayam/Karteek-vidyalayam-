@@ -776,5 +776,46 @@ function tick(){
 }
 tick();setInterval(tick,1000);
 })();
+</script><style>
+div[id$="View"]:not(#homeView) input,
+div[id$="View"]:not(#homeView) select,
+div[id$="View"]:not(#homeView) textarea{
+ height:36px!important;min-height:36px!important;
+ padding:6px 10px!important;font-size:13px!important;
+ border-radius:9px!important;margin:2px 0 8px!important;
+}
+div[id$="View"]:not(#homeView) label{font-size:12px!important;margin:6px 0 2px!important}
+div[id$="View"]:not(#homeView) button{padding:7px 14px!important;font-size:13px!important;border-radius:9px!important}
+div[id$="View"]:not(#homeView) .icon{width:34px!important;height:34px!important;font-size:15px!important}
+div[id$="View"]:not(#homeView) svg{width:17px!important;height:17px!important}
+div[id$="View"]:not(#homeView) h1,div[id$="View"]:not(#homeView) h2{font-size:18px!important;margin:8px 0 10px!important;padding-bottom:7px!important}
+body.kvHomeFixed{overflow:hidden!important;height:100dvh!important}
+body.kvHomeFixed #homeView{height:100dvh!important;overflow:hidden!important;padding-bottom:76px!important;box-sizing:border-box}
+body.kvHomeFixed #kvLogoDash{width:72px!important;height:72px!important;margin-bottom:2px!important}
+body.kvHomeFixed #homeView .menuCard{min-height:58px!important;padding:7px 4px!important}
+#kvFoot{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:72px;width:min(500px,94vw);text-align:center;color:#e8c877;font-size:12px;line-height:1.5;z-index:999;pointer-events:none;text-shadow:0 1px 3px #000}
+</style>
+<div id="kvFoot2"></div>
+<script>
+(function(){
+var foot=document.getElementById('kvFoot');
+if(!foot){foot=document.createElement('div');foot.id='kvFoot';document.body.appendChild(foot)}
+var email='karteekvidyalayam@gmail.com';
+try{var p=JSON.parse(localStorage.getItem('kvProfile')||'{}');if(p.email)email=p.email}catch(e){}
+foot.innerHTML='★ 35 YEARS OF EXCELLENCE ★<br>Discipline • Knowledge • Character<br>Contact Us: '+email;
+function visible(el){
+ if(!el)return false;
+ var s=getComputedStyle(el),r=el.getBoundingClientRect();
+ return s.display!=='none'&&s.visibility!=='hidden'&&r.width>0&&r.height>0;
+}
+function tick(){
+ var home=document.getElementById('homeView');
+ var login=document.querySelector('#loginView,#loginScreen,.loginBox');
+ var onHome=visible(home);
+ document.body.classList.toggle('kvHomeFixed',onHome);
+ foot.style.display=(!onHome&&!visible(login))?'block':'none';
+}
+tick();setInterval(tick,500);
+})();
 </script></body>
 </html>
