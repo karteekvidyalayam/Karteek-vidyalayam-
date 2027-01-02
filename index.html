@@ -656,5 +656,88 @@ var prof=document.getElementById('kvProfile');if(prof)prof.onclick=kvOpenSetting
 var nav=document.getElementById('kvNavProfile');if(nav)nav.onclick=kvOpenSettings;
 fill();
 })();
+</script><style>
+#adminBtns{display:none!important}
+#homeView .menuCard{min-height:66px!important}
+#homeView .menuCard .icon{width:34px!important;height:34px!important;font-size:16px!important}
+#homeView .menuCard .icon svg{width:18px!important;height:18px!important}
+#kv35{display:block;width:fit-content;margin:7px auto 0;padding:4px 14px;border:1.5px solid #c9a227;border-radius:20px;color:#e8c877;font-size:13px;letter-spacing:2px;background:rgba(0,0,0,.55);text-align:center}
+@media(min-width:700px){
+#homeView{max-width:520px;margin:0 auto}
+#kvNav{left:50%!important;right:auto!important;transform:translateX(-50%);width:500px}
+}
+#kvSet{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:9999;display:none;overflow:auto;padding:8px}
+#kvSetBox{max-width:380px;margin:0 auto;background:#10142b;border:1.5px solid #c9a227;border-radius:18px;padding:12px;color:#fff}
+#kvSetBox h2{color:#e8c877;text-align:center;font-size:18px;margin:0 0 8px;background:none;box-shadow:none}
+#kvPhoto{width:64px;height:64px;border-radius:50%;border:3px solid #c9a227;object-fit:cover;display:block;margin:0 auto;background:#222}
+#kvSetBox label{display:block;margin:7px 0 2px;color:#e8c877;font-size:12px}
+#kvSetBox input{width:100%;box-sizing:border-box;padding:8px 10px;border-radius:9px;border:1px solid #c9a227;background:#fff;color:#000;font-size:14px}
+#kvSetBox button{width:100%;padding:9px;margin-top:8px;border:0;border-radius:10px;background:linear-gradient(#e8c877,#b8860b);font-weight:700;font-size:14px;cursor:pointer}
+#kvSetBox .kvGrey{background:#2a2f4d;color:#fff;border:1px solid #c9a227}
+.kvRow{display:flex;justify-content:space-between;align-items:center;padding:8px 2px;border-bottom:1px solid #444;font-size:14px}
+.kvRow input{width:19px!important;height:19px}
+</style>
+<div id="kvSet"><div id="kvSetBox">
+<h2>⚙️ Profile & Settings</h2>
+<img id="kvPhoto">
+<button class="kvGrey" onclick="document.getElementById('kvPhotoFile').click()">📷 Photo Change</button>
+<input type="file" id="kvPhotoFile" accept="image/*" style="display:none">
+<label>Full Name</label><input id="kvName" placeholder="Your name">
+<label>Username</label><input id="kvUser" placeholder="Username">
+<label>Mobile Number</label><input id="kvMobile" type="tel" placeholder="Mobile number">
+<label>Email</label><input id="kvEmail" type="email" placeholder="Email">
+<label>School Name</label><input id="kvSchool" value="KARTEEK VIDYALAYAM">
+<label>Address</label><input id="kvAddress" placeholder="School address">
+<label>New Password</label><input id="kvPass" type="password" placeholder="New password">
+<label>Confirm Password</label><input id="kvPass2" type="password" placeholder="Confirm password">
+<div class="kvRow"><span>🔔 Notifications</span><input type="checkbox" id="kvNotify"></div>
+<div class="kvRow"><span>🌙 Dark Theme</span><input type="checkbox" id="kvDark" checked></div>
+<button onclick="kvSaveProfile()">💾 Save Changes</button>
+<button class="kvGrey" onclick="if(typeof backupData==='function')backupData();else alert('Backup option ledu')">💾 Backup & Restore</button>
+<button class="kvGrey" onclick="if(typeof openUserMgmt==='function')openUserMgmt();else if(typeof openUsers==='function')openUsers();else alert('User Add / Remove option ledu')">👥 User Add / Remove</button>
+<button class="kvGrey" onclick="alert('KARTEEK VIDYALAYAM\n35 Years of Excellence\nVersion 1.0')">ℹ️ About App</button>
+<button class="kvGrey" onclick="if(typeof logout==='function')logout();else location.reload()">🚪 Logout</button>
+<button class="kvGrey" onclick="document.getElementById('kvSet').style.display='none'">✖ Close</button>
+</div></div>
+<script>
+(function(){
+function add35(){
+ if(document.getElementById('kv35'))return;
+ var els=document.querySelectorAll('h1,h2,div,span,p');
+ for(var i=0;i<els.length;i++){
+  if(els[i].children.length===0&&els[i].textContent.trim()==='VIDYALAYAM'){
+   var b=document.createElement('div');
+   b.id='kv35';b.textContent='★ 35 YEARS OF EXCELLENCE ★';
+   els[i].insertAdjacentElement('afterend',b);return;
+  }
+ }
+}
+add35();setInterval(add35,1000);
+var p={};try{p=JSON.parse(localStorage.getItem('kvProfile')||'{}')}catch(e){}
+function fill(){
+ kvName.value=p.name||'';kvUser.value=p.username||'';kvMobile.value=p.mobile||'';
+ kvEmail.value=p.email||'';kvSchool.value=p.school||'KARTEEK VIDYALAYAM';
+ kvAddress.value=p.address||'';kvNotify.checked=!!p.notify;
+ if(p.photo)kvPhoto.src=p.photo;
+ var c=document.getElementById('kvProfile');
+ if(c&&p.photo)c.innerHTML='<img src="'+p.photo+'" style="width:100%;height:100%;border-radius:50%;object-fit:cover">';
+}
+window.kvOpenSettings=function(){fill();document.getElementById('kvSet').style.display='block'};
+window.kvSaveProfile=function(){
+ if(kvPass.value&&kvPass.value!==kvPass2.value){alert('Password rendu okela levu bro');return}
+ p.name=kvName.value;p.username=kvUser.value;p.mobile=kvMobile.value;p.email=kvEmail.value;
+ p.school=kvSchool.value;p.address=kvAddress.value;p.notify=kvNotify.checked;
+ if(kvPass.value)p.password=kvPass.value;
+ localStorage.setItem('kvProfile',JSON.stringify(p));fill();
+ alert('✅ Settings save ayyayi');
+};
+document.getElementById('kvPhotoFile').onchange=function(e){
+ var f=e.target.files[0];if(!f)return;
+ var r=new FileReader();r.onload=function(){p.photo=r.result;kvPhoto.src=p.photo};r.readAsDataURL(f);
+};
+var prof=document.getElementById('kvProfile');if(prof)prof.onclick=kvOpenSettings;
+var nav=document.getElementById('kvNavProfile');if(nav)nav.onclick=kvOpenSettings;
+fill();
+})();
 </script></body>
 </html>
