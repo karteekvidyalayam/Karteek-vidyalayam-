@@ -882,5 +882,53 @@ function tick(){
 }
 tick();setInterval(tick,500);
 })();
+</script><style>
+#kvFoot,#kv35{display:none!important}
+#kvTagline{text-align:center;color:#e8c877;font-family:Georgia,serif;font-size:15px;letter-spacing:4px;margin-top:5px}
+#kvGoldLine{width:170px;height:2px;margin:8px auto 0;background:linear-gradient(90deg,transparent,#c9a227,#ffe9a8,#c9a227,transparent)}
+#kv35Dash{position:fixed;left:50%;transform:translateX(-50%);bottom:82px;z-index:999;color:#ffe9a8;font-size:15px;font-weight:900;letter-spacing:3px;white-space:nowrap;text-shadow:0 0 12px rgba(232,200,119,.95),0 0 26px rgba(201,162,39,.7)}
+body.kvHomeFixed{overflow:hidden!important;height:100dvh!important}
+body.kvHomeFixed #homeView{height:100dvh!important;overflow:hidden!important;padding-bottom:120px!important;box-sizing:border-box}
+body.kvInside input,body.kvInside select,body.kvInside textarea{display:block!important;width:min(520px,92vw)!important;height:34px!important;min-height:34px!important;padding:5px 9px!important;font-size:13px!important;border-radius:9px!important;margin:2px auto 8px!important;box-sizing:border-box}
+body.kvInside label{display:block!important;width:min(520px,92vw)!important;font-size:12px!important;margin:6px auto 2px!important}
+body.kvInside button{padding:7px 14px!important;font-size:13px!important;border-radius:9px!important}
+body.kvInside .icon{width:34px!important;height:34px!important;font-size:15px!important}
+body.kvInside svg{width:17px!important;height:17px!important}
+body.kvInside h1,body.kvInside h2{font-family:Georgia,serif!important;color:#e8c877!important;text-align:center!important;text-transform:uppercase!important;letter-spacing:2px!important;font-size:18px!important;margin:8px auto 10px!important;padding-bottom:7px!important;background:linear-gradient(90deg,transparent,#c9a227,#ffe9a8,#c9a227,transparent) bottom center/170px 2px no-repeat!important}
+body.kvInside table{font-size:12px!important}
+body.kvInside td,body.kvInside th{padding:6px!important}
+body.kvInside .card,body.kvInside [class*="Card"]{padding:10px!important}
+</style>
+<script>
+(function(){
+function findText(t){var e=document.querySelectorAll('h1,h2,div,span,p');for(var i=0;i<e.length;i++)if(e[i].children.length===0&&e[i].textContent.trim()===t)return e[i];return null}
+function visible(el){if(!el)return false;var s=getComputedStyle(el),r=el.getBoundingClientRect();return s.display!=='none'&&s.visibility!=='hidden'&&r.width>0&&r.height>0}
+function logoSrc(){var imgs=document.querySelectorAll('img');for(var i=0;i<imgs.length;i++){var im=imgs[i];if(im.id==='kvLogoDash'||im.id==='kvLogoLogin')continue;if(/logo|school|karteek/i.test(im.src+' '+im.alt+' '+im.className))return im.src}return 'logo.png'}
+function makeLogo(id,src,size){var img=document.getElementById(id);if(!img){img=document.createElement('img');img.id=id}if(img.getAttribute('src')!==src)img.src=src;img.style.cssText='width:'+size+'px;height:'+size+'px;object-fit:contain;display:block;margin:0 auto 6px;filter:drop-shadow(0 5px 12px rgba(0,0,0,.65))';return img}
+function tick(){
+ var src=logoSrc(),name=findText('KARTEEK'),vid=findText('VIDYALAYAM');
+ var home=document.getElementById('homeView'),onHome=visible(home);
+ var pwd=document.querySelector('input[type="password"]'),onLogin=visible(pwd);
+ document.body.classList.toggle('kvHomeFixed',onHome);
+ document.body.classList.toggle('kvInside',!onHome&&!onLogin);
+ if(name&&onHome)name.insertAdjacentElement('beforebegin',makeLogo('kvLogoDash',src,92));
+ var dl=document.getElementById('kvLogoDash');if(dl)dl.style.display=onHome?'block':'none';
+ if(pwd){var box=pwd.closest('form')||pwd.parentElement;for(var i=0;i<5&&box;i++){if(box.querySelector('h1,h2')&&box.getBoundingClientRect().width>250&&box.getBoundingClientRect().width<700)break;box=box.parentElement}if(box&&box!==document.body){var li=makeLogo('kvLogoLogin',src,145);if(li.parentElement!==box)box.insertBefore(li,box.firstChild)}}
+ var ll=document.getElementById('kvLogoLogin');if(ll)ll.style.display=onLogin?'block':'none';
+ if(vid&&!document.getElementById('kvTagline')){
+  var t=document.createElement('div');t.id='kvTagline';t.textContent='LEARN • GROW • SHINE';
+  var l=document.createElement('div');l.id='kvGoldLine';
+  vid.insertAdjacentElement('afterend',l);vid.insertAdjacentElement('afterend',t);
+ }
+ var b=document.getElementById('kv35Dash');
+ if(!b){b=document.createElement('div');b.id='kv35Dash';b.textContent='★ 35 YEARS OF EXCELLENCE ★';document.body.appendChild(b)}
+ b.style.display=onHome?'block':'none';
+ document.querySelectorAll('img').forEach(function(im){
+  if(im.id==='kvLogoDash'||im.id==='kvLogoLogin')return;
+  if(/logo|school|karteek/i.test(im.src+' '+im.alt+' '+im.className))im.style.display='none';
+ });
+}
+tick();setInterval(tick,400);
+})();
 </script></body>
 </html>
