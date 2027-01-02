@@ -644,6 +644,1312 @@ if(!bk||!all)return;
 clearInterval(bkTimer);
 all.parentNode.insertBefore(bk,all.nextSibling);
 },800);
+</script><style>
+.allClassBtn,#bkTile{width:23%!important;max-width:182px!important;min-height:52px!important;padding:8px 4px!important;font-size:11px!important}
+.top img{width:76px!important;height:76px!important}
+#logoutIcon{position:fixed!important;top:10px!important;right:10px!important;width:38px!important;height:38px!important;padding:0!important;margin:0!important;border:2px solid #d4af37!important;border-radius:50%!important;background:#1f1f1f!important;color:#fbbf24!important;font-size:18px!important;z-index:999!important}
+@media(max-width:480px){.allClassBtn,#bkTile{font-size:8px!important}.top img{width:62px!important;height:62px!important}}
+</style>
+<script>
+var topTimer=setInterval(function(){
+var name=[...document.querySelectorAll('.top div')].find(d=>d.textContent.trim()=='KARTEEK VIDYALAYAM');
+if(name)name.style.setProperty('font-size','28px','important');
+var grid=document.querySelector('.menuGrid');
+var tg=document.getElementById('tgTile');
+if(grid&&tg&&!document.getElementById('userTile')){
+var d=document.createElement('div');
+d.className='menuCard';d.id='userTile';
+d.innerHTML='<span class="icon"><svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.5"/><path d="M3 20c0-3.5 3-5.5 7-5.5 2.5 0 4.5.8 5.8 2.3M18 5v6M15 8h6"/></svg></span>USER ADD';
+d.onclick=function(){goToSec('users');renderUsers()};
+tg.after(d);
+}
+var userTile=document.getElementById('userTile');
+var admin=document.getElementById('adminBtns');
+if(userTile&&admin)userTile.style.display=admin.style.display=='none'?'none':'';
+var logout=[...document.querySelectorAll('button')].find(b=>b.textContent.trim()=='LOGOUT');
+if(logout&&logout.id!='logoutIcon'){
+logout.id='logoutIcon';logout.innerHTML='⏻';logout.title='Logout';
+document.body.appendChild(logout);
+}
+var li=document.getElementById('logoutIcon');
+var login=document.getElementById('loginBox');
+if(li&&login)li.style.display=login.style.display=='none'?'block':'none';
+},800);
+</script><style>
+.allClassBtn,#bkTile{width:18%!important;max-width:150px!important;min-height:42px!important;padding:6px 3px!important;font-size:10px!important}
+.menuGrid{max-width:680px!important;gap:5px!important;padding:6px!important}
+.menuCard{min-height:46px!important;padding:5px 2px!important;font-size:11px!important}
+.menuCard .icon svg{width:21px!important;height:21px!important}
+.top img{width:76px!important;height:76px!important}
+#logoutIcon{position:fixed!important;top:10px!important;right:10px!important;width:auto!important;height:34px!important;padding:0 12px!important;margin:0!important;border:2px solid #d4af37!important;border-radius:20px!important;background:#1f1f1f!important;color:#fbbf24!important;font-size:11px!important;font-weight:bold!important;z-index:999!important}
+#adminBtns .waBlue{display:none!important}
+@media(max-width:480px){.allClassBtn,#bkTile{font-size:8px!important}.menuCard{font-size:9px!important}.top img{width:62px!important;height:62px!important}}
+</style>
+<script>
+var topTimer=setInterval(function(){
+var name=[...document.querySelectorAll('.top div')].find(d=>d.textContent.trim()=='KARTEEK VIDYALAYAM');
+if(name)name.style.setProperty('font-size','28px','important');
+var grid=document.querySelector('.menuGrid');
+var tg=document.getElementById('tgTile');
+if(grid&&tg&&!document.getElementById('userTile')){
+var d=document.createElement('div');
+d.className='menuCard';d.id='userTile';
+d.innerHTML='<span class="icon"><svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.5"/><path d="M3 20c0-3.5 3-5.5 7-5.5 2.5 0 4.5.8 5.8 2.3M18 5v6M15 8h6"/></svg></span>USER ADD';
+d.onclick=function(){goToSec('users');renderUsers()};
+tg.after(d);
+}
+var userTile=document.getElementById('userTile');
+var admin=document.getElementById('adminBtns');
+if(userTile&&admin)userTile.style.display=admin.style.display=='none'?'none':'';
+var logout=[...document.querySelectorAll('button')].find(b=>b.textContent.trim()=='LOGOUT'||b.id=='logoutIcon');
+if(logout){
+logout.id='logoutIcon';
+if(logout.textContent.trim()!='⏻ LOGOUT')logout.innerHTML='⏻ LOGOUT';
+logout.title='Logout';
+if(logout.parentNode!=document.body)document.body.appendChild(logout);
+var login=document.getElementById('loginBox');
+if(login)logout.style.display=login.style.display=='none'?'block':'none';
+}
+},800);
+</script><style>
+#topBtnRow{max-width:560px!important;margin:0 auto!important;display:flex!important;justify-content:space-between!important;align-items:center!important}
+#topBtnRow .allClassBtn,#topBtnRow #bkTile{float:none!important;margin:10px 0!important}
+.tickerText{padding-left:35%!important}
+</style>
+<script>
+setInterval(function(){
+var all=document.querySelector('.allClassBtn');
+var bk=document.getElementById('bkTile');
+if(!all||!bk||document.getElementById('topBtnRow'))return;
+var row=document.createElement('div');
+row.id='topBtnRow';
+all.parentNode.insertBefore(row,all);
+row.appendChild(all);
+row.appendChild(bk);
+},800);
+</script><style>
+.section .wa,.section .waBlue,.section .waOrange,
+.section .waPurple,.section .saveBtn,.section .viewBtn{
+width:2.6in!important;max-width:85%!important;
+display:block!important;margin:8px auto!important;
+padding:9px 5px!important;font-size:12px!important;
+}
+#brBtns button{width:100%!important;max-width:100%!important}
+#markList .kvBtns,#feeList .kvBtns{
+display:flex!important;flex-wrap:wrap!important;
+justify-content:center!important;gap:8px!important;
+}
+#markList .kvBtns button,#feeList .kvBtns button{
+width:auto!important;max-width:none!important;
+margin:8px 0 0!important;padding:9px 14px!important;
+}
+#markList .kvHistBox,#feeList .kvHistBox{flex-basis:100%!important}
+.kvWaBtn{background:#25D366!important;color:#fff!important;
+border:0!important;border-radius:14px!important;font-weight:bold!important}
+</style>
+<script>
+function kvWaMark(i){
+var s=curList()[i];
+if(!s||!s.phone)return alert('Phone number ledu');
+var mk=getMark(i),r=resultOf(mk),subs=subjects();
+var msg='*KARTEEK VIDYALAYAM*\n'+curExam+' Mark Sheet\n\nStudent: '+s.name+'\nClass: '+curClassName+'\n\n';
+subs.forEach(function(sub,j){msg+=sub+': '+(mk[j]===''||mk[j]==null?'-':mk[j])+'\n'});
+msg+='\nTotal: '+r.tot+'\nPercentage: '+r.per.toFixed(1)+'%\nGrade: '+r.grade;
+window.open('https://wa.me/91'+s.phone+'?text='+encodeURIComponent(msg));
+}
+setInterval(function(){
+document.querySelectorAll('#markList .stuCard').forEach(function(card,idx){
+var box=card.querySelector('.kvBtns');
+if(!box||box.querySelector('.kvWaBtn'))return;
+var b=document.createElement('button');
+b.className='kvWaBtn';
+b.innerText='💬 WHATSAPP';
+b.onclick=function(){kvWaMark(idx)};
+box.insertBefore(b,box.querySelector('.kvHistBox'));
+});
+},800);
+</script><style>
+.section .card{max-width:560px!important;margin:0 auto!important}
+.section select,.section input[type="date"]{
+width:100%!important;max-width:560px!important;
+display:block!important;margin:4px auto!important;
+}
+.attLabel{max-width:560px!important;margin:8px auto 0!important}
+.kvWaBtn{background:#25D366!important;color:#fff!important;border:0!important;border-radius:14px!important;font-weight:bold!important;padding:9px 14px!important}
+.kvTgBtn{background:#229ED9!important;color:#fff!important;border:0!important;border-radius:14px!important;font-weight:bold!important;padding:9px 14px!important}
+</style>
+<script>
+function kvMarkMsg(i){
+var s=curList()[i],mk=getMark(i),r=resultOf(mk),subs=subjects();
+var msg='KARTEEK VIDYALAYAM\n'+curExam+' Mark Sheet\n\nStudent: '+s.name+'\nClass: '+curClassName+'\n\n';
+subs.forEach(function(sub,j){msg+=sub+': '+(mk[j]===''||mk[j]==null?'-':mk[j])+'\n'});
+msg+='\nTotal: '+r.tot+'\nPercentage: '+r.per.toFixed(1)+'%\nGrade: '+r.grade;
+return msg;
+}
+function kvWaMark(i){
+var s=curList()[i];
+if(!s||!s.phone)return alert('Phone number ledu');
+window.open('https://wa.me/91'+s.phone+'?text='+encodeURIComponent(kvMarkMsg(i)));
+}
+function kvTgMark(i){
+window.open('https://t.me/share/url?url=&text='+encodeURIComponent(kvMarkMsg(i)));
+}
+setInterval(function(){
+document.querySelectorAll('#markList .stuCard').forEach(function(card,idx){
+card.querySelectorAll('button').forEach(function(b){
+var t=b.innerText.trim();
+if(t=='SEND'||t.indexOf('SEND MARK')>=0)b.style.display='none';
+});
+var box=card.querySelector('.kvBtns')||card;
+if(!box.querySelector('.kvTgBtn')){
+var tg=document.createElement('button');
+tg.className='kvTgBtn';tg.innerText='✈️ TELEGRAM';
+tg.onclick=function(){kvTgMark(idx)};
+box.insertBefore(tg,box.querySelector('.kvHistBox'));
+}
+if(!box.querySelector('.kvWaBtn')){
+var wa=document.createElement('button');
+wa.className='kvWaBtn';wa.innerText='💬 WHATSAPP';
+wa.onclick=function(){kvWaMark(idx)};
+box.insertBefore(wa,box.querySelector('.kvTgBtn'));
+}
+});
+},800);
+</script><script>
+function kvPaper(title){
+var c=document.createElement('canvas');c.width=900;c.height=1150;
+var x=c.getContext('2d');
+x.fillStyle='#fff';x.fillRect(0,0,900,1150);
+x.strokeStyle='#000';x.lineWidth=4;x.strokeRect(25,25,850,1100);
+x.fillStyle='#000';x.textAlign='center';
+x.font='900 46px Arial';x.fillText('KARTEEK VIDYALAYAM',450,105);
+x.font='900 34px Arial';x.fillText(title,450,165);
+x.font='bold 26px Arial';x.textAlign='right';
+x.fillText('Date: '+fmtDate(localDate(new Date())),830,165);
+x.fillRect(70,195,760,4);
+return[c,x];
+}
+function kvLine(x,y,label,val){
+x.textAlign='left';x.font='bold 30px Arial';x.fillText(label,90,y);
+x.font='30px Arial';x.fillText(': '+val,420,y);
+}
+function kvSign(x,y){
+x.textAlign='right';x.font='bold 26px Arial';
+x.fillText('Authorised Signature',810,y);
+x.fillRect(540,y-45,270,3);
+}
+async function kvShareCard(c,name){
+c.toBlob(async function(b){
+var f=new File([b],name,{type:'image/jpeg'});
+if(navigator.canShare&&navigator.canShare({files:[f]})){
+try{await navigator.share({files:[f]});return}catch(e){}
+}
+var a=document.createElement('a');
+a.href=URL.createObjectURL(b);a.download=name;a.click();
+},'image/jpeg',0.95);
+}
+window.feeReceipt=function(i){
+var s=curList()[i],fee=getFee(i),p=kvPaper('FEE RECEIPT'),c=p[0],x=p[1];
+kvLine(x,290,'Student Name',s.name);
+kvLine(x,365,'Class',curClassName);
+kvLine(x,440,'Phone Number',s.phone||'-');
+kvLine(x,515,'Total Fee',fee.total);
+kvLine(x,590,'Paid',fee.paid);
+kvLine(x,665,'Pending',fee.total-fee.paid);
+kvLine(x,740,'Payment Mode','Cash');
+kvSign(x,900);
+x.fillRect(70,960,760,4);
+x.textAlign='center';x.font='900 36px Arial';
+x.fillText('Thank You',450,1040);
+kvShareCard(c,'fee-receipt.jpg');
+};
+window.markReceipt=function(i){
+var s=curList()[i],mk=getMark(i),r=resultOf(mk),subs=subjects();
+var names={TEL:'Telugu',HIN:'Hindi',ENG:'English',MAT:'Maths',EVS:'EVS',PHY:'Physics',BIO:'Biology',SOC:'Social'};
+var p=kvPaper('MARK SHEET'),c=p[0],x=p[1];
+kvLine(x,270,'Student Name',s.name);
+kvLine(x,335,'Class',curClassName);
+var y=400;
+x.fillStyle='#000';x.fillRect(90,y,720,60);
+x.fillStyle='#fff';x.font='bold 30px Arial';x.textAlign='left';
+x.fillText('Subject',120,y+42);
+x.textAlign='right';x.fillText('Marks',770,y+42);
+x.fillStyle='#000';y+=60;
+subs.forEach(function(sub,j){
+x.strokeRect(90,y,720,58);
+x.font='30px Arial';x.textAlign='left';
+x.fillText(names[sub]||sub,120,y+40);
+x.textAlign='right';
+x.fillText(mk[j]===''||mk[j]==null?'-':mk[j],770,y+40);
+y+=58;
+});
+y+=70;
+x.textAlign='left';x.font='bold 30px Arial';
+x.fillText('Total : '+r.tot+' / '+(subs.length*100),90,y);
+x.fillText('Percentage : '+r.per.toFixed(1)+'%',90,y+60);
+x.fillText('Grade : '+r.grade+'    Result : '+(r.pass?'PASS':'FAIL'),90,y+120);
+kvSign(x,y+230);
+kvShareCard(c,'mark-sheet.jpg');
+};
+</script><script>
+var TG_TOKEN='9012336451:AAF7vcRDlvhttdxxD3YnXveSSnuBycbblm0';
+var TG_CHAT='8000568662';
+function kvMarkCanvas(i){
+var s=curList()[i],mk=getMark(i),r=resultOf(mk),subs=subjects();
+var names={TEL:'Telugu',HIN:'Hindi',ENG:'English',MAT:'Maths',EVS:'EVS',PHY:'Physics',BIO:'Biology',SOC:'Social'};
+var p=kvPaper('MARK SHEET'),c=p[0],x=p[1];
+kvLine(x,270,'Student Name',s.name);
+kvLine(x,335,'Class',curClassName);
+var y=400;
+x.fillRect(90,y,720,60);
+x.fillStyle='#fff';x.font='bold 30px Arial';x.textAlign='left';
+x.fillText('Subject',120,y+42);
+x.textAlign='right';x.fillText('Marks',770,y+42);
+x.fillStyle='#000';y+=60;
+subs.forEach(function(sub,j){
+x.strokeRect(90,y,720,58);
+x.font='30px Arial';x.textAlign='left';
+x.fillText(names[sub]||sub,120,y+40);
+x.textAlign='right';
+x.fillText(mk[j]===''||mk[j]==null?'-':mk[j],770,y+40);
+y+=58;
+});
+y+=70;x.textAlign='left';x.font='bold 30px Arial';
+x.fillText('Total : '+r.tot+' / '+(subs.length*100),90,y);
+x.fillText('Percentage : '+r.per.toFixed(1)+'%',90,y+60);
+x.fillText('Grade : '+r.grade+'    Result : '+(r.pass?'PASS':'FAIL'),90,y+120);
+kvSign(x,y+230);
+return c;
+}
+function kvTgMark(i){
+var s=curList()[i];
+kvMarkCanvas(i).toBlob(function(b){
+var fd=new FormData();
+fd.append('chat_id',TG_CHAT);
+fd.append('photo',b,'mark-sheet.jpg');
+fd.append('caption','KARTEEK VIDYALAYAM\n'+curExam+' Mark Sheet - '+s.name+' ('+curClassName+')');
+fetch('https://api.telegram.org/bot'+TG_TOKEN+'/sendPhoto',{method:'POST',body:fd})
+.then(function(r){return r.json()})
+.then(function(d){alert(d.ok?'✅ Telegram bot ki vellindi':'❌ Bot error: '+d.description)})
+.catch(function(){alert('❌ Internet check cheyyi')});
+},'image/jpeg',0.95);
+}
+setInterval(function(){
+document.querySelectorAll('#markList .stuCard').forEach(function(card,idx){
+card.querySelectorAll('button').forEach(function(b){
+if(b.innerText.toUpperCase().indexOf('TELEGRAM')>=0){
+b.onclick=function(){kvTgMark(idx)};
+}
+});
+});
+},500);
+</script>
+<style>
+#brBtns{position:fixed!important;top:50%!important;left:50%!important;
+transform:translate(-50%,-50%)!important;width:320px!important;
+max-width:90vw!important;background:#1f1f1f!important;
+border:2px solid #d4af37!important;border-radius:18px!important;
+padding:18px!important;z-index:9999!important;
+box-shadow:0 10px 40px rgba(0,0,0,.8)!important}
+#brBtns button{display:block!important;width:100%!important;
+max-width:100%!important;margin-top:10px!important}
+</style>
+<script>
+function kvPaper2(title){
+var c=document.createElement('canvas');c.width=900;c.height=1150;
+var x=c.getContext('2d');
+x.fillStyle='#fff';x.fillRect(0,0,900,1150);
+x.strokeStyle='#000';x.lineWidth=4;x.strokeRect(25,25,850,1100);
+x.fillStyle='#000';x.textAlign='center';
+x.font='900 46px Arial';x.fillText('KARTEEK VIDYALAYAM',450,105);
+x.font='900 34px Arial';x.fillText(title,450,165);
+x.font='bold 26px Arial';x.textAlign='right';
+x.fillText('Date: '+fmtDate(localDate(new Date())),830,165);
+x.fillRect(70,195,760,4);
+return[c,x];
+}
+function kvLine2(x,y,label,val){
+x.textAlign='left';x.font='bold 30px Arial';x.fillText(label,90,y);
+x.font='30px Arial';x.fillText(': '+val,420,y);
+}
+function kvShare2(c,name){
+c.toBlob(async function(b){
+var f=new File([b],name,{type:'image/jpeg'});
+if(navigator.canShare&&navigator.canShare({files:[f]})){
+try{await navigator.share({files:[f]});return}catch(e){}
+}
+var a=document.createElement('a');
+a.href=URL.createObjectURL(b);a.download=name;a.click();
+},'image/jpeg',0.95);
+}
+function kvFeeCard(i){
+var s=curList()[i],fee=getFee(i),p=kvPaper2('FEE RECEIPT'),c=p[0],x=p[1];
+kvLine2(x,290,'Student Name',s.name);
+kvLine2(x,365,'Class',curClassName);
+kvLine2(x,440,'Phone Number',s.phone||'-');
+kvLine2(x,515,'Total Fee',fee.total);
+kvLine2(x,590,'Paid',fee.paid);
+kvLine2(x,665,'Pending',fee.total-fee.paid);
+kvLine2(x,740,'Payment Mode','Cash');
+x.textAlign='right';x.font='bold 26px Arial';
+x.fillText('Authorised Signature',810,900);
+x.fillRect(540,855,270,3);
+x.fillRect(70,960,760,4);
+x.textAlign='center';x.font='900 36px Arial';
+x.fillText('Thank You',450,1040);
+kvShare2(c,'fee-receipt.jpg');
+}
+function kvMarkCanvas(i){
+var s=curList()[i],mk=getMark(i),r=resultOf(mk),subs=subjects();
+var names={TEL:'Telugu',HIN:'Hindi',ENG:'English',MAT:'Maths',EVS:'EVS',PHY:'Physics',BIO:'Biology',SOC:'Social'};
+var p=kvPaper2('MARK SHEET'),c=p[0],x=p[1];
+kvLine2(x,270,'Student Name',s.name);
+kvLine2(x,335,'Class',curClassName);
+var y=400;
+x.fillRect(90,y,720,60);
+x.fillStyle='#fff';x.font='bold 30px Arial';x.textAlign='left';
+x.fillText('Subject',120,y+42);
+x.textAlign='right';x.fillText('Marks',770,y+42);
+x.fillStyle='#000';y+=60;
+subs.forEach(function(sub,j){
+x.strokeRect(90,y,720,58);
+x.font='30px Arial';x.textAlign='left';
+x.fillText(names[sub]||sub,120,y+40);
+x.textAlign='right';
+x.fillText(mk[j]===''||mk[j]==null?'-':mk[j],770,y+40);
+y+=58;
+});
+y+=70;x.textAlign='left';x.font='bold 30px Arial';
+x.fillText('Total : '+r.tot+' / '+(subs.length*100),90,y);
+x.fillText('Percentage : '+r.per.toFixed(1)+'%',90,y+60);
+x.fillText('Grade : '+r.grade+'    Result : '+(r.pass?'PASS':'FAIL'),90,y+120);
+x.textAlign='right';x.font='bold 26px Arial';
+x.fillText('Authorised Signature',810,y+230);
+x.fillRect(540,y+185,270,3);
+return c;
+}
+function kvMarkCard(i){kvShare2(kvMarkCanvas(i),'mark-sheet.jpg')}
+setInterval(function(){
+window.feeReceipt=kvFeeCard;
+window.markReceipt=kvMarkCard;
+window.kvWaMark=kvMarkCard;
+var bk=document.getElementById('bkTile');
+var box=document.getElementById('brBtns');
+if(bk&&box){
+if(box.parentNode!=document.body)document.body.appendChild(box);
+bk.onclick=function(){
+box.style.display=box.style.display=='block'?'none':'block';
+};
+}
+document.querySelectorAll('#markList .stuCard').forEach(function(card,idx){
+card.querySelectorAll('button').forEach(function(b){
+var t=b.innerText.toUpperCase();
+if(t.indexOf('WHATSAPP')>=0)b.onclick=function(){kvMarkCard(idx)};
+if(t.indexOf('TELEGRAM')>=0)b.onclick=function(){kvTgMark(idx)};
+});
+});
+},500);
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+(function(){
+  var BOT_TOKEN='9012336451:AAF7vcRDlvhttdxxD3YnXveSSnuBycbblm0';
+
+  var btn=document.createElement('button');
+  btn.innerText='✈️ Telegram Auto Send';
+  btn.style.cssText='position:fixed;left:12px;bottom:180px;z-index:9999;padding:12px 16px;border:0;border-radius:20px;background:#229ED9;color:#fff;font-weight:bold;box-shadow:0 2px 8px rgba(0,0,0,.4)';
+  
+  btn.onclick=async function(){
+    var chatId=localStorage.getItem('parentChatId');
+    if(!chatId){
+      chatId=prompt('Parent Chat ID enter cheyyi bro');
+      if(!chatId) return;
+      localStorage.setItem('parentChatId',chatId);
+    }
+
+    btn.innerText='Sending...';
+    try{
+      var target=document.body;
+      document.querySelectorAll('*').forEach(function(el){
+        if(el.children.length===0 && el.innerText && el.innerText.includes('Principal Signature')){
+          var p=el;
+          for(var i=0;i<6 && p.parentElement;i++){ p=p.parentElement; if(p.offsetWidth>300 && p.offsetWidth<700) target=p; }
+        }
+      });
+
+      var canvas=await html2canvas(target,{scale:2,useCORS:true});
+      canvas.toBlob(async function(blob){
+        var form=new FormData();
+        form.append('chat_id',chatId);
+        form.append('photo',blob,'report.png');
+        form.append('caption','Karteek Vidyalayam - Student Report');
+        var res=await fetch('https://api.telegram.org/bot'+BOT_TOKEN+'/sendPhoto',{method:'POST',body:form});
+        var data=await res.json();
+        if(data.ok){ alert('Telegram ki direct ga vellindi bro ✅'); }
+        else{ alert('Error: '+data.description); localStorage.removeItem('parentChatId'); }
+        btn.innerText='✈️ Telegram Auto Send';
+      },'image/png');
+    }catch(e){
+      alert('Error vachindi bro: '+e.message);
+      btn.innerText='✈️ Telegram Auto Send';
+    }
+  };
+  document.body.appendChild(btn);
+})();
+</script><script>
+setInterval(function(){
+  document.querySelectorAll('button').forEach(function(b){
+    if(b.innerText.includes('Telegram Auto Send')){
+      var text=document.body.innerText.toUpperCase();
+      var isLogin = text.includes('LOGIN') && text.includes('PASSWORD');
+      var needSend = text.includes('FEE') || text.includes('ATTENDANCE') || text.includes('HOMEWORK') || text.includes('HOME WORK') || text.includes('MARKSHEET') || text.includes('REPORT');
+      b.style.display = (!isLogin && needSend) ? 'block' : 'none';
+    }
+  });
+},500);
+</script><script>
+(function(){
+var oldHw=shareHomework, oldEv=shareEvent;
+function tgInfo(){
+  var t=localStorage.getItem('tgToken'), c=localStorage.getItem('tgChat')||localStorage.getItem('parentChatId');
+  if(!t){t=prompt('Telegram token'); if(t)localStorage.setItem('tgToken',t.trim());}
+  if(!c){c=prompt('Chat ID'); if(c)localStorage.setItem('tgChat',c.trim());}
+  return t&&c?[t.trim(),c.trim()]:null;
+}
+async function tgText(msg){
+  var x=tgInfo(); if(!x)return;
+  var r=await fetch('https://api.telegram.org/bot'+x[0]+'/sendMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:x[1],text:msg})});
+  var d=await r.json(); alert(d.ok?'✅ Sent':'Error: '+d.description);
+}
+async function tgPhoto(blob,cap){
+  var x=tgInfo(); if(!x)return;
+  var f=new FormData(); f.append('chat_id',x[1]); f.append('photo',blob,'send.jpg'); f.append('caption',cap||'KARTEEK VIDYALAYAM');
+  var r=await fetch('https://api.telegram.org/bot'+x[0]+'/sendPhoto',{method:'POST',body:f});
+  var d=await r.json(); alert(d.ok?'✅ Sent':'Error: '+d.description);
+}
+function choose(wa,tg){
+  var old=document.getElementById('sendChoose'); if(old)old.remove();
+  var d=document.createElement('div'); d.id='sendChoose';
+  d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:99999;display:flex;align-items:center;justify-content:center';
+  d.innerHTML='<div style="background:#fff;padding:22px;border-radius:20px;display:flex;gap:18px">'
+  +'<button id="chWa" style="border:0;background:#25D366;color:#fff;padding:16px 20px;border-radius:16px;font-weight:bold"><img src="https://cdn.simpleicons.org/whatsapp/white" width="34"><br>WhatsApp</button>'
+  +'<button id="chTg" style="border:0;background:#229ED9;color:#fff;padding:16px 20px;border-radius:16px;font-weight:bold"><img src="https://cdn.simpleicons.org/telegram/white" width="34"><br>Telegram</button></div>';
+  document.body.appendChild(d);
+  d.onclick=function(e){if(e.target==d)d.remove()};
+  document.getElementById('chWa').onclick=function(){d.remove();wa()};
+  document.getElementById('chTg').onclick=function(){d.remove();tg()};
+}
+function canvasChoose(c,name){
+  c.toBlob(function(b){
+    choose(async function(){
+      var f=new File([b],name,{type:'image/jpeg'});
+      if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]});
+      else{var a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click();}
+    },function(){tgPhoto(b)});
+  },'image/jpeg',0.92);
+}
+kvShare=canvasChoose;
+shareImg=canvasChoose;
+shareHomework=function(){
+  choose(function(){oldHw()},async function(){
+    var f=document.getElementById('hwFile').files[0];
+    if(!f)return tgText(hwMessage());
+    tgPhoto(await makeTextPhotoFile(f,hwMessage(),'homework.jpg'));
+  });
+};
+shareEvent=function(){
+  choose(function(){oldEv()},async function(){
+    var files=Array.from(document.getElementById('eventFile').files);
+    if(!files.length)return tgText(eventMessage());
+    for(var i=0;i<files.length;i++){
+      var p=i==0?await makeTextPhotoFile(files[0],eventMessage(),'event.jpg'):files[i];
+      await tgPhoto(p);
+    }
+  });
+};
+setInterval(function(){
+  document.querySelectorAll('button').forEach(function(b){
+    if(b.innerText.includes('Telegram Auto Send'))b.style.display='none';
+  });
+},500);
+})();
+</script><script>
+(function(){
+function tgInfo(){
+  var t=localStorage.getItem('tgToken'),c=localStorage.getItem('tgChat')||localStorage.getItem('parentChatId');
+  if(!t){t=prompt('Telegram token');if(t)localStorage.setItem('tgToken',t.trim());}
+  if(!c){c=prompt('Chat ID');if(c)localStorage.setItem('tgChat',c.trim());}
+  return t&&c?[t.trim(),c.trim()]:null;
+}
+async function tgText(msg){
+  var x=tgInfo();if(!x)return;
+  var r=await fetch('https://api.telegram.org/bot'+x[0]+'/sendMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:x[1],text:msg})});
+  var d=await r.json();alert(d.ok?'✅ Sent':'Error: '+d.description);
+}
+async function tgPhoto(blob){
+  var x=tgInfo();if(!x)return;
+  var f=new FormData();f.append('chat_id',x[1]);f.append('photo',blob,'send.jpg');f.append('caption','KARTEEK VIDYALAYAM');
+  var r=await fetch('https://api.telegram.org/bot'+x[0]+'/sendPhoto',{method:'POST',body:f});
+  var d=await r.json();alert(d.ok?'✅ Sent':'Error: '+d.description);
+}
+function choose(wa,tg){
+  if(document.getElementById('sendChoose'))return;
+  var d=document.createElement('div');d.id='sendChoose';
+  d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:99999;display:flex;align-items:center;justify-content:center';
+  d.innerHTML='<div style="background:#fff;padding:22px;border-radius:20px;display:flex;gap:18px">'
+  +'<button id="chWa" style="border:0;background:#25D366;color:#fff;padding:16px 20px;border-radius:16px;font-weight:bold"><img src="https://cdn.simpleicons.org/whatsapp/white" width="34"><br>WhatsApp</button>'
+  +'<button id="chTg" style="border:0;background:#229ED9;color:#fff;padding:16px 20px;border-radius:16px;font-weight:bold"><img src="https://cdn.simpleicons.org/telegram/white" width="34"><br>Telegram</button></div>';
+  document.body.appendChild(d);
+  var born=Date.now();
+  d.onclick=function(e){e.stopPropagation();if(e.target==d&&Date.now()-born>1000)d.remove();};
+  document.getElementById('chWa').onclick=function(e){e.stopPropagation();d.remove();wa();};
+  document.getElementById('chTg').onclick=function(e){e.stopPropagation();d.remove();tg();};
+}
+function canvasChoose(c,name){
+  c.toBlob(function(b){
+    choose(async function(){
+      var f=new File([b],name,{type:'image/jpeg'});
+      if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]});
+      else{var a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click();}
+    },function(){tgPhoto(b);});
+  },'image/jpeg',0.92);
+}
+kvShare=canvasChoose;
+shareImg=canvasChoose;
+shareHomework=function(){
+  choose(async function(){
+    var f=document.getElementById('hwFile').files[0];
+    if(!f){window.open('https://wa.me/?text='+encodeURIComponent(hwMessage()));return;}
+    var combined=await makeTextPhotoFile(f,hwMessage(),'homework.jpg');
+    if(navigator.canShare&&navigator.canShare({files:[combined]}))navigator.share({files:[combined]});
+  },async function(){
+    var f=document.getElementById('hwFile').files[0];
+    if(!f)return tgText(hwMessage());
+    tgPhoto(await makeTextPhotoFile(f,hwMessage(),'homework.jpg'));
+  });
+};
+shareEvent=function(){
+  choose(async function(){
+    var files=Array.from(document.getElementById('eventFile').files);
+    if(!files.length){window.open('https://wa.me/?text='+encodeURIComponent(eventMessage()));return;}
+    files[0]=await makeTextPhotoFile(files[0],eventMessage(),'event.jpg');
+    if(navigator.canShare&&navigator.canShare({files:files}))navigator.share({files:files});
+  },async function(){
+    var files=Array.from(document.getElementById('eventFile').files);
+    if(!files.length)return tgText(eventMessage());
+    for(var i=0;i<files.length;i++){
+      var p=i==0?await makeTextPhotoFile(files[0],eventMessage(),'event.jpg'):files[i];
+      await tgPhoto(p);
+    }
+  });
+};
+setInterval(function(){
+  document.querySelectorAll('button').forEach(function(b){
+    if(b.innerText.includes('Telegram Auto Send'))b.style.display='none';
+  });
+},500);
+})();
+</script>
+<script>
+(function(){
+function tgInfo(){
+  var t=localStorage.getItem('tgToken')||(typeof TG_TOKEN!=='undefined'?TG_TOKEN:'');
+  var c=localStorage.getItem('tgChat')||localStorage.getItem('parentChatId')||(typeof TG_CHAT!=='undefined'?TG_CHAT:'');
+  if(!t){t=prompt('Telegram token');if(t)localStorage.setItem('tgToken',t.trim());}
+  if(!c){c=prompt('Chat ID');if(c)localStorage.setItem('tgChat',c.trim());}
+  return t&&c?[String(t).trim(),String(c).trim()]:null;
+}
+async function tgText(msg){
+  var x=tgInfo();if(!x)return;
+  var r=await fetch('https://api.telegram.org/bot'+x[0]+'/sendMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:x[1],text:msg})});
+  var d=await r.json();alert(d.ok?'✅ Sent':'Error: '+d.description);
+}
+async function tgPhoto(blob){
+  var x=tgInfo();if(!x)return;
+  var f=new FormData();f.append('chat_id',x[1]);f.append('photo',blob,'send.jpg');f.append('caption','KARTEEK VIDYALAYAM');
+  var r=await fetch('https://api.telegram.org/bot'+x[0]+'/sendPhoto',{method:'POST',body:f});
+  var d=await r.json();alert(d.ok?'✅ Sent':'Error: '+d.description);
+}
+function choose(wa,tg){
+  if(document.getElementById('sendChoose'))return;
+  var d=document.createElement('div');d.id='sendChoose';
+  d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:99999;display:flex;align-items:center;justify-content:center';
+  d.innerHTML='<div style="background:#fff;padding:22px;border-radius:20px;display:flex;gap:18px">'
+  +'<button id="chWa" style="border:0;background:#25D366;color:#fff;padding:16px 20px;border-radius:16px;font-weight:bold"><img src="https://cdn.simpleicons.org/whatsapp/white" width="34"><br>WhatsApp</button>'
+  +'<button id="chTg" style="border:0;background:#229ED9;color:#fff;padding:16px 20px;border-radius:16px;font-weight:bold"><img src="https://cdn.simpleicons.org/telegram/white" width="34"><br>Telegram</button></div>';
+  document.body.appendChild(d);
+  var born=Date.now();
+  d.onclick=function(e){e.stopPropagation();if(e.target==d&&Date.now()-born>1000)d.remove();};
+  document.getElementById('chWa').onclick=function(e){e.stopPropagation();d.remove();wa();};
+  document.getElementById('chTg').onclick=function(e){e.stopPropagation();d.remove();tg();};
+}
+function canvasChoose(c,name){
+  c.toBlob(function(b){
+    choose(async function(){
+      var f=new File([b],name,{type:'image/jpeg'});
+      if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]});
+      else{var a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click();}
+    },function(){tgPhoto(b);});
+  },'image/jpeg',0.92);
+}
+kvShare=canvasChoose;
+kvShare2=canvasChoose;
+shareImg=canvasChoose;
+shareHomework=function(){
+  choose(async function(){
+    var f=document.getElementById('hwFile').files[0];
+    if(!f){window.open('https://wa.me/?text='+encodeURIComponent(hwMessage()));return;}
+    var combined=await makeTextPhotoFile(f,hwMessage(),'homework.jpg');
+    if(navigator.canShare&&navigator.canShare({files:[combined]}))navigator.share({files:[combined]});
+  },async function(){
+    var f=document.getElementById('hwFile').files[0];
+    if(!f)return tgText(hwMessage());
+    tgPhoto(await makeTextPhotoFile(f,hwMessage(),'homework.jpg'));
+  });
+};
+shareEvent=function(){
+  choose(async function(){
+    var files=Array.from(document.getElementById('eventFile').files);
+    if(!files.length){window.open('https://wa.me/?text='+encodeURIComponent(eventMessage()));return;}
+    files[0]=await makeTextPhotoFile(files[0],eventMessage(),'event.jpg');
+    if(navigator.canShare&&navigator.canShare({files:files}))navigator.share({files:files});
+  },async function(){
+    var files=Array.from(document.getElementById('eventFile').files);
+    if(!files.length)return tgText(eventMessage());
+    for(var i=0;i<files.length;i++){
+      var p=i==0?await makeTextPhotoFile(files[0],eventMessage(),'event.jpg'):files[i];
+      await tgPhoto(p);
+    }
+  });
+};
+var foot=document.createElement('div');
+foot.id='school35';
+foot.innerHTML='<div style="font-size:22px;font-weight:900;color:#f59e0b">🏆 35 Years of Excellence in Education</div>'
++'<div style="margin-top:6px;font-size:15px">Serving generations with discipline, values and quality learning.</div>';
+foot.style.cssText='text-align:center;padding:28px 16px 40px;margin-top:24px;line-height:1.5';
+document.body.appendChild(foot);
+setInterval(function(){
+  var text=document.body.innerText.toUpperCase();
+  foot.style.display=(text.includes('LOGIN')&&text.includes('PASSWORD'))?'none':'block';
+  if(foot.parentNode&&foot.nextSibling)document.body.appendChild(foot);
+  document.querySelectorAll('button').forEach(function(b){
+    if(b.innerText.includes('Telegram Auto Send'))b.style.display='none';
+  });
+},700);
+})();
+</script>
+<script>
+(function(){
+var nav=document.createElement('div');
+nav.id='bottomNav';
+nav.innerHTML=
+'<button data-go="home">🏠<br>Home</button>'
++'<button data-go="att">📋<br>Attendance</button>'
++'<button data-go="fee">💳<br>Fee</button>'
++'<button data-go="more">•••<br>More</button>';
+nav.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:9998;display:flex;background:#161616;border-top:2px solid #f59e0b;padding:8px 4px calc(8px + env(safe-area-inset-bottom))';
+document.body.appendChild(nav);
+nav.querySelectorAll('button').forEach(function(b){
+  b.style.cssText='flex:1;border:0;background:none;color:#fff;font-size:12px;font-weight:bold;line-height:1.7;padding:4px 0';
+  b.onclick=function(){
+    nav.querySelectorAll('button').forEach(function(x){x.style.color='#fff';});
+    b.style.color='#fbbf24';
+    var go=b.dataset.go;
+    if(go=='home'){goBack();window.scrollTo({top:0,behavior:'smooth'});}
+    else if(go=='more'){
+      goBack();
+      setTimeout(function(){
+        var m=document.querySelector('.menuGrid');
+        if(m)m.scrollIntoView({behavior:'smooth',block:'center'});
+      },150);
+    }
+    else goToSec(go);
+  };
+});
+nav.querySelector('button').style.color='#fbbf24';
+document.body.style.paddingBottom='95px';
+setInterval(function(){
+  var login=document.getElementById('loginBox');
+  var isLogin=login&&getComputedStyle(login).display!='none';
+  nav.style.display=isLogin?'none':'flex';
+},600);
+})();
+</script>
+<script>
+(function(){
+/* Blink button remove */
+setInterval(function(){
+  document.querySelectorAll('button').forEach(function(b){
+    if(b.innerText.includes('Telegram Auto Send'))b.remove();
+  });
+},100);
+
+/* Home fixed screen */
+function fitHome(){
+  var home=document.getElementById('homeView');
+  var foot=document.getElementById('school35');
+  if(!home)return;
+  if(foot&&foot.parentNode!=home)home.appendChild(foot);
+  var secOpen=false;
+  document.querySelectorAll('.section').forEach(function(s){
+    if(getComputedStyle(s).display!='none')secOpen=true;
+  });
+  var login=document.getElementById('loginBox');
+  var isLogin=login&&getComputedStyle(login).display!='none';
+  if(secOpen||isLogin){
+    document.body.style.overflow='auto';
+    home.style.transform='';
+    home.style.marginBottom='';
+    return;
+  }
+  document.body.style.overflow='hidden';
+  home.style.transform='';
+  var h=home.scrollHeight;
+  var avail=window.innerHeight-78;
+  var scale=Math.min(1,avail/h);
+  home.style.transformOrigin='top center';
+  home.style.transform='scale('+scale+')';
+  home.style.marginBottom=(-(h-(h*scale)))+'px';
+  window.scrollTo(0,0);
+}
+setInterval(fitHome,600);
+window.addEventListener('resize',fitHome);
+
+/* Attendance Telegram */
+var oldStartSend=startSend;
+function tgText(msg){
+  var t=localStorage.getItem('tgToken')||(typeof TG_TOKEN!=='undefined'?TG_TOKEN:'');
+  var c=localStorage.getItem('tgChat')||localStorage.getItem('parentChatId')||(typeof TG_CHAT!=='undefined'?TG_CHAT:'');
+  if(!t){t=prompt('Telegram token');if(t)localStorage.setItem('tgToken',t.trim());}
+  if(!c){c=prompt('Chat ID');if(c)localStorage.setItem('tgChat',c.trim());}
+  if(!t||!c)return Promise.resolve();
+  return fetch('https://api.telegram.org/bot'+String(t).trim()+'/sendMessage',{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({chat_id:String(c).trim(),text:msg})
+  }).then(function(r){return r.json();});
+}
+startSend=function(id){
+  if(id!='nextBtn')return oldStartSend(id);
+  var absent=curList().map(function(s,i){return{s:s,i:i};})
+    .filter(function(x){return attTaken()&&getAtt(x.i)=='A';});
+  if(!absent.length)return alert('No Absent Students');
+  var d=document.createElement('div');
+  d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:99999;display:flex;align-items:center;justify-content:center';
+  d.innerHTML='<div style="background:#fff;padding:22px;border-radius:20px;display:flex;gap:18px">'
+  +'<button id="attWa" style="border:0;background:#25D366;color:#fff;padding:16px 20px;border-radius:16px;font-weight:bold"><img src="https://cdn.simpleicons.org/whatsapp/white" width="34"><br>WhatsApp</button>'
+  +'<button id="attTg" style="border:0;background:#229ED9;color:#fff;padding:16px 20px;border-radius:16px;font-weight:bold"><img src="https://cdn.simpleicons.org/telegram/white" width="34"><br>Telegram</button></div>';
+  document.body.appendChild(d);
+  d.onclick=function(e){if(e.target==d)d.remove();};
+  document.getElementById('attWa').onclick=function(){d.remove();oldStartSend(id);};
+  document.getElementById('attTg').onclick=async function(){
+    d.remove();
+    for(var k=0;k<absent.length;k++){
+      var x=absent[k];
+      var msg='Dear Parent, Message from KARTEEK VIDYALAYAM.\nYour child '+x.s.name+', '+curClassName+' was ABSENT to school today ('+fmtDate(document.getElementById('attDate').value)+').\nPlease inform the reason. Thank you.';
+      await tgText(msg);
+    }
+    alert('✅ Sent');
+  };
+};
+})();
+</script>
+<style>
+body.kvFixed2{overflow:hidden!important;position:fixed!important;inset:0!important;width:100%!important}
+body.kvFixed2 #homeView{position:fixed!important;top:0!important;left:0!important;right:0!important;bottom:78px!important;overflow:hidden!important;transform:none!important;margin:0!important}
+</style>
+<script>
+(function(){
+function fixScreen(){
+  var home=document.getElementById('homeView');
+  var foot=document.getElementById('school35');
+  if(!home)return;
+  if(foot&&foot.parentNode!=home)home.appendChild(foot);
+  var secOpen=false;
+  document.querySelectorAll('.section').forEach(function(s){
+    if(getComputedStyle(s).display!='none')secOpen=true;
+  });
+  var login=document.getElementById('loginBox');
+  var isLogin=login&&getComputedStyle(login).display!='none';
+  if(secOpen||isLogin){
+    document.body.classList.remove('kvFixed2');
+    home.style.zoom='';
+    return;
+  }
+  document.body.classList.add('kvFixed2');
+  home.style.zoom='1';
+  var h=home.scrollHeight;
+  var avail=window.innerHeight-78;
+  if(h>avail)home.style.zoom=(avail/h);
+  window.scrollTo(0,0);
+}
+setInterval(fixScreen,500);
+window.addEventListener('resize',fixScreen);
+document.addEventListener('touchmove',function(e){
+  if(document.body.classList.contains('kvFixed2'))e.preventDefault();
+},{passive:false});
+})();
+</script>
+<style>
+#homeView .menuCard{
+  min-height:58px!important;
+  padding:4px 2px!important;
+}
+#homeView .menuCard .icon{
+  font-size:27px!important;
+  margin-bottom:1px!important;
+  line-height:1.1!important;
+}
+#homeView .menuCard .icon svg{
+  width:31px!important;
+  height:31px!important;
+}
+#bottomNav button{
+  font-size:13px!important;
+  line-height:1.45!important;
+}
+</style>
+<style>
+#bottomNav{
+  border-top:4px solid #f59e0b!important;
+}
+#bottomNav::before{
+  content:''!important;
+  position:absolute!important;
+  top:7px!important;
+  left:0!important;
+  right:0!important;
+  height:3px!important;
+  background:#f59e0b!important;
+  pointer-events:none!important;
+}
+#homeView .menuCard:active{
+  box-shadow:0 0 18px 4px rgba(245,158,11,.85),inset 0 0 12px rgba(245,158,11,.5)!important;
+  transform:scale(.96)!important;
+}
+#bottomNav button:active{
+  text-shadow:0 0 12px #f59e0b!important;
+}
+#homeView .menuCard .icon{
+  font-size:29px!important;
+  line-height:1.05!important;
+  margin-bottom:1px!important;
+}
+#homeView .menuCard .icon svg{
+  width:33px!important;
+  height:33px!important;
+}
+</style>
+<style>
+#homeView .top{
+  border:2px solid rgba(245,158,11,.8)!important;
+  border-radius:18px!important;
+  background:linear-gradient(145deg,#262626,#141414)!important;
+  padding:8px!important;margin:6px!important;
+}
+#homeView .menuCard{
+  border:1.5px solid rgba(245,158,11,.55)!important;
+  border-radius:16px!important;
+}
+#homeView .menuCard .icon{font-size:31px!important;line-height:1!important}
+#homeView .menuCard .icon svg{width:36px!important;height:36px!important}
+#homeView .menuCard:active{
+  box-shadow:0 0 18px 4px rgba(245,158,11,.85)!important;
+  transform:scale(.96)!important;
+}
+#bottomNav{border-top:4px solid #f59e0b!important}
+#kvContact{
+  margin:8px 14px 6px;padding:8px 10px;text-align:center;
+  border:1.5px solid rgba(245,158,11,.75);border-radius:14px;
+  background:linear-gradient(145deg,rgba(245,158,11,.14),rgba(0,0,0,.25));
+  line-height:1.45;
+}
+#kvContact .cTitle{color:#fbbf24;font-weight:900;font-size:12px;letter-spacing:2px}
+#kvContact .cName{color:#fff;font-weight:900;font-size:15px}
+#kvContact .cRole{color:#ddd;font-size:11px;font-weight:bold}
+#kvContact .cLine{color:#fde68a;font-size:12px;font-weight:bold}
+#kvContact a{color:#fde68a;text-decoration:none}
+</style>
+<script>
+setInterval(function(){
+  /* Logo pic */
+  var logo=document.querySelector('#homeView .top img');
+  if(logo){
+    logo.style.display='block';
+    logo.style.width='74px';
+    logo.style.height='74px';
+    logo.style.objectFit='contain';
+    logo.style.borderRadius='50%';
+    logo.style.border='2px solid #fbbf24';
+    if(!logo.src.includes('logo.png'))logo.src='logo.png';
+    logo.onerror=function(){this.onerror=null;this.src='header.jpg';};
+  }
+  /* Contact box */
+  var home=document.getElementById('homeView');
+  var foot=document.getElementById('school35');
+  if(home&&!document.getElementById('kvContact')){
+    var box=document.createElement('div');
+    box.id='kvContact';
+    box.innerHTML='<div class="cTitle">— CONTACT —</div>'
+    +'<div class="cRole">Principal &amp; Correspondent</div>'
+    +'<div class="cName">Nallabolu Madhava Reddy</div>'
+    +'<div class="cLine">📞 <a href="tel:9849815982">9849815982</a>, <a href="tel:6301237010">6301237010</a></div>'
+    +'<div class="cLine">✉️ <a href="mailto:karteekvidyalayam1992@gmail.com">karteekvidyalayam1992@gmail.com</a></div>';
+    if(foot&&foot.parentNode==home)foot.after(box);
+    else home.appendChild(box);
+  }
+  /* Double gold line */
+  var nav=document.getElementById('bottomNav');
+  if(nav&&!document.getElementById('navLine2')){
+    var line=document.createElement('div');
+    line.id='navLine2';
+    line.style.cssText='position:absolute;top:7px;left:0;right:0;height:3px;background:#f59e0b;pointer-events:none';
+    nav.appendChild(line);
+  }
+},500);
+</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Playfair+Display:ital,wght@0,700;1,600&display=swap');
+#homeView{background:radial-gradient(circle at 50% 0,#2a2108,#050505 55%)!important}
+#homeView .top{
+  flex-direction:column!important;text-align:center!important;
+  border:none!important;background:none!important;margin:0!important;padding:4px!important;
+}
+#homeView .top img{width:104px!important;height:104px!important;margin:auto!important}
+#homeView .top h1,#homeView .top .title{
+  font-family:Cinzel,serif!important;color:#f5c451!important;
+  letter-spacing:3px!important;font-size:30px!important;margin:2px!important;
+}
+#homeView .menuCard{
+  background:linear-gradient(145deg,#1c1c1c,#0a0a0a)!important;
+  border:1.5px solid rgba(245,196,81,.65)!important;
+  border-radius:18px!important;padding:10px 4px!important;
+  box-shadow:inset 0 0 18px rgba(245,196,81,.12)!important;
+}
+#homeView .menuCard .icon{
+  width:66px!important;height:66px!important;margin:auto!important;
+  border:1.5px solid rgba(245,196,81,.8)!important;border-radius:50%!important;
+  background:radial-gradient(circle,#3a2c08,#111)!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  font-size:34px!important;
+}
+#homeView .menuCard .label,#homeView .menuCard div:last-child{
+  font-family:'Playfair Display',serif!important;color:#fff!important;font-size:14px!important;
+}
+#school35{font-family:'Playfair Display',serif!important}
+#school35 .line1{font-style:italic!important;font-size:19px!important;color:#fff!important}
+#kvContact{
+  border:3px double #f5c451!important;border-radius:18px!important;
+  background:linear-gradient(145deg,#1a1405,#050505)!important;padding:12px!important;
+  font-family:'Playfair Display',serif!important;
+}
+#kvContact .cName{color:#f5c451!important;font-size:21px!important}
+#kvContact .cTitle{letter-spacing:4px!important}
+</style>
+<script>
+var kvIcons={'Attendance':'📋','Fees':'🧾','Mark Sheet':'📊','Homework':'📝','Day Sheet':'🌞','Weekly Sheet':'🗓️','Monthly Sheet':'📅','Events':'🎉','Holiday':'🏖️','Add Student':'👤','Bulk Add':'👥','Students':'👨‍👩‍👧'};
+setInterval(function(){
+  document.querySelectorAll('#homeView .menuCard').forEach(function(card){
+    var name=card.innerText.trim().split('\n').pop().trim();
+    var icon=card.querySelector('.icon');
+    if(icon&&kvIcons[name]&&icon.dataset.done!=name){
+      icon.innerHTML=kvIcons[name];icon.dataset.done=name;
+    }
+  });
+  var c=document.getElementById('kvContact'),f=document.getElementById('school35');
+  if(c&&f&&c.nextElementSibling==f)f.after(c);
+},500);
+</script>
+<style>
+#kvDash{padding:6px 10px 10px;background:radial-gradient(circle at 50% 0,#2b2108,#050505 60%)}
+#kvDash .kvHead{text-align:center}
+#kvDash .kvHead img{width:105px;height:105px;object-fit:contain;border-radius:50%;border:2px solid #f5c451}
+#kvDash .kvName{font-family:Georgia,serif;color:#f5c451;font-size:34px;font-weight:900;letter-spacing:4px;line-height:1.1}
+#kvDash .kvName2{font-family:Georgia,serif;color:#f5c451;font-size:21px;letter-spacing:9px}
+#kvDash .kvSub{color:#eee;letter-spacing:3px;font-size:10px;margin:4px 0 8px}
+#kvStats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0 10px}
+#kvStats div{border:1px solid rgba(245,196,81,.6);border-radius:10px;padding:5px 2px;text-align:center;background:#111}
+#kvStats b{display:block;color:#fff;font-size:15px}
+#kvStats span{color:#f5c451;font-size:8px;font-weight:bold;letter-spacing:.5px}
+#kvGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+#kvGrid button{background:linear-gradient(145deg,#1d1d1d,#080808);border:1.5px solid rgba(245,196,81,.65);border-radius:17px;padding:11px 3px 9px;color:#fff;font-family:Georgia,serif;font-size:14px;cursor:pointer}
+#kvGrid button:active{box-shadow:0 0 18px 4px rgba(245,196,81,.85);transform:scale(.96)}
+#kvGrid .ic{width:64px;height:64px;margin:0 auto 7px;border:1.5px solid rgba(245,196,81,.85);border-radius:50%;background:radial-gradient(circle,#3a2c08,#111);display:flex;align-items:center;justify-content:center;font-size:33px}
+#kv35{text-align:center;margin:16px 4px 10px;font-family:Georgia,serif}
+#kv35 .a{color:#fff;font-style:italic;font-size:20px}
+#kv35 .a b{color:#f5c451}
+#kv35 .b{color:#ddd;font-size:12px;margin-top:5px;line-height:1.5}
+#kvCon{border:3px double #f5c451;border-radius:18px;background:linear-gradient(145deg,#1a1405,#050505);text-align:center;padding:13px 8px;font-family:Georgia,serif}
+#kvCon .t{color:#f5c451;letter-spacing:4px;font-size:15px}
+#kvCon .r{color:#eee;font-size:13px;margin-top:4px}
+#kvCon .n{color:#f5c451;font-size:23px;font-weight:bold;margin:3px 0}
+#kvCon .l{color:#fff;font-size:14px;line-height:1.7}
+#kvCon a{color:#fff;text-decoration:none}
+</style>
+<script>
+setInterval(function(){
+  var home=document.getElementById('homeView');
+  if(!home||document.getElementById('kvDash'))return;
+  var cards=[].slice.call(home.querySelectorAll('.menuCard'));
+  if(!cards.length)return;
+
+  function findCard(name){
+    return cards.find(function(c){return c.innerText.toUpperCase().includes(name);});
+  }
+  function stat(label){
+    var els=[].slice.call(home.querySelectorAll('*'));
+    var el=els.find(function(e){return e.children.length==0&&e.innerText&&e.innerText.toUpperCase().includes(label);});
+    if(!el)return '0';
+    var box=el.parentElement;
+    var num=box?box.innerText.match(/\d+/):null;
+    return num?num[0]:'0';
+  }
+
+  var items=[
+    ['ATTENDANCE','Attendance','📋'],['FEES','Fees','🧾'],['MARK SHEET','Mark Sheet','📊'],
+    ['HOMEWORK','Homework','📝'],['DAY SHEET','Day Sheet','🌞'],['WEEKLY SHEET','Weekly Sheet','🗓️'],
+    ['MONTHLY SHEET','Monthly Sheet','📅'],['EVENTS','Events','🎉'],['HOLIDAY','Holiday','🏖️'],
+    ['ADD STUDENT','Add Student','👤'],['BULK ADD','Bulk Add','👥'],['STUDENTS','Students','👨‍👩‍👧']
+  ];
+
+  var dash=document.createElement('div');
+  dash.id='kvDash';
+  dash.innerHTML=
+    '<div class="kvHead"><img src="logo.png" onerror="this.src=\'header.jpg\'">'
+    +'<div class="kvName">KARTEEK</div><div class="kvName2">VIDYALAYAM</div>'
+    +'<div class="kvSub">NALLABOLU • ESTD 1992</div></div>'
+    +'<div id="kvStats">'
+    +'<div><b>'+stat('TOTAL STUDENTS')+'</b><span>STUDENTS</span></div>'
+    +'<div><b>'+stat('PRESENT')+'</b><span>PRESENT</span></div>'
+    +'<div><b>'+stat('ABSENT')+'</b><span>ABSENT</span></div>'
+    +'<div><b>'+stat('FEE')+'</b><span>FEE</span></div></div>'
+    +'<div id="kvGrid"></div>'
+    +'<div id="kv35"><div class="a">35 Years of <b>Excellence</b> in Education</div>'
+    +'<div class="b">Serving generations with discipline,<br>values and quality learning.</div></div>'
+    +'<div id="kvCon"><div class="t">— CONTACT —</div>'
+    +'<div class="r">Principal &amp; Correspondent</div>'
+    +'<div class="n">Nallabolu Madhava Reddy</div>'
+    +'<div class="l">📞 <a href="tel:9849815982">9849815982</a>, <a href="tel:6301237010">6301237010</a><br>'
+    +'✉️ <a href="mailto:karteekvidyalayam1992@gmail.com">karteekvidyalayam1992@gmail.com</a></div></div>';
+
+  home.prepend(dash);
+
+  var grid=document.getElementById('kvGrid');
+  items.forEach(function(it){
+    var btn=document.createElement('button');
+    btn.innerHTML='<div class="ic">'+it[2]+'</div>'+it[1];
+    btn.onclick=function(){
+      var old=findCard(it[0]);
+      if(old)old.click();
+    };
+    grid.appendChild(btn);
+  });
+
+  /* Old dashboard hide, kothadi matrame kanipistundi */
+  [].slice.call(home.children).forEach(function(ch){
+    if(ch.id!='kvDash')ch.style.display='none';
+  });
+},600);
+</script><style>
+#kvStats{display:none!important}
+#kvGrid .ic{filter:none!important}
+#kvGrid .ic svg{width:42px;height:42px;stroke:#f5c451;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<script>
+var kvSvg={
+'Attendance':'<rect x="7" y="4" width="18" height="25" rx="2"/><path d="M12 4h8v4h-8zM11 13l3 3 5-6M11 22h10M11 26h7"/>',
+'Fees':'<path d="M8 3h16v26l-3-2-3 2-2-2-3 2-3-2-2 2z"/><path d="M12 10h8M12 15h8M12 20h5"/>',
+'Mark Sheet':'<path d="M5 4v24h23"/><rect x="10" y="17" width="4" height="8"/><rect x="17" y="12" width="4" height="13"/><rect x="24" y="7" width="4" height="18"/>',
+'Homework':'<path d="M7 26l2-8L23 4l5 5L14 23z"/><path d="M20 7l5 5M5 29h24"/>',
+'Day Sheet':'<circle cx="16" cy="16" r="6"/><path d="M16 3v4M16 25v4M3 16h4M25 16h4M7 7l3 3M22 22l3 3M25 7l-3 3M10 22l-3 3"/>',
+'Weekly Sheet':'<rect x="4" y="6" width="24" height="22" rx="2"/><path d="M4 12h24M10 3v6M22 3v6M9 17h4M15 17h4M21 17h4M9 23h4M15 23h4"/>',
+'Monthly Sheet':'<rect x="4" y="6" width="24" height="22" rx="2"/><path d="M4 12h24M10 3v6M22 3v6"/><circle cx="11" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/><circle cx="23" cy="19" r="1.6"/>',
+'Events':'<path d="M7 27L19 5l8 8L15 27z"/><path d="M19 5l3-2M24 10l4-1M10 21l4 4"/><circle cx="25" cy="22" r="1.4"/><circle cx="7" cy="10" r="1.4"/>',
+'Holiday':'<path d="M16 27V15M16 15C12 8 6 7 3 10c4 1 7 3 9 6M16 15c1-8 7-11 12-10-2 4-6 7-10 8M16 15c-6-5-12-4-14 1M16 15c6-5 12-4 14 1"/><path d="M9 29h14"/>',
+'Add Student':'<circle cx="14" cy="10" r="5"/><path d="M4 28c1-6 5-9 10-9 3 0 6 1 8 4M25 19v8M21 23h8"/>',
+'Bulk Add':'<circle cx="11" cy="10" r="4"/><circle cx="22" cy="11" r="3.5"/><path d="M3 27c1-5 4-8 8-8s7 3 8 8M20 20c4 0 7 3 8 7"/>',
+'Students':'<circle cx="10" cy="10" r="4"/><circle cx="23" cy="10" r="4"/><path d="M2 27c1-5 4-8 8-8s7 3 8 8M19 20c4-1 8 2 9 7"/>'
+};
+setInterval(function(){
+  document.querySelectorAll('#kvGrid button').forEach(function(btn){
+    var name=btn.innerText.trim();
+    var ic=btn.querySelector('.ic');
+    if(ic&&kvSvg[name]&&ic.dataset.gold!=name){
+      ic.innerHTML='<svg viewBox="0 0 32 32">'+kvSvg[name]+'</svg>';
+      ic.dataset.gold=name;
+    }
+  });
+},600);
+</script>
+<script>
+setInterval(function(){
+  var s=document.getElementById('kvStats');
+  if(s)s.style.setProperty('display','none','important');
+  document.querySelectorAll('#kvGrid button').forEach(function(btn){
+    var ic=btn.querySelector('.ic');
+    if(!ic)return;
+    for(var name in kvSvg){
+      if(btn.innerText.includes(name)&&ic.dataset.gold!=name){
+        ic.innerHTML='<svg viewBox="0 0 32 32">'+kvSvg[name]+'</svg>';
+        ic.dataset.gold=name;
+      }
+    }
+  });
+},500);
+</script>
+<style>
+#kvStats,#school35,#kvContact{display:none!important}
+</style>
+<script>
+setInterval(function(){
+  var home=document.getElementById('homeView');
+  var dash=document.getElementById('kvDash');
+  if(home&&dash){
+    [].slice.call(home.children).forEach(function(ch){
+      if(ch.id!='kvDash')ch.style.setProperty('display','none','important');
+    });
+    home.style.opacity='1';
+  }
+  var s=document.getElementById('kvStats');
+  if(s)s.style.setProperty('display','none','important');
+
+  document.querySelectorAll('button,div,select').forEach(function(el){
+    if(el.closest('#kvDash')||el.closest('#bottomNav'))return;
+    var t=(el.innerText||'').toUpperCase().trim();
+    if(t=='ALL CLASSES ▼'||(t.includes('BACKUP & RESTORE')&&t.length<40)){
+      el.style.setProperty('display','none','important');
+    }
+  });
+
+  if(window.kvSvg){
+    document.querySelectorAll('#kvGrid button').forEach(function(btn){
+      var ic=btn.querySelector('.ic');
+      if(!ic)return;
+      for(var name in kvSvg){
+        if(btn.innerText.includes(name)&&ic.dataset.gold!=name){
+          ic.innerHTML='<svg viewBox="0 0 32 32">'+kvSvg[name]+'</svg>';
+          ic.dataset.gold=name;
+        }
+      }
+    });
+  }
+},400);
+</script>
+<style>
+#kvDash{padding:0!important;margin:0!important;background:#000!important}
+#kvPhoto{position:relative;width:100%;height:calc(100dvh - 74px);overflow:hidden}
+#kvPhoto img{width:100%;height:100%;object-fit:fill;display:block}
+.kvZone{position:absolute;background:transparent;border:none;cursor:pointer;padding:0}
+.kvZone:active{background:rgba(245,196,81,.25);border-radius:18px}
+</style>
+<script>
+setInterval(function(){
+  var dash=document.getElementById('kvDash');
+  if(!dash||document.getElementById('kvPhoto'))return;
+  var home=document.getElementById('homeView');
+  var cards=[].slice.call(home.querySelectorAll('.menuCard'));
+  function openOld(name){
+    var c=cards.find(function(x){return x.innerText.toUpperCase().includes(name);});
+    if(c)c.click();
+  }
+  dash.innerHTML='<div id="kvPhoto"><img src="dashboard.png"></div>';
+  var photo=document.getElementById('kvPhoto');
+  function zone(left,top,width,height,fn){
+    var b=document.createElement('button');
+    b.className='kvZone';
+    b.style.left=left+'%';b.style.top=top+'%';
+    b.style.width=width+'%';b.style.height=height+'%';
+    b.onclick=fn;photo.appendChild(b);
+  }
+  /* User + Notification */
+  zone(1,1,15,8,function(){
+    if(confirm('Logout cheyyala?')){
+      var btn=[].slice.call(document.querySelectorAll('button')).find(function(x){
+        return x.innerText.toUpperCase().includes('LOGOUT');
+      });
+      if(btn)btn.click();
+    }
+  });
+  zone(84,1,15,8,function(){openOld('EVENTS');});
+
+  /* 12 icons */
+  var names=['ATTENDANCE','FEES','MARK SHEET','HOMEWORK','DAY SHEET','WEEKLY SHEET',
+             'MONTHLY SHEET','EVENTS','HOLIDAY','ADD STUDENT','BULK ADD','STUDENTS'];
+  names.forEach(function(name,i){
+    var col=i%3,row=Math.floor(i/3);
+    zone(2+col*33,29.5+row*12.6,31,12,function(){openOld(name);});
+  });
+
+  /* Contact phone */
+  zone(15,90.5,70,4,function(){location.href='tel:9849815982';});
+},600);
+</script>
+<style>
+#kvPhoto img{
+  position:absolute!important;left:0!important;top:-6.5%!important;
+  width:100%!important;height:113%!important;object-fit:fill!important;
+}
+</style>
+<script>
+setInterval(function(){
+  /* Dashboard lo LOGOUT hide, lopala pages lo chupinchu */
+  var home=document.getElementById('homeView');
+  var onHome=home&&home.offsetParent!==null;
+  document.querySelectorAll('button,div,a').forEach(function(el){
+    if(el.children.length==0&&(el.innerText||'').trim().toUpperCase().includes('LOGOUT')){
+      var box=el.closest('button')||el;
+      box.style.display=onHome?'none':'';
+    }
+  });
+  /* Icon zones correct position */
+  var zones=document.querySelectorAll('#kvPhoto .kvZone');
+  if(zones.length>=14){
+    for(var i=0;i<12;i++){
+      var col=i%3,row=Math.floor(i/3);
+      var z=zones[i+2];
+      z.style.left=(2+col*33)+'%';
+      z.style.top=(25+row*13.2)+'%';
+      z.style.width='31%';
+      z.style.height='12.6%';
+    }
+    zones[0].style.top='0%';zones[0].style.height='7%';
+    zones[1].style.top='0%';zones[1].style.height='7%';
+    zones[13].style.top='91%';
+  }
+},500);
+</script>
+<style>
+#kvPhoto img{
+  position:absolute!important;left:0!important;top:0!important;
+  width:100%!important;height:100%!important;object-fit:fill!important;
+}
+</style>
+<script>
+setInterval(function(){
+  var img=document.querySelector('#kvPhoto img');
+  if(img&&!img.src.includes('dashboard2.png'))img.src='dashboard2.png';
+
+  var home=document.getElementById('homeView');
+  var onHome=home&&home.offsetParent!==null;
+  document.querySelectorAll('button,div,a').forEach(function(el){
+    if(el.children.length==0&&(el.innerText||'').trim().toUpperCase().includes('LOGOUT')){
+      (el.closest('button')||el).style.display=onHome?'none':'';
+    }
+  });
+
+  var zones=document.querySelectorAll('#kvPhoto .kvZone');
+  if(zones.length>=14){
+    zones[0].style.cssText='left:1%;top:0%;width:15%;height:7%';
+    zones[1].style.cssText='left:84%;top:0%;width:15%;height:7%';
+    for(var i=0;i<12;i++){
+      var col=i%3,row=Math.floor(i/3);
+      zones[i+2].style.left=(2+col*33)+'%';
+      zones[i+2].style.top=(23+row*13.8)+'%';
+      zones[i+2].style.width='31%';
+      zones[i+2].style.height='13%';
+    }
+    zones[13].style.top='93%';
+  }
+},500);
 </script>
 </body>
 </html>
