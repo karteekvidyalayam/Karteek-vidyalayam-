@@ -511,5 +511,58 @@ setInterval(function(){
 },300);
 })();
 </script>
-</body>
+<style>
+body{background:radial-gradient(circle at 50% 0,#5a4300 0,#241a00 38%,#050505 75%)!important;padding:10px 10px 105px!important}
+#homeView .top,#homeView .tickerWrap,#homeView .allClassBtn,#homeView .statsGrid,#homeView .card h3,#kvFooter,#kvLogout{display:none!important}
+#kvGoldHead{text-align:center;padding:8px 4px 16px;position:relative}
+#kvGoldHead img{width:122px;height:122px;object-fit:contain;border-radius:50%}
+#kvGoldHead h1{font-family:Georgia,serif;color:#e8c877;font-size:42px;letter-spacing:5px;margin:8px 0 0;font-weight:500}
+#kvGoldHead h2{font-family:Georgia,serif;color:#e8c877;font-size:25px;letter-spacing:11px;margin:2px 0 0;padding:0;background:none;box-shadow:none;font-weight:500}
+.kvCircle{position:absolute;top:8px;width:58px;height:58px;border:2px solid #c9a227;border-radius:50%;background:#111;display:flex;align-items:center;justify-content:center;font-size:27px;cursor:pointer}
+#kvProfile{left:2px}#kvBell{right:2px}
+#homeView .card{background:rgba(70,70,70,.72)!important;border-radius:30px!important;padding:16px!important;margin:0!important}
+#homeView .menuGrid{grid-template-columns:repeat(3,1fr)!important;gap:13px!important;background:none!important;padding:0!important}
+#homeView .menuCard{background:#10142b!important;border:1.5px solid #c9a227!important;border-radius:22px!important;min-height:104px!important;padding:10px 3px!important;font-size:14px!important;font-weight:600!important;text-transform:none!important}
+#homeView .menuCard .icon{width:56px;height:56px;border:2px solid #c9a227;border-radius:50%;display:flex!important;align-items:center;justify-content:center;font-size:25px;margin-bottom:7px!important}
+#homeView .menuCard .icon svg{width:29px!important;height:29px!important;stroke:#e8c877!important}
+#adminBtns{margin-top:14px}
+#homeView .viewBtn{display:none!important}
+#kvNav{left:10px!important;right:10px!important;bottom:10px!important;border:1.5px solid #c9a227!important;border-radius:28px!important;background:#14172e!important;padding:10px 4px!important}
+#kvNav button{color:#fff!important;font-size:13px!important;font-weight:600!important}
+#kvNav button span{font-size:25px!important}
+</style>
+<script>
+(function(){
+var home=document.getElementById('homeView');
+var head=document.createElement('div');
+head.id='kvGoldHead';
+head.innerHTML='<div class="kvCircle" id="kvProfile">👤</div><div class="kvCircle" id="kvBell">🔔</div><img src="logo.png" onerror="this.style.display=\'none\'"><h1>KARTEEK</h1><h2>VIDYALAYAM</h2>';
+home.insertBefore(head,home.firstChild);
+var grid=home.querySelector('.menuGrid');
+var names={'ATTENDANCE':'Attendance','FEES':'Fees','MARK SHEET':'Mark Sheet','HOMEWORK':'Homework','DAY SHEET':'Day Sheet','WEEKLY SHEET':'Weekly Sheet','MONTHLY SHEET':'Monthly Sheet','EVENTS':'Events','HOLIDAY':'Holiday','ADD STUDENT':'Add Student','BULK ADD':'Bulk Add','STUDENTS':'Students'};
+grid.querySelectorAll('.menuCard').forEach(function(c){
+ var t=c.textContent.trim().toUpperCase();
+ if(names[t])c.childNodes[c.childNodes.length-1].textContent=names[t];
+});
+var all=document.createElement('div');
+all.className='menuCard';
+all.innerHTML='<span class="icon">🎓</span>All Classes';
+all.onclick=function(){openAllClasses()};
+grid.insertBefore(all,grid.firstChild);
+var bak=document.createElement('div');
+bak.className='menuCard';
+bak.innerHTML='<span class="icon">💾</span>Backup';
+bak.onclick=function(){
+ var a=document.getElementById('adminBtns');
+ a.style.display=a.style.display==='none'?'block':'none';
+ if(a.style.display==='block')a.scrollIntoView({behavior:'smooth'});
+};
+grid.appendChild(bak);
+document.getElementById('kvProfile').onclick=bak.onclick;
+document.getElementById('kvBell').onclick=function(){alert('KARTEEK VIDYALAYAM')};
+var nav=document.getElementById('kvNav');
+nav.innerHTML='<button onclick="goBack()"><span>🏠</span>Home</button><button onclick="goToSec(\'att\')"><span>✅</span>Attendance</button><button onclick="goToSec(\'fee\')"><span>💰</span>Fees</button><button id="kvNavProfile"><span>👤</span>Profile</button>';
+document.getElementById('kvNavProfile').onclick=function(){goBack();setTimeout(bak.onclick,100)};
+})();
+</script></body>
 </html>
