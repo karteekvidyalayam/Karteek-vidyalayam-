@@ -3400,7 +3400,7 @@ function fix(){
  var login=document.getElementById('loginBox');
  var isLogin=login&&getComputedStyle(login).display!=='none';
  var inner=!!document.querySelector('.section.show');
- if(!isLogin&&!inner){
+ if(document.querySelector('.menuGrid')){
   document.body.style.setProperty('overflow','hidden','important');
   document.body.style.setProperty('height','100dvh','important');
   document.querySelectorAll('button,div,span,a').forEach(function(e){
